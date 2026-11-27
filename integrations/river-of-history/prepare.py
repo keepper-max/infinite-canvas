@@ -27,7 +27,7 @@ p = root / 'index.html'
 text = p.read_text(encoding='utf-8').replace('https://deanchen.me/jiangshan-map/', base)
 text = text.replace('<title>', '<title>历史长河 · ', 1)
 text = text.replace('id="txt-seal">江山时序', 'id="txt-seal">历史长河')
-text = text.replace('</div>\n      <div class="control-strip"', '<p class="deployment-note"><a href="https://shoumiren.online/#history-river">返回守密人官网</a> · 基于<a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener noreferrer">江山时序</a>的第三方部署 · <a href="/source.tar.gz">GPL-3.0 源码</a><span>郡州府边界源自 CHGIS V6（© Fairbank Center for Chinese Studies, Harvard University &amp; Center for Historical Geographical Studies, Fudan University, 2016）；历史疆域为示意，非权威测绘。</span></p></div>\n      <div class="control-strip"', 1)
+text = text.replace('</div>\n      <div class="control-strip"', '<p class="deployment-note"><a href="https://shoumiren.online/#history-river">返回守密人官网</a><span>历史疆域为示意，非权威测绘。</span></p></div>\n      <div class="control-strip"', 1)
 text = text.replace('</head>', '<style>.deployment-note{font:12px/1.6 sans-serif;margin:7px 0 0;color:#5d554a;max-width:560px}.deployment-note a{color:inherit;text-decoration:underline}.deployment-note span{display:block}@media(max-width:600px){.deployment-note{font-size:10px;max-width:225px}}</style></head>')
 p.write_text(text, encoding='utf-8')
 p = root / 'manifest.webmanifest'
