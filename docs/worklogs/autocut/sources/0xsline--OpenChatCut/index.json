@@ -1,0 +1,20 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 32773,
+    "url": "https://raw.githubusercontent.com/0xsline/OpenChatCut/7fa4b7903e7ebecf832a36249f0c0c755200cc17/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 34523,
+    "url": "https://raw.githubusercontent.com/0xsline/OpenChatCut/7fa4b7903e7ebecf832a36249f0c0c755200cc17/LICENSE"
+  },
+  {
+    "path": "package.json",
+    "status": 200,
+    "bytes": 42774,
+    "url": "https://raw.githubusercontent.com/0xsline/OpenChatCut/7fa4b7903e7ebecf832a36249f0c0c755200cc17/package.json"
+  }
+]

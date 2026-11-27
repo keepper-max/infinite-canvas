@@ -19,6 +19,7 @@ export type ProviderResult = {
 };
 
 export interface GenerationProvider {
+  prepare?(request: CompiledGenerationRequest, signal?: AbortSignal): Promise<CompiledGenerationRequest>;
   create(
     request: CompiledGenerationRequest,
     correlationOrSignal?: string | AbortSignal,
@@ -126,14 +127,20 @@ export class Token360Provider implements GenerationProvider {
         "POST",
         correlationHeaders,
       );
+      const imageMimeType = ({
+        png: "image/png", jpeg: "image/jpeg", webp: "image/webp",
+        gif: "image/gif", svg: "image/svg+xml",
+      } as Record<string, string>)[String(
+        asRecord(payload).output_format || request.upstreamParameters.output_format || "png",
+      )] || "image/png";
       const artifacts = readUrls(payload).map((url) => ({
         kind: "image" as const,
-        mimeType: "image/png",
+        mimeType: imageMimeType,
         url,
       }));
       const base64 = readBase64(payload).map((value) => ({
         kind: "image" as const,
-        mimeType: "image/png",
+        mimeType: imageMimeType,
         bytes: Uint8Array.from(Buffer.from(value, "base64")),
       }));
       if (!artifacts.length && !base64.length)
@@ -580,6 +587,8 @@ function readError(value: unknown): string {
 }
 export function providerUserMessage(value: string, fallback: string) {
   const message = value.toLowerCase();
+  if (/request body too large|payload too large/.test(message))
+    return "模型请求体过大，请减少参考素材后重试";
   if (isReferenceDownloadTimeout(value)) return "参考素材下载超时，请重试";
   if (
     message.includes("image exceeds") &&
@@ -630,13 +639,15 @@ function isPredominantlyEnglish(value: string) {
 export function isReferenceDownloadTimeout(value: string) {
   const message = value.toLowerCase();
   return (
-    message.includes("timeout") &&
-    (message.includes("download") || message.includes("url"))
+    message.includes("获取素材超时") ||
+    ((message.includes("timeout") || message.includes("deadline exceeded")) &&
+      (message.includes("download") || message.includes("url")))
   );
 }
 function sanitizeProviderDetail(value: string) {
   if (!value) return "";
   return value
+    .replace(/data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+/gi, "[IMAGE DATA]")
     .replace(/bearer\s+[a-z0-9._-]+/gi, "Bearer [REDACTED]")
     .replace(/sk-[a-z0-9_-]+/gi, "[REDACTED]")
     .replace(/https?:\/\/\S+/gi, "[URL]")

@@ -9,12 +9,14 @@ import {
 import { BRANCHES, STEMS } from "./engine/constants";
 import { chartKnowledge } from "./knowledge";
 import { interpretationPrompt, createInterpretRequest, requestInterpretation } from "./interpret";
+import { birthDateControl } from "./birth-date";
 
 const store = localforage.createInstance({
   name: "shoumiren-ziwei",
   storeName: "birth_chart",
 });
 const form = document.querySelector<HTMLFormElement>("#birth-form")!;
+const birthDate = birthDateControl(document.querySelector<HTMLElement>("#birth-date-fields")!);
 const fields = document.querySelector<HTMLFieldSetElement>("#birth-fields")!;
 const chart = document.querySelector<HTMLDivElement>("#chart")!;
 const notice = document.querySelector<HTMLParagraphElement>("#notice")!;
@@ -41,7 +43,7 @@ function control(name: keyof ZiweiInput) {
 }
 function readInput(): ZiweiInput {
   return {
-    date: control("date").value,
+    date: birthDate.get(),
     time: control("time").value,
     gender: control("gender").value as ZiweiInput["gender"],
     birthplace: control("birthplace").value,
@@ -53,7 +55,8 @@ function readInput(): ZiweiInput {
 }
 function fillInput(input: ZiweiInput) {
   for (const key of Object.keys(defaultZiweiInput) as (keyof ZiweiInput)[]) {
-    if (key === "trueSolar")
+    if (key === "date") birthDate.set(input.date);
+    else if (key === "trueSolar")
       (control(key) as HTMLInputElement).checked = input.trueSolar;
     else control(key).value = String(input[key]);
   }

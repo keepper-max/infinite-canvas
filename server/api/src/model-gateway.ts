@@ -1,3 +1,4 @@
+import { tiangangCatalog } from "./tiangang-catalog.js";
 import type { Pool } from "pg";
 
 import { DomainError } from "./domain.js";
@@ -211,8 +212,12 @@ export class ModelGateway {
     );
   }
 
+  async refreshTiangangCatalog() {
+    return this.replaceRunningHubCatalog("tiangang", tiangangCatalogItems());
+  }
+
   private async replaceRunningHubCatalog(
-    providerId: "runninghub" | "runninghub_global" | "volcengine_ark" | "wangsu",
+    providerId: "runninghub" | "runninghub_global" | "volcengine_ark" | "wangsu" | "tiangang",
     candidates: Array<Record<string, unknown>>,
     capability?: Capability,
   ) {
@@ -251,7 +256,7 @@ export class ModelGateway {
           endpoint,
           providerId,
           metadata,
-          Boolean(profile),
+          Boolean(profile) && candidate.default_enabled !== false,
         ],
       );
       if (profile) await this.upsertCatalogProfile(id, profile);
@@ -321,17 +326,21 @@ export class ModelGateway {
     }));
   }
 
-  async compile(input: GenerationInput, executor: Pick<Pool, "query"> = this.pool): Promise<CompiledGenerationRequest> {
+  async compile(input: GenerationInput, executor: Pick<Pool, "query"> = this.pool, managedOnly = false): Promise<CompiledGenerationRequest> {
     const result = await executor.query(
       `select c.id, c.display_name, c.capability, c.upstream_model, c.provider_id,c.catalog_metadata,
             p.modes, p.accepted_parameters, p.required_parameters_by_mode, p.limits, p.parameter_map
             from model_catalog c join model_capabilities p on p.model_id = c.id
-            where c.id = $1 and c.enabled = true and c.healthy = true`,
-      [input.modelId],
+            where c.id = $1 and c.enabled = true and c.healthy = true
+              and ($2::boolean = false or
+                c.provider_id=coalesce((select value->>'providerId' from platform_settings where key='managed_provider'),'token360')
+                or ($3::boolean = true and c.provider_id='runninghub_global'
+                  and (select value->>'providerId' from platform_settings where key='managed_provider')='runninghub'))`,
+      [input.modelId, managedOnly, this.options.runningHubGlobalAvailable === true],
     );
     const row = result.rows[0];
     if (!row)
-      throw new DomainError("MODEL_NOT_AVAILABLE", "所选模型当前不可用", 422);
+      throw new DomainError("MODEL_NOT_AVAILABLE", "所选模型当前不可用，请刷新页面后重新选择模型", 422);
     if (row.capability !== input.capability)
       throw new DomainError(
         "MODEL_CAPABILITY_MISMATCH",
@@ -444,7 +453,7 @@ export class ModelGateway {
       providerId: row.provider_id,
       upstreamParameters,
       providerMetadata:
-        ["runninghub", "runninghub_global", "volcengine_ark", "wangsu"].includes(
+        ["runninghub", "runninghub_global", "volcengine_ark", "wangsu", "tiangang"].includes(
           row.provider_id,
         ) &&
         isRecord(row.catalog_metadata)
@@ -457,6 +466,11 @@ export class ModelGateway {
 export function runningHubModelProfile(
   candidate: Record<string, unknown>,
 ): CatalogCapabilityProfile | null {
+  if (candidate.category === "Tiangang" && isRecord(candidate.profile)) return candidate.profile as CatalogCapabilityProfile;
+  if (candidate.category === "Tiangang Video") {
+    const profile = runningHubModelProfile({ ...candidate, category: "Volcengine Ark" });
+    return profile ? { ...profile, limits: { ...profile.limits, maxAudios: 0 } } : null;
+  }
   const capability = runningHubCapability(candidate);
   if (!capability) return null;
   const supportsSeedance25Extension = /seedance[-_.\s]*2[-_.\s]*5/i.test(
@@ -1279,6 +1293,10 @@ export function volcengineArkCatalogItems() {
   return VOLCENGINE_ARK_MODELS;
 }
 
+export function tiangangCatalogItems(): Array<Record<string, unknown>> {
+  return tiangangCatalog();
+}
+
 export function wangsuCatalogItems(): Array<Record<string, unknown>> {
   return [
     ...volcengineArkCatalogItems()
@@ -1435,10 +1453,12 @@ export function catalogModelProfile(
   if (capability === "image") {
     const supportsReferences =
       inputs.has("image") || accepts("images", "image");
+    const parameters = publicParameterSchema(candidate);
     return {
       capability,
       modes: supportsReferences ? ["t2i", "i2i"] : ["t2i"],
       acceptedParameters: [
+        ...parameters.map((parameter) => parameter.key),
         ...(accepts("n") ? ["count"] : []),
         ...(accepts("size") ? ["size"] : []),
         ...(accepts("quality") ? ["quality"] : []),
@@ -1448,8 +1468,19 @@ export function catalogModelProfile(
       requiredParametersByMode: supportsReferences
         ? { i2i: ["references"] }
         : {},
-      limits: { maxImages: 9, maxPromptChars: 20_000 },
-      parameterMap: { count: "n", references: "images" },
+      limits: { maxImages: 9, maxPromptChars: 20_000, parameterSchema: parameters },
+      parameterMap: {
+        ...Object.fromEntries(
+          parameters.map((parameter) => [
+            parameter.key,
+            catalogParameterFields(candidate).find(
+              (field) => publicParameterName(field.name) === parameter.key,
+            )?.name || parameter.key,
+          ]),
+        ),
+        count: "n",
+        references: "images",
+      },
     };
   }
   if (capability === "video") {

@@ -1,6 +1,8 @@
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
 const files = { '/': ['index.html', 'text/html'], '/website-assets/20261016-site01/fusion.css': ['fusion.css', 'text/css'], '/website-assets/20261016-site01/brand-logo.png': ['brand-logo.png', 'image/png'], '/website-assets/20261017-site02/content.css':['content.css','text/css'], '/website-assets/20261017-site02/content.js':['content.js','text/javascript'], '/website-assets/20261017-site02/cases/quality-concept-v1.png':['assets/cases/quality-concept-v1.png','image/png'], '/website-assets/20261017-site02/cases/factory-concept-v1.png':['assets/cases/factory-concept-v1.png','image/png'], '/website-assets/20261017-site02/cases/canvas-concept-v1.png':['assets/cases/canvas-concept-v1.png','image/png'] };
 files['/website-news/current.js'] = ['content.js', 'text/javascript'];
+files['/website-assets/20261107-site17/home.js'] = ['brand.js', 'application/javascript'];
+files['/website-assets/20261107-site17/ziwei-chart.png'] = ['assets/ziwei-chart.png', 'image/png'];
 // Preview-only Hero imagery: deliberately not mapped by production Nginx or publishers.
 files['/website-preview/hero-kit/hero.css'] = ['hero-kit.css','text/css; charset=utf-8'];
 for(const name of ['hero-desktop-v2.webp','hero-mobile-v2.webp']) files['/website-preview/hero-kit/'+name] = ['assets/hero-validation/'+name,'image/webp'];
@@ -24,6 +26,12 @@ files['/website-assets/20261026-site09/service-industry.webp'] = ['assets/brand-
 files['/website-assets/20261026-site09/service-agent.webp'] = ['assets/brand-v2/service-agent.webp','image/webp'];
 files['/website-assets/20261026-site09/service-knowledge.webp'] = ['assets/brand-v2/service-knowledge.webp','image/webp'];
 files['/website-assets/brand-v2/canvas-workspace-v2-2ca46f587804.webp'] = ['assets/brand-v2/canvas-workspace-v2.webp','image/webp'];
+files['/website-assets/20261127-classroom-card/classroom-card.js'] = ['classroom-card.js', 'application/javascript; charset=utf-8'];
+files['/website-assets/20261127-classroom-card/cover.webp'] = ['assets/classroom/cover.webp', 'image/webp'];
+files['/classroom-section.css'] = ['classroom-section.css', 'text/css; charset=utf-8'];
+files['/orbit-section.css'] = ['orbit-section.css', 'text/css; charset=utf-8'];
+files['/history-section.css'] = ['history-section.css', 'text/css; charset=utf-8'];
+files['/website-assets/20261127-history/cover.webp'] = ['assets/history/cover.webp', 'image/webp'];
 const mime={'.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.json':'application/json','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.png':'image/png'};
 const port=Number(process.env.WEBSITE_PREVIEW_PORT||4405);
 const laboratoryFiles = new Set(require('./laboratory/public-files.json'));
@@ -36,6 +44,13 @@ http.createServer((req,res)=>{
     return res.end(JSON.stringify({error:{code:'ZIWEI_AI_NOT_CONFIGURED',message:'AI 解读尚未配置，请先复制资料到文本工作台'}}));
   }
   let file=files[route];
+  if (route === '/orbit' || route.startsWith('/orbit/')) {
+    if (route === '/orbit') {res.writeHead(302,{Location:'/orbit/'+new URL(req.url,'http://localhost').search});return res.end();}
+    const relative = route.slice('/orbit/'.length) || 'index.html';
+    if (!require('./orbit/public-files.json').includes(relative)) {res.writeHead(404);return res.end('Not found');}
+    const type = relative.endsWith('.jpg') ? 'image/jpeg' : mime[path.extname(relative)] || 'text/plain; charset=utf-8';
+    file=['orbit/dist/'+relative, type];
+  }
   if (route === '/laboratory' || route.startsWith('/laboratory/')) {
     const relative=route.slice(1);
     if(laboratoryFiles.has(relative+'/index.html')){

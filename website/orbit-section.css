@@ -1,0 +1,16 @@
+.space-section{background:#050b14;color:#e6edf5;scroll-margin-top:90px}
+@media(min-width:1201px) and (max-width:1400px){.header-inner nav{gap:16px;font-size:12px}}
+.space-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.space-kicker{color:#83c9c4;font-size:11px;letter-spacing:.18em;margin-bottom:20px}
+.space-copy h2{color:#fff;margin-bottom:18px}
+.space-lead{font-size:clamp(24px,2.6vw,36px);line-height:1.5;margin-bottom:20px}
+.space-copy>p:not(.space-kicker):not(.space-lead){color:#a8b8cb}
+.space-features{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:24px 0 30px;color:#c8dedf;font-size:13px}
+.space-features li:before{content:'+';margin-right:8px;color:#83c9c4}
+.space-note{font-size:12px;margin-top:16px}.space-credit{font-size:11px;margin-top:12px}
+.space-visual{position:relative;display:block;overflow:hidden;border:1px solid #ffffff20;border-radius:12px;background:#08111d}
+.space-visual img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.space-visual-label{display:flex;justify-content:space-between;padding:18px 22px;color:#bde0e4;font-size:13px;border-top:1px solid #ffffff15}
+.space-visual:hover .space-visual-label{color:#fff}.space-section a:focus-visible{outline:2px solid #93ecdc;outline-offset:5px}
+@media(max-width:900px){.space-layout{grid-template-columns:1fr;gap:32px}.space-visual{max-width:760px}.space-copy{max-width:600px}}
+@media(max-width:560px){.space-layout{gap:28px}.space-features{gap:8px 14px}.space-credit{line-height:1.7}}

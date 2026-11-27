@@ -10,11 +10,14 @@ $bootstrapFlag = if ($Bootstrap) { 'true' } else { 'false' }
 $indexHash = (Get-FileHash -LiteralPath (Join-Path $website 'index.html')).Hash.ToLowerInvariant()
 $configHash = (Get-FileHash -LiteralPath (Join-Path $website 'homepage-locations.conf')).Hash.ToLowerInvariant()
 $deployedRelease = '/var/www/shoumiren-site/releases/20261017-site02'
+$homepageRelease = $deployedRelease
 if (-not $Bootstrap) {
     # Unpublished local homepage work must not be mistaken for production drift.
     $baseline = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'releases/website-news-baseline.json') | ConvertFrom-Json
-    if ($baseline.directory -notmatch '^/var/www/shoumiren-site/releases/[0-9]{8}-site[0-9]{2}(?:-ziwei)?$' -or $baseline.indexSha256 -notmatch '^[a-f0-9]{64}$' -or $baseline.snippetSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid deployed website baseline; refuse publishing' }
+    $releasePattern = '^/var/www/shoumiren-site/releases/[0-9]{8}-site[0-9]{2}(?:-[a-z0-9]+)*\z'
+    if ($baseline.directory -cnotmatch $releasePattern -or $baseline.homepageDirectory -cnotmatch $releasePattern -or $baseline.indexSha256 -notmatch '^[a-f0-9]{64}$' -or $baseline.snippetSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Invalid deployed website baseline; refuse publishing' }
     $deployedRelease = $baseline.directory
+    $homepageRelease = $baseline.homepageDirectory
     $indexHash = $baseline.indexSha256
     $configHash = $baseline.snippetSha256
 }
@@ -22,7 +25,7 @@ if (-not $Bootstrap) {
 # The edge server keeps the original application's readiness check on canvas2.
 $platform = Invoke-WebRequest 'https://canvas.shoumiren.online/'
 $platformUri = $platform.BaseResponse.RequestMessage.RequestUri
-if ($platform.StatusCode -ne 200 -or $platformUri.Scheme -ne 'https' -or $platformUri.Host -ne 'canvas.shoumiren.online' -or $platformUri.AbsolutePath -ne '/zh-CN/login' -or $platform.Content -notmatch '<title>登录 \| 守密人Ai智能工作台</title>') {
+if ($platform.StatusCode -ne 200 -or $platformUri.Scheme -ne 'https' -or $platformUri.Host -ne 'canvas.shoumiren.online' -or $platformUri.AbsolutePath -ne '/zh-CN/login' -or $platform.Content -notmatch '<title>登录 \| 锦鲤ProAi智能工作台</title>') {
     throw 'New canvas login entry verification failed; no news command dispatched'
 }
 Write-Host 'NEW_CANVAS_ENTRY_OK (public login page only)'
@@ -33,12 +36,13 @@ test "$(hostname)" = iZm5edijeycdxfyte4d9igZ
 exec 9>/run/lock/shoumiren-website-news.lock
 flock -n 9
 release=DEPLOYED_RELEASE
+homepage=HOMEPAGE_RELEASE
 snippet=/etc/nginx/snippets/shoumiren-homepage.conf
 content="$release/news-current.js"
 bootstrap=BOOTSTRAP_FLAG
 if test "$bootstrap" = false; then
   test -s "$content"
-  printf '%s  %s\n' 'CONFIG_HASH' "$snippet" 'INDEX_HASH' "$release/index.html" | sha256sum -c -
+  printf '%s  %s\n' 'CONFIG_HASH' "$snippet" 'INDEX_HASH' "$homepage/index.html" | sha256sum -c -
   if test -f "$content" && test "$(sha256sum "$content" | cut -d' ' -f1)" = CONTENT_HASH; then
     curl -fsS https://shoumiren.online/website-news/current.js -o /tmp/shoumiren-news-verify-RUN_ID
     cmp "$content" /tmp/shoumiren-news-verify-RUN_ID
@@ -46,12 +50,12 @@ if test "$bootstrap" = false; then
     exit 0
   fi
 else
-  printf '%s  %s\n' 'bd1b0159125ba4c069904d477e7142554d82e0d71c59f8eb28fa530a474ed72f' "$snippet" '8178dee54a6d39602bd3283b547fd42de1df076a08017e0f3ec9fc0c63c0837d' "$release/index.html" | sha256sum -c -
+  printf '%s  %s\n' 'bd1b0159125ba4c069904d477e7142554d82e0d71c59f8eb28fa530a474ed72f' "$snippet" '8178dee54a6d39602bd3283b547fd42de1df076a08017e0f3ec9fc0c63c0837d' "$homepage/index.html" | sha256sum -c -
   test ! -e "$content"
 fi
 backup=/root/shoumiren-news-RUN_ID
 mkdir "$backup"
-cp -p "$release/index.html" "$backup/index.before"
+cp -p "$homepage/index.html" "$backup/index.before"
 cp -p "$snippet" "$backup/homepage.before"
 cp -p /etc/nginx/sites-available/shoumiren-live "$backup/main.before"
 if test -f "$content"; then cp -p "$content" "$backup/content.before"; fi
@@ -66,7 +70,7 @@ location = /website-news/current.js {
     add_header X-Content-Type-Options "nosniff" always;
 }
 NEWS_LOCATION
-  sed 's@/website-assets/20261017-site02/content-news-20261018.js@/website-news/current.js@' "$release/index.html" > "$backup/index.next"
+  sed 's@/website-assets/20261017-site02/content-news-20261018.js@/website-news/current.js@' "$homepage/index.html" > "$backup/index.next"
   printf '%s  %s\n' CONFIG_HASH "$backup/homepage.next" INDEX_HASH "$backup/index.next" | sha256sum -c -
 fi
 restore() {
@@ -75,8 +79,8 @@ restore() {
     mv "$release/news.rollback" "$content"
   fi
   if test "$bootstrap" = true; then
-    cp -p "$backup/index.before" "$release/index.rollback"
-    mv "$release/index.rollback" "$release/index.html"
+    cp -p "$backup/index.before" "$homepage/index.rollback"
+    mv "$homepage/index.rollback" "$homepage/index.html"
     cp -p "$backup/homepage.before" "$snippet"
     nginx -t && systemctl reload nginx
   fi
@@ -97,11 +101,11 @@ until curl -fsS https://shoumiren.online/website-news/current.js -o "$backup/con
   elapsed=$((elapsed+2))
 done
 if test "$bootstrap" = true; then
-  install -m 644 "$backup/index.next" "$release/index.news-next"
-  mv "$release/index.news-next" "$release/index.html"
+  install -m 644 "$backup/index.next" "$homepage/index.news-next"
+  mv "$homepage/index.news-next" "$homepage/index.html"
 fi
 curl -fsS https://shoumiren.online/ -o "$backup/index.public"
-cmp "$release/index.html" "$backup/index.public"
+cmp "$homepage/index.html" "$backup/index.public"
 curl -fsS https://canvas2.shoumiren.online/api/health/ready > "$backup/legacy-ready.public"
 python3 - "$backup/legacy-ready.public" <<'READY_CHECK'
 import json,sys
@@ -112,11 +116,11 @@ READY_CHECK
 cmp /etc/nginx/sites-available/shoumiren-live "$backup/main.before"
 cp -p "$content" "$backup/content.after"
 cp -p "$snippet" "$backup/homepage.after"
-sha256sum "$content" "$release/index.html" "$snippet"
+sha256sum "$content" "$homepage/index.html" "$snippet"
 trap - EXIT
 printf 'NEWS_PUBLISHED backup=%s\n' "$backup"
 '@
-$script = $script.Replace('DEPLOYED_RELEASE',$deployedRelease).Replace('BOOTSTRAP_FLAG',$bootstrapFlag).Replace('RUN_ID',$runId).Replace('CONTENT_HASH',$contentHash).Replace('CONTENT_BYTES',$contentBytes).Replace('INDEX_HASH',$indexHash).Replace('CONFIG_HASH',$configHash)
+$script = $script.Replace('DEPLOYED_RELEASE',$deployedRelease).Replace('HOMEPAGE_RELEASE',$homepageRelease).Replace('BOOTSTRAP_FLAG',$bootstrapFlag).Replace('RUN_ID',$runId).Replace('CONTENT_HASH',$contentHash).Replace('CONTENT_BYTES',$contentBytes).Replace('INDEX_HASH',$indexHash).Replace('CONFIG_HASH',$configHash)
 $encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($script.Replace("`r`n","`n")))
 if ($encoded.Length -gt 24576) { throw 'News payload exceeds Cloud Assistant size; keep website content compact before publishing' }
 $raw = & $cli ecs RunCommand --RegionId cn-qingdao --InstanceId.1 i-m5edijeycdxfyte4d9ig --Name shoumiren-news-publish --Type RunShellScript --CommandContent $encoded --ContentEncoding Base64 --KeepCommand false

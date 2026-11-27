@@ -1,0 +1,26 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 16507,
+    "url": "https://raw.githubusercontent.com/m-bain/whisperX/5d3678b8535698a2826a5db9eb3e4105aef85dd9/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 1297,
+    "url": "https://raw.githubusercontent.com/m-bain/whisperX/5d3678b8535698a2826a5db9eb3e4105aef85dd9/LICENSE"
+  },
+  {
+    "path": "pyproject.toml",
+    "status": 200,
+    "bytes": 2717,
+    "url": "https://raw.githubusercontent.com/m-bain/whisperX/5d3678b8535698a2826a5db9eb3e4105aef85dd9/pyproject.toml"
+  },
+  {
+    "path": "whisperx/asr.py",
+    "status": 200,
+    "bytes": 24416,
+    "url": "https://raw.githubusercontent.com/m-bain/whisperX/5d3678b8535698a2826a5db9eb3e4105aef85dd9/whisperx/asr.py"
+  }
+]

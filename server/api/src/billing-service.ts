@@ -8,6 +8,7 @@ import { hasUnconfirmedSubmission } from "./provider-submission.js";
 import type { ManualBillingResolutionInput } from "./operations-contract.js";
 import { volcengineArkAmount } from "./volcengine-ark-pricing.js";
 import { wangsuAmount } from "./wangsu-pricing.js";
+import { tiangangAmount } from "./tiangang-pricing.js";
 
 const TERMINAL_JOB_STATUSES = ["completed", "failed", "cancelled", "billing_pending"];
 const RECONCILE_DELAYS_SECONDS = [30, 120, 300, 900];
@@ -539,7 +540,7 @@ export class BillingService {
     const usage = asRecord(job.billing_meter_usage);
     const compiled = asRecord(job.compiled_request);
     const providerPaidAmount = isArkMeteredProvider(job.provider)
-      ? (job.provider === "wangsu" ? wangsuAmount : volcengineArkAmount)({
+      ? (job.provider === "tiangang" ? tiangangAmount : job.provider === "wangsu" ? wangsuAmount : volcengineArkAmount)({
           upstreamModel: stringValue(compiled.upstreamModel) || "",
           capability: String(job.capability || ""),
           usage,
@@ -551,8 +552,8 @@ export class BillingService {
         })
       : decimalValue(usage.third_party_consume_money) ||
         decimalValue(usage.consume_money);
-    if (job.provider === "wangsu" && providerPaidAmount === null)
-      return this.reviewWangsuUsage(String(job.id));
+    if (["wangsu", "tiangang"].includes(String(job.provider)) && providerPaidAmount === null)
+      return this.reviewMeteredUsage(String(job.id), job.provider === "tiangang" ? "天罡智算" : "网宿");
     const currency = job.provider === "wangsu"
       ? (job.capability === "image" ? "USD" : "CNY")
       : ["runninghub_global", "pinhaozhan"].includes(String(job.provider)) && stringValue(usage.currency)?.toUpperCase() === "USD" ? "USD" : "CNY";
@@ -564,8 +565,8 @@ export class BillingService {
       ? {
           ...usage,
           third_party_consume_money: providerPaidAmount,
-          billing_amount_source: job.provider === "wangsu" ? "wangsu_model_catalog" : "volcengine_official_list_price_2026-10-01",
-          ...(job.provider === "wangsu" ? { currency } : {}),
+          billing_amount_source: job.provider === "tiangang" ? "tiangang_public_direct_2026-11-26" : job.provider === "wangsu" ? "wangsu_model_catalog" : "volcengine_official_list_price_2026-10-01",
+          ...(["wangsu", "tiangang"].includes(String(job.provider)) ? { currency } : {}),
         }
       : providerPaidAmount !== null && originalAmount !== providerPaidAmount
         ? {
@@ -655,10 +656,10 @@ export class BillingService {
     );
   }
 
-  private async reviewWangsuUsage(jobId: string) {
+  private async reviewMeteredUsage(jobId: string, providerName: string) {
     await this.pool.query(
-      "update generation_jobs set billing_status='manual_review',billing_error='网宿终态实际用量未核实，保留积分预留等待核账',billing_next_check_at=null,updated_at=now() where id=$1",
-      [jobId],
+      "update generation_jobs set billing_status='manual_review',billing_error=$2,billing_next_check_at=null,updated_at=now() where id=$1",
+      [jobId, `${providerName}终态实际用量未核实，保留积分预留等待核账`],
     );
     return { status: "manual_review" };
   }
@@ -676,7 +677,7 @@ function isDirectMeteredProvider(value: unknown) {
   return isRunningHubProvider(value) || isArkMeteredProvider(value);
 }
 function isArkMeteredProvider(value: unknown) {
-  return value === "volcengine_ark" || value === "wangsu";
+  return value === "volcengine_ark" || value === "wangsu" || value === "tiangang";
 }
 function isManualReviewJob(job: Record<string, unknown>) {
   return (

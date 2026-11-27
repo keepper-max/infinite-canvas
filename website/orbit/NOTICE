@@ -1,0 +1,14 @@
+ORBIT
+Source repository: https://github.com/ryh842487118-bot/orbit
+
+This software includes work from the ORBIT project.
+ORBIT's original code and documentation are licensed under the
+Apache License, Version 2.0.
+
+Third-party materials retain their own licenses and attribution requirements.
+See assets/CREDITS.md for texture attribution and assets/THREE-LICENSE.txt
+for the Three.js license.
+
+Shoumiren integration: ORBIT v1.9.0, commit fb2316a8e679244b594e4679d9448937964967ad. Modified title and navigation; added homepage return link and attribution; removed third-party visit counter and AdSense account metadata.
+
+Performance integration: external fingerprinted scripts, styles and unchanged full-resolution textures; progressively loaded non-Earth textures; resized lossless WebP navigation thumbnails.

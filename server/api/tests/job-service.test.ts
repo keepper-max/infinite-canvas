@@ -8,6 +8,8 @@ import {
   JobService,
 } from "../src/job-service.js";
 import { createJobSchema } from "../src/job-contract.js";
+import { ProviderError } from "../src/provider.js";
+import { DomainError } from "../src/domain.js";
 import type { GenerationInput } from "../src/model-gateway.js";
 import {
   isStalledQueueJobError,
@@ -16,6 +18,26 @@ import {
 
 test("generation jobs do not retry automatically", () => {
   assert.equal(generationJobAttempts(), 1);
+});
+
+test("reference preparation failure occurs before dispatch and leaves the reservation releasable", async () => {
+  const sqls: string[] = [];
+  const row = { id: "staging-job", project_id: "project", node_key: "node", status: "pending",
+    provider: "wangsu", provider_submission_state: "not_started", input_snapshot: { references: [] } };
+  const pool = { async query(sql: string) {
+    sqls.push(sql);
+    if (sql.includes("select * from generation_jobs")) return { rows: [row], rowCount: 1 };
+    if (sql.includes("select status from generation_jobs")) return { rows: [{ status: "submitting" }], rowCount: 1 };
+    return { rows: [], rowCount: 1 };
+  } };
+  let called = false;
+  const executor = new JobExecutor(pool as never, { async compile() { return {}; } } as never,
+    { async prepare() { throw new ProviderError("PROVIDER_UPLOAD_FAILED", "暂存失败", true); },
+      async create() { called = true; } } as never, {} as never, { videoPollIntervalMs: 1000 } as never);
+  await assert.rejects(executor.execute(row.id, 1), (error: unknown) => error instanceof ProviderError);
+  assert.equal(called, false);
+  assert.ok(!sqls.some((sql) => sql.includes("provider_submission_state=")));
+  assert.equal(row.provider_submission_state, "not_started");
 });
 
 test("only BullMQ stalled failures trigger result recovery", () => {
@@ -138,7 +160,7 @@ test("artifact download resumes with Range and switches route after sustained lo
     );
     assert.deepEqual([...result], [1, 2, 3, 4]);
     assert.deepEqual(directRanges, ["bytes=0-3"]);
-    assert.deepEqual(alternateRanges, ["bytes=2-5"]);
+    assert.deepEqual(alternateRanges, ["bytes=2-3"]);
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -810,4 +832,44 @@ test("resuming a provider job does not depend on the current model catalog", asy
 
   assert.equal(compiled, false);
   assert.equal(resumed, true);
+});
+
+
+test("new canvas jobs enforce the active managed channel before reserving or queueing", async () => {
+  let queued = false;
+  let connected = false;
+  const pool = { async query(sql: string) {
+    return sql.includes("project_members") ? { rows: [{ role: "owner" }], rowCount: 1 } : { rows: [], rowCount: 0 };
+  }, async connect() { connected = true; throw new Error("must reject before transaction/reservation"); } };
+  const service = new JobService(pool as never, { async add() { queued = true; }, async remove() { return true; } }, {
+    async compile(_input: GenerationInput, executor: unknown, managedOnly: boolean) {
+      assert.equal(executor, pool);
+      assert.equal(managedOnly, true);
+      throw new DomainError("MODEL_NOT_AVAILABLE", "请刷新页面后重新选择模型", 422);
+    },
+  } as never, {} as never);
+  await assert.rejects(service.create("project", "user", {
+    modelId: "wangsu.video.doubao-seedance-2-5-260628", capability: "video", mode: "t2v", prompt: "test",
+    parameters: {}, nodeRevision: 0, idempotencyKey: "stale-channel",
+  }), (error: unknown) => error instanceof DomainError && error.code === "MODEL_NOT_AVAILABLE");
+  assert.equal(queued, false);
+  assert.equal(connected, false);
+});
+
+
+test("artifact download clamps the final Range to known size for OSS endpoints", async t => {
+  const controller = new AbortController();
+  const ranges: string[] = [];
+  t.mock.method(globalThis, "fetch", async (_url: unknown, init?: RequestInit) => {
+    const range = new Headers(init?.headers).get("range")!; ranges.push(range);
+    if (range === "bytes=0-3") return new Response(new Uint8Array([1, 2, 3, 4]), { status: 206, headers: { "content-range": "bytes 0-3/6", "content-length": "4" } });
+    if (range === "bytes=4-5") return new Response(new Uint8Array([5, 6]), { status: 206, headers: { "content-range": "bytes 4-5/6", "content-length": "2" } });
+    // The observed OSS behavior: an end beyond EOF returns the whole object as 200.
+    // Abort this regression fixture so broken code cannot enter an infinite retry.
+    controller.abort(new Error("requested Range exceeds known EOF"));
+    return new Response(new Uint8Array([1, 2, 3, 4, 5, 6]), { status: 200, headers: { "content-length": "6" } });
+  });
+  const bytes = await downloadBytes("https://media.example/video.mp4", controller.signal, 60_000, 1_000, undefined, undefined, undefined, 30_000, 64 * 1024, 4);
+  assert.deepEqual([...bytes], [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(ranges, ["bytes=0-3", "bytes=4-5"]);
 });

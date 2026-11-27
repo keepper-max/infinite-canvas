@@ -15,6 +15,7 @@ import {
 import { RunningHubProvider } from "./runninghub-provider.js";
 import { VolcengineArkProvider } from "./volcengine-ark-provider.js";
 import { WangsuProvider } from "./wangsu-provider.js";
+import { TiangangProvider } from "./tiangang-provider.js";
 import { ProviderRouter } from "./provider-router.js";
 import {
   isStalledQueueJobError,
@@ -71,6 +72,7 @@ await gateway
   );
 await gateway.refreshVolcengineArkCatalog();
 await gateway.refreshWangsuCatalog();
+await gateway.refreshTiangangCatalog();
 const runningHubProvider = new RunningHubProvider(
   config.runningHub,
   config.jobs.submitTimeoutMs,
@@ -106,6 +108,10 @@ const provider = new ProviderRouter(
     ...(config.wangsu ? [[
       "wangsu",
       new WangsuProvider(config.wangsu, config.jobs.submitTimeoutMs, storage),
+    ] as [string, GenerationProvider]] : []),
+    ...(config.tiangang ? [[
+      "tiangang",
+      new TiangangProvider(config.tiangang, config.jobs.submitTimeoutMs, storage),
     ] as [string, GenerationProvider]] : []),
   ]),
 );

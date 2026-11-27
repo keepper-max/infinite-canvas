@@ -98,6 +98,8 @@ import {
     sourceNodeReferenceImages,
 } from "@/lib/canvas/canvas-generation-helpers";
 import { getNodeDefinition, isBuiltinNodeType as isBuiltinType, useNodeRegistryVersion } from "@/lib/canvas/node-registry";
+import { copyCanvasNodeMetadata } from "@/lib/canvas/canvas-copy-metadata";
+import { matchesCanvasJob, failVideoResult } from "@/lib/canvas/canvas-job-state";
 import { registerBuiltinNodes } from "@/components/canvas/nodes/builtin-nodes";
 import { registerKnowledgeNodes } from "@/components/canvas/nodes/knowledge-node";
 import { knowledgeDragType, referenceSummary, type KnowledgeReference } from "@/services/api/knowledge-canvas";
@@ -649,7 +651,7 @@ function InfiniteCanvasPage({ projectId }: { projectId: string }) {
                 if (!event.nodeId) return;
                 setNodes((previous) =>
                     previous.map((node) =>
-                        node.id === event.nodeId && node.type !== POSE_COSTUME_NODE_TYPE
+                        matchesCanvasJob(node, event) && node.type !== POSE_COSTUME_NODE_TYPE
                             ? {
                                   ...node,
                                   metadata: {
@@ -1485,6 +1487,7 @@ function InfiniteCanvasPage({ projectId }: { projectId: string }) {
             id,
             title: `${source.title} Copy`,
             position: { x: source.position.x + 36, y: source.position.y + 36 },
+            metadata: copyCanvasNodeMetadata(source.metadata),
         };
 
         setNodes((prev) => [...prev, next]);
@@ -1541,7 +1544,7 @@ function InfiniteCanvasPage({ projectId }: { projectId: string }) {
                     x: node.position.x + dx,
                     y: node.position.y + dy,
                 },
-                metadata: node.metadata ? { ...node.metadata } : undefined,
+                metadata: copyCanvasNodeMetadata(node.metadata),
             };
         });
 
@@ -3456,6 +3459,12 @@ function InfiniteCanvasPage({ projectId }: { projectId: string }) {
                             generationContext.referenceAudios,
                             nodeId,
                         );
+                    } catch (error) {
+                        if (!isGenerationCanceled(error)) {
+                            const errorDetails = error instanceof Error ? error.message : t("canvas.projectPage.generationFailed");
+                            setNodes((prev) => failVideoResult(prev, videoId, errorDetails));
+                        }
+                        throw error;
                     } finally {
                         finishGenerationRequest(videoId, controller);
                     }

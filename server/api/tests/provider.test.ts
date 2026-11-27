@@ -22,6 +22,24 @@ test("provider errors returned to users hide supplier branding", () => {
 test("provider errors translate common reference failures into Chinese", () => {
   assert.equal(
     providerUserMessage(
+      "获取素材超时，请确认链接可访问后重试。 DoCall CreateAsset: RequestError: send request failed caused by: Post: context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+      "视频生成失败",
+    ),
+    "参考素材下载超时，请重试",
+  );
+  assert.equal(
+    providerUserMessage(
+      "素材 content[8].image_url.url（重试已耗尽） 获取素材超时: InvalidParameter.DownloadFailed: tos: read body err:context deadline exceeded",
+      "生成失败",
+    ),
+    "参考素材下载超时，请重试",
+  );
+  assert.equal(
+    providerUserMessage("InvalidParameter: content[8].image_url.url invalid dimensions", "生成失败"),
+    "参考素材参数不符合模型要求，请检查素材规格后重试",
+  );
+  assert.equal(
+    providerUserMessage(
       "image data 5 failed: Image exceeds the maximum allowed total pixels",
       "生成失败",
     ),
@@ -189,6 +207,26 @@ test("provider sends local job id as trace headers and preserves upstream trace"
     assert.equal(new Headers(headers).get("X-Request-ID"), "local-job-1");
     assert.equal(result.billingTraceId, "upstream-trace-1");
     assert.deepEqual(result.usage, { generated_images: 1 });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("image output format is forwarded and retained in URL and base64 artifact types", async () => {
+  const originalFetch = globalThis.fetch;
+  let submitted: Record<string, unknown> = {};
+  globalThis.fetch = async (_url, init) => {
+    submitted = JSON.parse(String(init?.body));
+    return Response.json({ data: [{ b64_json: "AA==" }, { url: "https://example.invalid/result" }] });
+  };
+  try {
+    const provider = new Token360Provider({ baseUrl: "https://example.invalid", apiKey: "test-only", catalogUrl: "" }, 0);
+    for (const [format, mime] of [["png", "image/png"], ["jpeg", "image/jpeg"], ["webp", "image/webp"], ["gif", "image/gif"], ["svg", "image/svg+xml"]]) {
+      const result = await provider.create({ modelId: "image.test", upstreamModel: "image-test", providerId: "token360",
+        capability: "image", mode: "t2i", prompt: "test", parameters: {}, upstreamParameters: { output_format: format } });
+      assert.equal(submitted.output_format, format);
+      assert.deepEqual(result.artifacts?.map((artifact) => artifact.mimeType), [mime, mime]);
+    }
   } finally {
     globalThis.fetch = originalFetch;
   }

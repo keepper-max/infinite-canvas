@@ -100,14 +100,18 @@ export function AuthGate({ children }: { children: ReactNode }) {
     useEffect(() => {
         if (!session) return;
         const controller = new AbortController();
-        void Promise.all([import("@/services/api/image"), import("@/stores/use-config-store")])
+        let syncing = false;
+        const syncCatalog = () => {
+            if (document.visibilityState !== "visible" || syncing || controller.signal.aborted) return;
+            syncing = true;
+            void Promise.all([import("@/services/api/image"), import("@/stores/use-config-store")])
             .then(async ([{ fetchManagedModelCatalog }, configModule]) => {
                 const { encodeChannelModel, modelMatchesCapability, modelOptionsFromChannels, useConfigStore } = configModule;
                 const current = useConfigStore.getState().config;
                 const managed = current.channels.find((channel) => channel.managed);
                 if (!managed) return;
                 const models = await fetchManagedModelCatalog(managed, controller.signal);
-                if (controller.signal.aborted || !models.length) return;
+                if (controller.signal.aborted) return;
                 const latest = useConfigStore.getState().config;
                 const channels = latest.channels.map((channel) => (channel.managed ? { ...channel, models } : channel));
                 const next = { ...latest, channels, models: modelOptionsFromChannels(channels) };
@@ -129,9 +133,17 @@ export function AuthGate({ children }: { children: ReactNode }) {
             })
             .catch((error) => {
                 if (!controller.signal.aborted) console.warn("Managed model catalog sync failed", error);
-            });
-        return () => controller.abort();
-    }, [session]);
+            }).finally(() => { syncing = false; });
+        };
+        syncCatalog();
+        window.addEventListener("focus", syncCatalog);
+        document.addEventListener("visibilitychange", syncCatalog);
+        return () => {
+            controller.abort();
+            window.removeEventListener("focus", syncCatalog);
+            document.removeEventListener("visibilitychange", syncCatalog);
+        };
+    }, [session, location.pathname]);
 
     if (state === "loading" || (state === "ready" && !shellReady)) return <FullScreenStatus text="正在进入工作台…" />;
     if (state === "signed-out") {

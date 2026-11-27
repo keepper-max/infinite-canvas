@@ -106,6 +106,9 @@ services:
       VOLCENGINE_ARK_CATALOG_URL: ${VOLCENGINE_ARK_CATALOG_URL:-https://ark.cn-beijing.volces.com/api/v3/models}
       AIGATEWAY_TOKEN: ${AIGATEWAY_TOKEN:-}
       WANGSU_API_BASE_URL: ${WANGSU_API_BASE_URL:-https://api.edgecloudapp.com/v2/llm/doubao}
+      TIANGANG_API_KEY: ${TIANGANG_API_KEY:-}
+      TIANGANG_CHAT_API_BASE_URL: ${TIANGANG_CHAT_API_BASE_URL:-https://api.tiangangaitp.com}
+      TIANGANG_API_BASE_URL: ${TIANGANG_API_BASE_URL:-https://api-ml.tiangangaitp.com/api/v3}
       PINHAOZHAN_API_KEY: ${PINHAOZHAN_API_KEY:-}
       PINHAOZHAN_API_BASE_URL: ${PINHAOZHAN_API_BASE_URL:-https://pinhaozhan.vip}
     depends_on:
@@ -177,6 +180,9 @@ services:
       VOLCENGINE_ARK_CATALOG_URL: ${VOLCENGINE_ARK_CATALOG_URL:-https://ark.cn-beijing.volces.com/api/v3/models}
       AIGATEWAY_TOKEN: ${AIGATEWAY_TOKEN:-}
       WANGSU_API_BASE_URL: ${WANGSU_API_BASE_URL:-https://api.edgecloudapp.com/v2/llm/doubao}
+      TIANGANG_API_KEY: ${TIANGANG_API_KEY:-}
+      TIANGANG_CHAT_API_BASE_URL: ${TIANGANG_CHAT_API_BASE_URL:-https://api.tiangangaitp.com}
+      TIANGANG_API_BASE_URL: ${TIANGANG_API_BASE_URL:-https://api-ml.tiangangaitp.com/api/v3}
       PINHAOZHAN_API_KEY: ${PINHAOZHAN_API_KEY:-}
       PINHAOZHAN_API_BASE_URL: ${PINHAOZHAN_API_BASE_URL:-https://pinhaozhan.vip}
     depends_on:

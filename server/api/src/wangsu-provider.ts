@@ -5,6 +5,7 @@ import { DomainError } from "./domain.js";
 import { fetchRemoteMedia } from "./remote-media.js";
 import { ProviderError, readBillingTrace, type GenerationProvider, type ProviderArtifact, type ProviderResult } from "./provider.js";
 import { VolcengineArkProvider } from "./volcengine-ark-provider.js";
+import { inlineWangsuImages, WANGSU_VIDEO_MAX_REQUEST_BYTES, wangsuRequestTooLarge } from "./wangsu-inline-references.js";
 
 export const WANGSU_IMAGE_MODELS = ["gpt-image-2.5-flare", "gpt-image-2.5-sunburst"] as const;
 
@@ -14,8 +15,23 @@ export class WangsuProvider implements GenerationProvider {
     this.video = new VolcengineArkProvider(config, submitTimeoutMs, storage, "wangsu_model_catalog", false);
   }
 
+  async prepare(request: CompiledGenerationRequest, signal?: AbortSignal) {
+    if (!this.config.apiKey) throw new ProviderError("PROVIDER_AUTH_FAILED", "模型服务尚未配置", false);
+    if (request.capability !== "video") return request;
+    const prepared = await inlineWangsuImages(request, this.storage, signal);
+    const body = await this.video.videoRequestBody(prepared);
+    // Wangsu gateway boundary verified using invalid-model, non-generating requests.
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > WANGSU_VIDEO_MAX_REQUEST_BYTES)
+      throw wangsuRequestTooLarge();
+    return prepared;
+  }
+
   async create(request: CompiledGenerationRequest, correlationOrSignal?: string | AbortSignal, signal?: AbortSignal): Promise<ProviderResult> {
-    if (request.capability === "video") return this.video.create(request, correlationOrSignal, signal);
+    if (request.capability === "video") {
+      const requestSignal = correlationOrSignal instanceof AbortSignal ? correlationOrSignal : signal;
+      const staged = await this.prepare(request, requestSignal);
+      return this.video.create(staged, correlationOrSignal, signal);
+    }
     if (request.capability !== "image" || !WANGSU_IMAGE_MODELS.includes(request.upstreamModel as typeof WANGSU_IMAGE_MODELS[number]) || !["t2i", "i2i"].includes(request.mode))
       throw new ProviderError("PROVIDER_SCHEMA_UNSUPPORTED", "网宿暂不支持该模型或生成模式", false);
     if (!this.config.apiKey) throw new ProviderError("PROVIDER_AUTH_FAILED", "模型服务尚未配置", false);

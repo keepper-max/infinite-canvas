@@ -1,0 +1,3 @@
+canvas A 47.104.87.208，TTL 600，RecordId 2111090754755426304。新平台截图国内 CNAME cname-cn.token6688.com。原画布站点 /etc/nginx/sites-available/shoumiren-canvas。
+新增 canvas2 A RecordId 2115719550582074368。边缘回滚备份 /root/shoumiren-canvas2-20261029/nginx-before.tgz；canvas.before 与 canvas2.after 保留。证书有效期至 2027-01-27，已配置自动续期及独立 reload hook。回滚 canvas 解析：将原记录 2111090754755426304 恢复 Type=A、Value=47.104.87.208、TTL=600；操作前核对当前记录，避免覆盖后续变更。
+切换后排查：dns9/dns10.hichina.com 权威均 CNAME cname.token6688.com；1.1.1.1 与 8.8.8.8 返回新平台链路 178.98.18.115-118；223.5.5.5 的 A 查询仍返回旧站 47.104.87.208，剩余 TTL 441 秒。新平台 178.98.18.118 通过 Host canvas.shoumiren.online 的 HTTP 访问返回 530，HTML title 域名未配置；严格 HTTPS 校验仍 SEC_E_UNTRUSTED_ROOT。判定同时存在递归 DNS 旧缓存及平台边缘域名尚未就绪，不能仅归因浏览器缓存。

@@ -309,6 +309,35 @@ test("catalog-defined scalar video parameters map and validate generically", asy
   );
 });
 
+test("image catalog parameters survive compilation and validate before submission", async () => {
+  const metadata = {
+    modelType: "IMAGE_GENERATION",
+    supported_parameters: ["n", "size", "quality", "images", "complexity", "moderation", "output_format"],
+    effectiveDefaultParams: { complexity: "high", moderation: "auto", output_format: "png" },
+    normalizedApiParameterSchema: { fields: [
+      { name: "complexity", type: "string", enum: ["low", "medium", "high"], playground_visible: true, request_role: "model_parameter" },
+      { name: "moderation", type: "string", enum: ["auto", "low"], playground_visible: true, request_role: "model_parameter" },
+      { name: "output_format", type: "string", enum: ["png", "jpeg", "webp"], playground_visible: true, request_role: "model_parameter" },
+      { name: "partial_images", type: "integer", playground_visible: true, request_role: "protocol_control" },
+      { name: "mask", type: "string", playground_visible: true, transport_only: true },
+    ] },
+  };
+  const profile = catalogModelProfile(metadata);
+  assert.ok(profile);
+  const model = gateway({ ...definition, capability: "image", catalog_metadata: metadata,
+    modes: profile.modes, accepted_parameters: profile.acceptedParameters,
+    required_parameters_by_mode: profile.requiredParametersByMode,
+    limits: profile.limits, parameter_map: profile.parameterMap } as typeof definition);
+  const input = { modelId: "image.test", capability: "image" as const, mode: "t2i" as const, prompt: "test",
+    parameters: { size: "1536x864", complexity: "medium", moderation: "low", outputFormat: "webp", partialImages: 3, mask: "hidden" } };
+  assert.deepEqual((await model.compile(input)).upstreamParameters,
+    { size: "1536x864", complexity: "medium", moderation: "low", output_format: "webp" });
+  assert.deepEqual((await model.compile({ ...input, parameters: {} })).upstreamParameters,
+    { complexity: "high", moderation: "auto", output_format: "png" });
+  await assert.rejects(model.compile({ ...input, parameters: { complexity: "invalid" } }),
+    (error: unknown) => error instanceof DomainError && error.code === "INVALID_MODEL_PARAMETER");
+});
+
 test("drama jobs preserve a strict trace without forwarding it as a model parameter", () => {
   const input = createJobSchema.parse({
     nodeId: "drama:seedance-skill-1",

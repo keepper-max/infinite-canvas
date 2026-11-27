@@ -19,7 +19,11 @@
       <div class="section-head"><span class="step">01</span><h2>出生资料</h2><span class="quiet">单人排盘</span></div>
       <form id="birth-form" novalidate>
         <fieldset id="birth-fields" disabled>
-          <label for="birth-date">出生日期 <span>公历</span></label><input id="birth-date" name="date" type="date" autocomplete="off" required>
+          <div id="birth-date-fields" role="group" aria-labelledby="birth-date-label">
+            <p id="birth-date-label" class="date-label">出生日期 <span>公历</span></p>
+            <div class="birth-date-inputs"><div><label for="birth-year">年</label><input id="birth-year" aria-label="出生年份" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="例如 1998" autocomplete="bday-year" required></div><div><label for="birth-month">月</label><select id="birth-month" aria-label="出生月份" autocomplete="bday-month" required></select></div><div><label for="birth-day">日</label><select id="birth-day" aria-label="出生日" autocomplete="bday-day" required></select></div></div>
+            <p id="birth-date-hint" class="hint" aria-live="polite">年份直接输入四位数字，月份和日期分别选择，无需逐月翻日历。</p>
+          </div>
           <div class="form-pair"><div><label for="birth-time">出生时间 <span>时 : 分</span></label><input id="birth-time" name="time" type="time" required></div><div><label for="gender">性别</label><select id="gender" name="gender"><option value="male">男</option><option value="female">女</option></select></div></div>
           <label for="birthplace">出生地</label><input id="birthplace" name="birthplace" type="text" placeholder="例如：北京市海淀区" autocomplete="off" required>
           <p class="hint">首版使用北京时间 UTC+8 标准时间；历史夏令时请先换算。地点名称用于记录，不会自动推测经度。</p>

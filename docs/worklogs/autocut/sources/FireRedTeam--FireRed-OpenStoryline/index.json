@@ -1,0 +1,24 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 17372,
+    "url": "https://raw.githubusercontent.com/FireRedTeam/FireRed-OpenStoryline/c9e945215586f45c12a61c1951ee9a8e9c43a027/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 11381,
+    "url": "https://raw.githubusercontent.com/FireRedTeam/FireRed-OpenStoryline/c9e945215586f45c12a61c1951ee9a8e9c43a027/LICENSE"
+  },
+  {
+    "path": "pyproject.toml",
+    "status": 404
+  },
+  {
+    "path": "requirements.txt",
+    "status": 200,
+    "bytes": 457,
+    "url": "https://raw.githubusercontent.com/FireRedTeam/FireRed-OpenStoryline/c9e945215586f45c12a61c1951ee9a8e9c43a027/requirements.txt"
+  }
+]

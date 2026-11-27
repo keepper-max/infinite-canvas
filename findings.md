@@ -1,5 +1,26 @@
 # AI 漫剧生产画布 2.0：事实与决策
 
+## 网宿图片零Token省略回执
+
+- 原任务 `15847f6e-c003-4695-967b-099fa60f0774` 的 provider_submission_state=resolved，artifact_count=1，status=billing_pending，billing_status=manual_review；图片回传成功，未收费交付。
+- 原回执 input_tokens=395、input_tokens_details={text_tokens:395}、output_tokens=1078、output_tokens_details={image_tokens:1078}、total_tokens=1473；缺失image_tokens由输入总数等式可唯一确定为0，精确成本0.034315 USD。不能将未知用量一律补零。
+
+## 网宿 GPT Image 2.5
+
+- 公开模型详情和示例接口确认 `gpt-image-2.5-flare`、`gpt-image-2.5-sunburst` 均走 `/v2/llm/images/generations` JSON 或 `/v2/llm/images/edits` multipart；原网宿 Base URL 带 `/doubao`，不能直接复用图片路径。
+- 两型号目录牌价均为美元/百万 Token：文字输入5、图片输入8、图片输出30、文字缓存1.25、图片缓存2。仅有汇总Token不足以核算，细分缺失或缓存无法拆分时应待核账。
+- 现有图片前端按服务端目录生成参数，任务层已有图片 bytes/URL 入库；新适配可复用 ObjectStorage 与防SSRF的 fetchRemoteMedia，不改素材和视频生命周期。
+
+## 网宿 Seedance 2.5 接入核查
+
+- 用户截图确认 Base URL 为 `https://api.edgecloudapp.com/v2/llm`，提供 OpenAI 兼容 `/videos`、`/videos/{video_id}`、`/videos/{video_id}/content`；上游模型由用户指定为 `doubao-seedance-2-5-260628`。
+- 根地址及猜测的文档地址返回 502，但无凭据访问 `/v2/llm/models` 返回 401；不能将根地址 502 等同于模型 API 整体不可用。
+- 当前后台内置渠道枚举、API 启动、worker 注册、模型目录和账本均需核对；现有 Token360 视频接口前缀为 `/v1/videos`，不能只改 Base URL。
+- 官方产品页给出的文档入口为 `https://www.wangsu.com/document/eca/aigateway001`，Web 读取返回 406，待从用户已有控制台核实创建示例。
+- 后续从用户已有控制台读到公开文档域名 `doc.model-store.ai`，其模型详情与示例接口可直接读取；已核实豆包原生创建/查询端点，故直接复用方舟适配器，无需猜测 OpenAI 兼容素材字段。
+- 网宿模型价格表四档为 70/42/77/46 元每百万 Token，与现有 Seedance 2.5 算法相同；未知用量保留预留，失败本身不标记免费。
+- 当前后台采用全局画布渠道，网宿仅视频，切换后其他类型不展示；已在后台提示且未自动切换。时长继承既有目录 5/10 秒，扩展 30 秒留待确认行为边界。
+
 ## 支付宝电脑网站支付正式接入（2026-09-24）
 
 - 线上权威仓库为 `keepper-max/infinite-canvas` 的本地发布副本，当前基线提交为 `eb29db3`；实验仓库存在大量未提交改动，不参与本轮。
@@ -615,3 +636,118 @@
 R1.1：生产 current 仍为 r1p-c70daebd53d8，API/Web/Worker健康，43份迁移无新增。原HEAD仍6b71618，既有已上线基线未提交，本次按仓库发布规则全部提交并保留源码快照。
 
 R1.1 发布结论：Git归档必须强制LF（SQL增加专用gitattributes）；增量Web镜像COPY后必须恢复静态目录a+rX，并以nginx用户验证新JS/CSS可读，不能只看根HTML健康。最终生产制品与回滚入口记录于ops/releases/v0.16.33.md。
+
+## AutoCut 初始审计
+- 正式前端为 Vite/React/Ant Design，并非 Next.js；后端 Hono/PostgreSQL/Drizzle/BullMQ/Redis/S3。
+- 已有 CompositionService 和 CompositionExecutor、不可变资产版本、安全直传及 Native Agent Runtime；需进一步检查可复用边界。
+- 当前工作区已有 pinhaozhan 与 DeepSeek 测试改动，保持不动。
+- 本机已有 H 盘 FFmpeg/FFprobe；不需要安装 GPU 模型。
+
+## AutoCut 最终关键事实
+- 生产应用通过指定 shoumiren-production 只读核查为 24 核/约 62 GB 内存/根分区剩余约 82 GB；该快照不是容量压测。
+- 旧 CompositionExecutor 未保留视频原声；新执行模块避免改动漫剧稳定链路，使用参数数组/协议格式白名单/流式真实 SHA-256/独立临时目录。
+- LLM 直接生成最终工程曾伪造 UUID 与时长；正确层为模型返回序号/选段，程序编译全部 ID/时间算术，再验证最终 Schema。
+- Native Agent 付费 Runtime 绑定原对话 Run/Step，不伪造对话复用；AutoCut 专用 Worker 复用原 JobService/积分/账单，模型不依赖 Codex。
+- 97 项针对性测试及 8 项真实浏览器检查通过；原声/字幕/图片/额外音轨实际 MP4 通过。原生助手聊天工具、云 ASR 计费和 Linux ASR 制品仍需补齐。
+- 实际模型四次共 16609 Token、¥0.02307552，隔离账本 5 积分；原生产用户余额未改。请求参数4000不等于含思考总Token上限（实测7013）；启用需验证保守报价，Qwen关闭思考的独立图片调用返回49 Token。
+- 成片再次 ASR 保留四句完整含义；固定局部图片盲读 AUTOCUT Q7K9 成功，证明不是只用转写伪装视觉能力。
+
+## AutoCut 稳定性结论
+首次规划独立strict schema + 编译期ASR映射解决真实失败；新模型原文/旧失败原文固定为fixture，102项检查通过。新成片4句再转写一致，客观PTS起点0，不能外推真人感知同步。常驻模式本机热识别约1.31秒，但空闲树RSS约4.05GB、启动观测约5.56GB，因此保留显式选项。四类实拍缺授权素材，未引入新剪辑组件；Linux锁定/manifest/配方准备完成，镜像未构建（现有Docker数据盘C），生产保持不变。
+
+AutoCut 上线巡检：生产实际运行 stream51-726ca01bea16，current 链接是历史目录，不可作为实际运行版本。主站健康，24线程、可用内存约59GB、可用磁盘82GB，77个active账号，49项迁移至0054。用户已确认2CPU/10GiB/20GiB、每用户2/全局20/单任务10元。只补准入保护/反馈，不修改剪辑算法。首次辅助编辑脚本编码失败，无源码写入；改用UTF8后类型检查通过。
+
+生产实测结论：普通账号实时isAdmin=false，公开status开启，跨工程/资产404与画布403，无白名单。其首任务真实VLM给视频0-0候选被严格拒，原费用保留；明确新任务复用ASR缓存并重新分析/规划后真实输出7.320秒，未改原响应。管理员旧原任务复用原2个付费job恢复成功；活动取消/手动渲染恢复无新收费。全阶段5个独立模型job供应商费用0.00278113元，既有平台扣5积分=0.05元，均结算released。正常账号、新注册默认可用；不调整身份/会员/充值/余额，只结算实际验收费。3短会话精确撤销，HTTPS401，其他会话未动。CPU2/内存10GiB/磁盘20GiB真实硬限，回滚不做down migration，不删账单资产。
+
+P1 初审代码事实：V1 schema_version=1，有tracks(video/audio)，校验仅一条连续不重叠video主轨；audio可独立且混音，字幕顶层数组。effects仅volume/muted，transitions cut/fade实际为片段头尾淡入淡出，并非两片段叠化。前端预览历史成片MP4而非实时源素材，数字入出点与reflow映射字幕；只有undo栈。save以CAS revision插入新文档，restore调用save创建向前版本，不回退旧revision。ASR/model/credits保持现状。发现剪映11.5，其他客户端未检出。
+
+P1 内部媒体回归发现 FFmpeg9 移除 filter_complex_script，改为能力探测；Windows字体由fontfile显式选择，避免Fontconfig缺失崩溃。锁定剪映SDK实际使用append_track/TrackSpec，且AudioSegment拒绝视频容器，故原声提取临时WAV后打包。
+
+生产P1部署完成；本机QA旧CRLF迁移与Git LF不同，未改迁移校验/哈希，转用生产备份的独立Linux副本回归通过。sudo非交互不可用，未绕过权限或关闭监控，健康复核后显式恢复原准入。SDK采用7包SHA锁离线安装。
+
+全站积分显示：生产全局倍率1.2、100积分/元、逐笔ceil；AutoCut原cost_cny是供应商成本，实际credit_points已含加价。cents预算字段在现有体系与积分数值相同，不得再乘1.2。后台汇总改读逐笔charged积分；充值/汇率/人工原币核账仍保留真实资金单位。
+
+## AutoCut v0.16.60 发布
+生产v59健康，53GiB可用盘/约58GB可用内存。只发布自动人声避让；未提交DS/官网/推荐页保持。
+
+AutoCut v60发布完成：代码2faadb6及标签推送；API/CPU/Web已上线，双账号与两条无付费线上成片通过，全账号开放、监控正常、备份/回滚就绪。详见ops/releases/v0.16.60-autocut-audio-avoidance.md。
+
+## 姿势与服装参考库
+- 上游提交：0cc039e096ac4ec2e2a24c2972e5e9c930235cb1。稀疏检出源码/元数据，未检出图片归档。MIT 明确排除图片、原始数据和第三方翻译。姿势/服装再分发授权只给上游仓库；人物声明 CC0 但请求避免转载，需核查原站。
+
+
+- 已核对原站当前条款：pose、costume、pose-depth 均明确禁止批量下载及转载。portrait 为 CC0-1.0，并另有避免再分发的请求。人物单张 HEAD 返回 200 / ACAO:*（仅是技术可达证据，不作为授权证明）。
+- 实现采用注册扩展节点 + 项目画布 metadata；后端 syncAssetLinks 会递归提取 assetVersionId 并核对所属项目，既有资产/任务 API 再次校验权限。组合和结果快照仅保存资产版本引用。
+- 受管任务使用显式 projectId/nodeId、持久化幂等操作号、服务端 trace；结果资产 provenance 会保存 trace 与 inputAssetVersionIds。
+- 新增 8 项无费用单元测试通过。完整浏览器/服务端核验进行中。
+
+
+
+- 自动验证：web typecheck 与生产构建通过；8 项前端逻辑测试、3 项新增后端契约/权限测试、21 项既有相关回归通过。浏览器首轮 5 组通过，正在追加组合保存、取消、失败重试和深色主题。没有付费生图。
+- 来源与实现边界见 docs/worklogs/pose-costume/README.md；版权已补 THIRD_PARTY_NOTICES，Unreleased/pending-test/todo 已按本次实际范围增量追加。
+
+
+### 参考库最终核验
+- 已完成代码、来源审计和交付文档。web 类型/构建通过；8 项前端、3 项新增后端和 21 项相关回归通过；7 组受控浏览器验收通过，无页面异常、无受限图片请求、无付费调用。
+- 真实生图与生产双账号/对象存储联调待确认费用与授权后人工验收，未提交/推送/部署。详见 docs/worklogs/pose-costume/README.md 和 verification.md。
+
+## 个人非商用试用补充
+- 按用户补充需求启用本地 loopback 开发环境的原站姿势/服装图片浏览、逐张参考导入和姿势深度图切换；公开发布构建门控保留。
+- 线稿/深度图按实际来源 URL 去重，保留编号、视角、原站和用途限制；深度图只作普通多图参考。
+- web 类型检查、11 项单元测试与 7 组受控浏览器检查通过；选中姿势/服装原图 HEAD 200 且支持跨域。未调用付费模型、未提交/推送/部署。
+
+## 顶部参考库入口
+- 按截图增加桌面/手机导航入口，当前项目内打开或默认项目跳转；复用画布节点、持久化与面板。
+- 完整页面复测发现同画布 query 打开被旧 useBlocker 的布尔条件拦截；仅豁免同路径的参考库打开参数，其他离开保护保留。类型检查和 14 项测试通过。
+- 继续沿用同一功能既有 commit/push/部署授权，仅发布本次入口增量，无付费模型验证。
+
+## 紫微排盘
+参考源码 a600484a49255039d0725f1ba9e11ca81a948f97；MIT。generateChart 接受公历排盘日与 0-11 地支时辰；true-solar-time 负责一次校正及晚子换日。画布 metadata 是 JSON，服务器保留扩展字段；resource.text 会进入现有 requestImageQuestion / managed job.prompt。不使用数据集或 /api/interpret。
+
+紫微验证定位：现有生成流程会将编辑结果放到新的子文本节点；重试必须记录原生成节点 ID 和原始创作要求，不能仅重放已含旧命盘的 metadata.prompt。出生表单改用既有 Drawer 形态，避免节点底部超长 Panel 引发容器滚动。
+
+用户更正：需求是官网独立功能。website 是静态官网，与 canvas.shoumiren.online 的工作台分开。参考项目排盘在浏览器本地完成，/api/interpret 未开源且未查到第三方公开接入文档；不能把线上网站默认为代算API。首版移至website/ziwei独立包，不需要大数据集。
+
+- 官网紫微独立页面已发布 site14：公网排盘/保存恢复/过期结果/复制导出及手机验证通过；格局知识 prompt 已接入，DS 同源接口预留 503。原库与大型数据集未使用，未 commit/push/建分支。
+
+- 最新官网 site15 已启用网页内 DS V4.1 Flash 1017：Key 仅置服务器私有env，复用画布文本provider；真实Redis原子限额与幂等通过，公网真实两次成功和第三次429（伪造IP无效）通过，当前测试出口未重置。8项单测和公网页面测试通过。发布/回滚见 ops/releases/website-ziwei-ai.md。
+
+## 网宿素材出口
+ECS 出网3Mbps；7张17.1MB参考图公网并发34～41秒，内网141ms。用户已同意调整为云对象存储签名直链；禁止改原素材或绕过权限，现有备份R2需核查而非直接复用备份命名空间。
+
+
+网宿云暂存：现有所谓R2目录是历史版本命名，并无可用生产云桶。阿里云OSS原生SDK只读列桶返回403 UserDisable（可能未开通/账号受限）；官方AWS兼容endpoint格式为s3.oss-cn-qingdao.aliyuncs.com，不能沿用原生endpoint猜测。准备阶段必须置于dispatching之前，避免上传失败被当成供应商计费未知。
+
+
+网宿最终选择：用户取消OSS，接受Base64直传。64MiB按完整原生JSON UTF-8核算，原生构造器复用以避免首尾帧/多参考映射分叉；prepare位于dispatching之前。仅平台参考图内嵌，视频/音频不改变。113项本地隔离回归通过。
+
+
+网宿真实反馈推翻仅64MB原生限制判断：b2ecf4b5网关400 request body too large，无provider_job_id，manual_review。三个画布loading副本58PYb2QRYCs58Y92CbyCs / EvjPNhAGcSG8yzQ4mUjpt / -IKaPG3GI1KDg5CwlgZ7z引用095a/e6ca/b2ec三个failed原节点任务；原任务node_key均video-1795171199495-7lirf，无活跃任务。复制/粘贴继承metadata，实时事件只按原nodeId派发，存在假生成问题。未生产回写或重发。
+
+
+网宿实际限制核实：31,457,280字节JSON（无效model、空content）返回404 model_not_found；31,457,281字节返回400 body_error request body too large。原生64MiB不适用于本网关。13PNG无损WebP编码逐张rawRGBA一致，原30,590,361字节->20,767,136字节，估计Base64 27,689,516字节。用户明确确认30MiB及无损方案；不做付费生成实测。Canvas MCP get_state fetch failed，后续用既有权限及revision后台保存修复3个误继承任务副本。
+
+
+更正三个节点的根因：追到project.tsx video生成分支，NanoID节点是新建结果节点（completeVideoNodeTask把jobNodeId传来源nodeId）；失败外层只改来源、实时事件也只按来源nodeId匹配，导致结果节点漏错误。不能继续把这3例称为复制节点继承。已补结果节点本地catch及jobId事件映射；普通duplicate/paste确实继承运行态，另已独立修复。Linux测试首次失败因/tests目录无法解析新增测试中的sharp包，调整挂载到/app/tests，不改应用依赖，正重跑候选。
+
+
+天罡新增供应商：当前生产API/Worker为wangsu-size，Web为ziwei-route-20261124；必须保留新补的紫微Nginx路由并按AGENTS新增规则校验。以Tiangang API /api/v3原生任务接口新增独立provider，禁用failedTasksAreFree推断；成本使用已核实公开直客费率（480/720无视频50.4/含视频30.24，1080 55.44/33.12元/百万tokens），未知用量保留预留。默认渠道保持原值，仅用户测试切换。
+
+
+
+天罡只读有密钥查询返回逻辑错误100100，无密钥为HTTP401；实际响应存在code/msg/data包装。公开直客7.2折成本按输出Token分辨率和视频输入计算，测试令牌专属折扣尚未确认。
+
+
+渠道切换问题：后台13:41:06已设tiangang，但13:43:53任务74f799e2仍提交wangsu模型ID，实际完成并结算1822积分。AuthGate仅随session同步模型；ModelGateway.compile未检查活动渠道。补丁给新画布任务增加managedOnly门禁，Worker及独立路由保留，目录在路由/focus/可见时刷新。
+
+
+天罡7259716d确认参考视频处理超时：15PNG+1MP4共36.3MB，经3Mbps素材出口。失败窗口图片/视频有不足完整长度的200响应，视频60次分段读累计29MB；本地解码和重新签名GET/Range正常。带宽与重复读取为高置信度瓶颈，不能把所有下载说成完全不可达；详情docs/worklogs/tiangang-material-timeout.md。
+
+
+当前Seedance文档列出2.5/2.0/2.0mini/2.0fast；公开市场当前28条包含额外2.5flash、MiniMax-H3、20个文本相关及向量/重排。Web缓存的老页侧边栏含GPT/Flux/Veo/Sora/QwenImage/Wan2.2，与当前市场不一致，必须核对实际接口和可调用目录，不能机械套用一种协议。
+
+
+已整理57具名生成型号：26条公开在售价格（5Seedance、1MiniMax H3、20聊天），31条文档具名但缺公开价格（22旧聊天、5图片、4万相）默认停用并标待核价。向量/重排已按用户明确指令排除；3个仅系列名称不具具体ID不伪造。H3价格已从网页前端实际调用的专用价格端点核实，含分辨率/输出秒/输入视频秒/图片数。
+
+
+任务c7e1e796 MiniMaxH3已完成，07:34:53起停在4MiB/5.8MiB。downloadBytes固定4MiB段尾超EOF，OSS回200，size>0要求206触发无限切路重试。transfer queue active，attemptsMade0、stalledCounter0；generation queue已completed。升级后沿现有BullMQ锁到期/转存恢复，只GET原任务，不生成新任务。

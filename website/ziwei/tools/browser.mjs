@@ -72,7 +72,17 @@ try {
     .getByRole("alert")
     .filter({ hasText: "请填写有效的公历出生日期" })
     .waitFor();
-  await page.getByLabel("出生日期", { exact: false }).fill("1990-06-15");
+  await page.locator('#birth-year').fill('1998');
+  await page.locator('#birth-month').selectOption('02');
+  assert.equal(await page.locator('#birth-day option[value="29"]').count(),0);
+  await page.locator('#birth-year').fill('2000');
+  await page.locator('#birth-day').selectOption('29');
+  await page.locator('#birth-year').fill('1900');
+  assert.equal(await page.locator('#birth-day').inputValue(),'');
+  assert.equal(await page.locator('#birth-day option[value="29"]').count(),0);
+  await page.locator('#birth-year').fill('1990');
+  await page.locator('#birth-month').selectOption('06');
+  await page.locator('#birth-day').selectOption('15');
   await page.getByLabel("出生时间", { exact: false }).fill("12:30");
   await page.getByLabel("性别", { exact: true }).selectOption("female");
   await page.getByLabel("出生地", { exact: true }).fill("北京市海淀区");
@@ -85,7 +95,9 @@ try {
   await page
     .getByText("已恢复本机保存的出生资料与命盘。", { exact: true })
     .waitFor();
-  assert.equal(await page.locator("#birth-date").inputValue(), "1990-06-15");
+  assert.equal(await page.locator("#birth-year").inputValue(), "1990");
+  assert.equal(await page.locator("#birth-month").inputValue(), "06");
+  assert.equal(await page.locator("#birth-day").inputValue(), "15");
   assert.equal(await page.locator("#birth-time").inputValue(), "12:30");
   assert.equal(await page.locator("#gender").inputValue(), "female");
   assert.equal(await page.locator("#birthplace").inputValue(), "北京市海淀区");
@@ -99,7 +111,9 @@ try {
   assert.match(copied, /relationshipFramework/);
   assert.match(copied, /breaking|成立条件/);
   assert.equal(await page.locator("#pattern-clues").isVisible(), true);
-  await page.locator("#birth-date").fill("1991-01-01");
+  await page.locator("#birth-year").fill("1991");
+  await page.locator("#birth-month").selectOption("01");
+  await page.locator("#birth-day").selectOption("01");
   await page.getByText("旧结果 · 请重新排盘", { exact: true }).waitFor();
   assert.equal(await page.locator("#copy").isDisabled(), true);
   assert.equal(await page.locator("#export").isDisabled(), true);
@@ -173,7 +187,9 @@ try {
   await page.waitForFunction(
     () => !document.querySelector("#birth-fields").disabled,
   );
-  assert.equal(await page.locator("#birth-date").inputValue(), "");
+  assert.equal(await page.locator("#birth-year").inputValue(), "");
+  assert.equal(await page.locator("#birth-month").inputValue(), "");
+  assert.equal(await page.locator("#birth-day").inputValue(), "");
   assert.equal(await page.locator(".palace").count(), 0);
   for (const path of [
     "/ziwei/src/app.ts",

@@ -13,7 +13,7 @@ export function pinhaozhanFetch(input: Parameters<typeof fetch>[0], init?: Reque
 const fail = (code: string, message: string): never => { throw new DomainError(code, message, 409); };
 export const PINHAOZHAN_MODEL = "deepseek-v4.1-flash";
 /** No credentials in URLs, redirects, error messages or persisted receipts. */
-export async function pinhaozhanJson(config: ProviderConfig, path: string, authenticated: boolean, signal?: AbortSignal) {
+export async function pinhaozhanJson(config: ProviderConfig, path: string, authenticated: boolean, signal?: AbortSignal, receivedHeaders?: () => Promise<void>) {
   const base = new URL(config.baseUrl);
   if (base.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(base.hostname))
     fail("AGENT_PROVIDER_INVALID", "供应商接口必须使用HTTPS");
@@ -24,6 +24,7 @@ export async function pinhaozhanJson(config: ProviderConfig, path: string, authe
       headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0", ...(authenticated ? { Authorization: "Bearer " + config.apiKey } : {}) },
       redirect: "error", signal: signal ?? AbortSignal.timeout(AGENT_LIMITS.modelMs), dispatcher: transport.readonly,
     } as RequestInit);
+    await receivedHeaders?.();
     if (!response.ok) fail("AGENT_PROVIDER_UNAVAILABLE", `供应商只读接口返回HTTP ${response.status}`);
     return await response.json() as Record<string, any>;
   } catch (error) {
@@ -45,7 +46,7 @@ export async function pinhaozhanPreflight(
   const check = async (name: string, path: string, authenticated: boolean) => {
     await checkpoint(name + "_started");
     try {
-      const result = await pinhaozhanJson(config, path, authenticated, scoped);
+      const result = await pinhaozhanJson(config, path, authenticated, scoped, () => checkpoint(name + "_headers_received"));
       if (name === "pricing") pinhaozhanPrice(result, price.fx, price.quotePoints, price.contextTokens, price.outputTokens);
       else if (result.success !== true || !Array.isArray(result.data))
         fail("AGENT_BILLING_UNCONFIRMED", "供应商账单接口不可用，未提交推理");

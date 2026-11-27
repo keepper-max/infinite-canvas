@@ -101,7 +101,10 @@ export class JobService {
     }
     if (input.capability !== "text")
       await this.storageQuota?.assertHasCapacity(userId);
-    let compiled = await this.gateway.compile(input);
+    // Dedicated Agent/AutoCut/director routes are independently configured. Existing
+    // Worker jobs keep their accepted provider; only new canvas requests use this gate.
+    const managedOnly = !nativeModel && autocutQuoteCents === undefined && input.trace?.workflowKind !== "director.workflow";
+    let compiled = await this.gateway.compile(input, this.pool, managedOnly);
     if(nativeModel && (!this.credits || !this.billing || compiled.providerId!==nativeModelRoute(nativeModel.modelId).providerId || compiled.upstreamModel!==nativeModelRoute(nativeModel.modelId).upstreamModel)) throw new DomainError("AGENT_BILLING_ROUTE_INVALID","原生推理必须使用已核验模型、积分及计费服务",409);
     if (compiled.providerId === "pinhaozhan" && !nativeModel) throw new DomainError("AGENT_MODEL_ONLY", "该模型仅供原生Agent使用", 403);
     const maxAttempts = generationJobAttempts();
@@ -163,7 +166,7 @@ export class JobService {
       const jobId = randomUUID();
       const prepared = await prepareKnowledgeJob(client, userId, projectId, input, retryOfJobId);
       assertKnowledgeGenerationEnabled(prepared.trace?.inputSnapshot?.knowledgeSources);
-      if (prepared !== input) { input = prepared; compiled = await this.gateway.compile(input, client); }
+      if (prepared !== input) { input = prepared; compiled = await this.gateway.compile(input, client, managedOnly); }
       if(nativeModel) compiled={...compiled,providerMetadata:{...compiled.providerMetadata,nativeAgentStepId:nativeModel.stepId}};
       const inheritedBillingRule = retryOfJobId
         ? (
@@ -586,7 +589,7 @@ export class JobExecutor {
       if (!row.provider_job_id && Array.isArray(knowledgeSources) && knowledgeSources.length)
         await new KnowledgeService(drizzle(this.pool, { schema: knowledgeTables })).validateJobSources(String(row.created_by), String(row.project_id), knowledgeSources);
       const provider = this.providerFor(String(row.provider));
-      const compiled = row.provider_job_id
+      let compiled = row.provider_job_id
         ? undefined
         : await this.gateway.compile(
             await this.resolveAssetReferences(
@@ -595,6 +598,7 @@ export class JobExecutor {
               String(row.provider),
             ),
           );
+      if (compiled && provider.prepare) compiled = await provider.prepare(compiled, providerSignal);
       if(!row.provider_job_id){
         const claimed=await this.pool.query("update generation_jobs set provider_submission_state='dispatching' where id=$1 and (provider_submission_state in ('not_started','rejected') or (provider_submission_state='legacy' and $2::int=0)) returning id",[jobId,Number(row.attempt_count||0)]);
         if(!claimed.rowCount)throw new DomainError('PROVIDER_SUBMISSION_UNCONFIRMED','供应商提交状态不明，请核查原任务与账单，禁止盲重试',409);
@@ -1430,7 +1434,8 @@ export async function downloadBytes(
         windowStartedAt = Date.now();
         windowBytes = 0;
       }, 1_000);
-      const range = `bytes=${size}-${size + rangeChunkBytes - 1}`;
+      const rangeEnd = totalBytes === undefined ? size + rangeChunkBytes - 1 : Math.min(size + rangeChunkBytes - 1, totalBytes - 1);
+      const range = `bytes=${size}-${rangeEnd}`;
       const response =
         useAlternate && alternateFetch
           ? await alternateFetch(range, requestSignal)
@@ -1534,6 +1539,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function extensionFor(mime: string) {
   if (mime.includes("png")) return "png";
   if (mime.includes("jpeg")) return "jpg";
+  if (mime === "image/webp") return "webp";
+  if (mime === "image/gif") return "gif";
+  if (mime === "image/svg+xml") return "svg";
   if (mime.includes("webm")) return "webm";
   if (mime.includes("wav")) return "wav";
   if (mime.includes("mpeg")) return "mp3";

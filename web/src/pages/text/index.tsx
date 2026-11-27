@@ -1,7 +1,7 @@
 import { App, Button, Input, Tooltip } from "antd";
 import { ArrowDown, BookMarked, Copy, ImagePlus, LoaderCircle, MessageSquareText, Plus, RotateCcw, Sparkles, Square, Trash2, Video } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { ModelPicker } from "@/components/model-picker";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,7 @@ const MODES: Array<{ id: TextWorkbenchMode; label: string; description: string; 
 export default function TextWorkbenchPage() {
     const { message, modal } = App.useApp();
     const navigate = useNavigate();
+    const location = useLocation();
     const effectiveConfig = useEffectiveConfig();
     const addAsset = useAssetStore((state) => state.addAsset);
     const defaultModel = effectiveConfig.textModel || effectiveConfig.model;
@@ -43,6 +44,7 @@ export default function TextWorkbenchPage() {
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
+    const handoffRef = useRef(false);
     const feedRef = useRef<HTMLDivElement>(null);
     const activeConversation = conversations.find((item) => item.id === activeId);
     const activeMode = MODES.find((item) => item.id === mode) || MODES[0];
@@ -110,6 +112,13 @@ export default function TextWorkbenchPage() {
     useEffect(() => {
         feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior: "smooth" });
     }, [messages]);
+
+    useEffect(() => {
+        const handoff = (location.state as { workbenchPrompt?: unknown } | null)?.workbenchPrompt;
+        if (handoffRef.current || typeof handoff !== "string" || !handoff.trim()) return;
+        handoffRef.current = true;
+        setInput(handoff.trim());
+    }, [location.state]);
 
     const createConversation = async (nextMode: TextWorkbenchMode = mode) => {
         try {

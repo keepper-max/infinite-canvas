@@ -1,0 +1,1553 @@
+diff --git a/index.html b/index.html
+index 1d603e1..ebe3704 100644
+--- a/index.html
++++ b/index.html
+@@ -1,9 +1,11 @@
+ <!doctype html>
+-<html lang="en">
++<html lang="zh-CN">
+   <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+-    <title>Piik</title>
++    <title>守密人 · 在线课堂</title>
++    <meta name="description" content="守密人在线课堂：共享课件与屏幕，通过邀请链接加入实时课堂，支持语音和文字互动。">
++    <link rel="icon" type="image/png" href="/brand-logo.png">
+     <script>
+       const systemTheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+       let theme;
+@@ -26,7 +28,7 @@
+   <body>
+     <div id="root">
+       <main id="boot" style="text-align:center">
+-        <p id="boot-status" role="status">Piik · Loading…</p>
++        <p id="boot-status" role="status">守密人在线课堂 · 正在加载…</p>
+         <button id="boot-refresh" onclick="location.reload()">↻ Refresh</button>
+       </main>
+     </div>
+diff --git a/public/favicon.png b/public/favicon.png
+index c7c29487c901bad845802f91ff02e0a3320c080b..51030a208fcbb301ee94346b4303b217cfc07cb0 100644
+GIT binary patch
+literal 6375
+zcmc&(_ct6)v?uy%tE~D>kPy8E(R+zbh_>qLT@by+2Epo4LlDvX5<P;|Ez!Fut48m2
+z@%H@_@BJ_{XYRS@+_^KKnftkSVsy3NkOCM0SXfx3YN|?lm~r5L8zDZXuQIOA#loVi
+zR#TFH=bv-%jpzfYw=s$vCu=)GJc8tj3WA4Ok+KWh-%Q05#mRxfB6Eo;eV<lw#WmTD
+z-BWbkgWVGQ>yA!|EgJff4gq}0@+2w=3qpuZnIeau61Z0rbo&eU`(%jrmH6M1tEL$X
+zr=L20K1K)C<>o<0r`B<vD!?9}lj2zgplB3z1hXwO9t$D8syv|rz8(;o6#joM>dLT4
+zI5|E&wGIyt=aJ%xQ&v%ir}Khq(|JwnuCM(K_4E*4US7uT?tI)5ehCJKhTwaje*n&C
+z?BkOY2;}?sO7k{f9yYefi^FMHQBg_#Yfn!eF|q4byvpio`;P66TA#fcIMZy6L(tWc
+z11-OWt&finO;FIS!riB4qOh<qn%QDf4Gj&O?$6{7A$J!xf`Wo!T$)Z!oRVJG0+K$v
+z)RHE~1BmW!la=2gCf3%dygzr4zY>kXH(u#kS%a~$vBpnJ%6(|`fV8N+J#L1}vG0oW
+z&7Ya<&D(rj-g^t5wg+9-Hqg_%ZYMnDk(ISXH`Seb8Je1M2NDRP0fbf~*`f~LB>n7P
+zsKfyQH0C-jV{Mh-mK0v|*3|ntAMUmf|5EyY>l<~dom27i^FMnE>g|`gW?rca5USD9
+z(jr~SP3yG`{l~U^He(u~<S%x0abaLUV<s!i8gaF={B1N>1jd9!y1Y-UcNjfw@!mR4
+zXj(#K3p*+JR9WymKKVew#KbhtK|7o`irIq$(#zfHis1FWc(iPP!lv6gsyQz&ulS0b
+z41oIE>brTi^=DIAS(!9-b32~#CK}T1ull}rbMH;0@dKVC*A8~z#r~jC4R|`=^O?9;
+zgigpB-m{fPUXOyhjQ8&l2*mZO{HN<Cml<IWjpgwl!6=)=lYs$M<ZQ+hIGT7&DW9(C
+za;Hn^)hh<!zN3!2gcYCdZ&CsRV{Ue5Czo5IY-}ecLJp@eTK)y3?*lsEVR%yKEHjf1
+zIhz-Uu`kBv7)&=YWkfQ}D|3IYpBsEOVqI!ic&ehT61)6^S$4%@xvuWj!vu`~bZ5sA
+zIlJxCbIRWdiE;b;HSF?V$z>GgOpvr8*DM}>lUhrQi;H7+{XGxicSqZw$)7rp{gArY
+z_#*tqi6cD>yBv>djZ?q)nA@m&j&U|+RCZgG?IoZhB`cSWLm(;fKS3yyOz_+T&zr<&
+zn~#FF(VJBkuQ49#@;IVH+}q-r%CDyXHo9dCj5D<NJ8I^iQ#}h%I)6^NH&eAP>bGNc
+z5!iIz%}o<GO3P<#<sn7;Cy%xmi~(w5(4UTuONN^A@;Y)x%di6xxQfkqYtx1zH;o5B
+ze`tSaIOz<v40;u3xzb5LG1T3--LTpi61GLfu6-;?Kqefb^Y5eaF2q3X{d<8hmu0D-
+z7viC4F`a{zl~?h&#V*6je{#fa!U&FdjXS%$5tUP9JZJgktVK3&e)}C+1a<pwA2bCt
+zD}Sa>rl3Io^;?E_z|c1R{$S_we<YM-u@_us+QA{g*FV<#VGSgLv(4|r$?1g$VijTd
+z(CyE9IZ~d8YL2k5dmjki*|9^Ddyyq~?PFM-KfE0qUF-hT<8OJ|=88s0mx9f`-%nnl
+zFZ~Tp>w}}3X=LH+tIN_s`ykoPn{5$4)^qA`zs_Sw_w^<+qqmKVpMTqL#V4bLtfdq&
+zIXU4UV3Jkp>c6}kdUuc>#;(rFB9nWx(13h+n<W#{%Ff3JZh{I{=blgL=gdyW0G5A;
+zNP18)y3Aj#MdRY(iDY&@j-GDj+Hcm`_uh&)As$^0mmd8<CUr`gK2^6eITXQ;eTj_h
+zG@!0790GsF(X0&P8intKmi(snMhP9-*;{pVq&n%C<({UbP`0hxsH?}aOVu=RQLNRN
+zhTZfYs(6m>j2ptY+mr;9q|fh;Q1^yL1}EV-_?h=vmHGiy;Kq%PMXs8H0tL-KRp;nx
+z%1kJQA<6FU?saC+q2Sq>@sA1MZXlv@z`)FGSkiCTHfGy5!-}qLzoKTpd(M+w)^#R#
+z;f$M@Z;`E0cXAyMPr;<}c<GRaPJ!n4Rj#=jaL^I4eY~%(uC2Y5!DmhhO8xSsJ6qJl
+zJqzC%x2wQ9#APjlh-!G|i@*Ek2X!^LslnyZVt=-t*OMl~U(n=i4V0iaXN-d(;Fl-T
+zwPL-kzCQ9|$eDCf6`E`NXMf(8t>y9e-LRhTXhmH1Vp9`&g|F+1d&4zeHy{-kf|KGy
+z{4YsU*L}1c_nJVhC2uvDj)DSm6XnF(1>L9BNRPgiPgm<XWBfIodv<Et=-5R}Ox%ln
+zlxF|juba!Rs4ge>k&tb*F~{uW<V1z9#^Kk8VZnqsz1fY;%@Z2is#iZFBBM^F+x%d+
+z62AMH#%98f0V9uf$+)E6q)rrL-8lYID#sL(A-6wEn@DBvZKp^Cw?fw*LPLY&dBugE
+z_$3`q?vjpbLP@UmVp%j-<Lw_rF7PGhT3y!=k**VkYWvPwq#8OJHd!Vnv0+RMl!(?3
+zhr_oe#j$_C4RLeLRezJ5zdTr+Z$Vj`BM(U^*48R94?v|(o(#|P=L)V#U((WgeGeDd
+z8X-cAFWw~BRv1=M7CpOL{p317Yst7vq<OR1m4Q!`!3KO%e%^%r@PJM}SwHw~G7F7)
+zky510F#H7nv3NT-s9OHA`<6NDFHFBAmZfBV_w=IUUQ3E7#m<TpDYxm3?hm;;U;DzY
+zrPt1#Li6e}oM2yT{UnA8WJ&d`JzLbR)g7meX5$kg9bcuiv?l`hVbP<5lS}k;ztLs(
+zk7|77TlrGH##pQYDJJ`zhKfEN1sM+ijv1YhPeh>87uZGweVx91MVkS4RZY|-8{zbH
+zgDX=XPXtqXTk2DicpvoI&C63iS^(FBJ_)~4rUZfPMy*;t{L_OsL|_k1U#lTI9>COr
+za_zSGs=jeNtDR{uY1QseW(HOlyVJ2kiB>q-e_z)ZfVqZ{f48tn&b9}?us`LxYAJX=
+zS%vp^rme}?j^HYR-X`LeNa)0HmXLBdL_IA^zt$$NHY6S%9>)!UvD)c1cHiG!aX)jh
+ziIa4g;rYyv)l*~I)GEb8E4^-niIwkK9<MAPUzty|Iq`S!3|W|%46dV4OXj(KI*8`>
+z)>bez7$6LFsN6W(h^4+6@W0-iC_;s*j!YW%!n%QY?xcTSId7<D7-}C`wCC^%b*7WL
+zyW5uIc3-)gN_>xJeBCT*DYwqf(tRVk68r)nWz$D;vVvb&0t-`AJNLy`BL7G#&@vKM
+zV!84=HVjr5_Au}8Ram%kjG)<3kT@Ykw%W2rt)<Cz-nzMJm4V7O;|=)}D?%?Dlhkiw
+zJBMw(bHH^7wJ~7$O{ifzaZF2M#6qdCtG=#@2Rny@=XAtVQY8kMOE^8PZk|8d^JGIe
+z75D1Kg;SEk0!~{E@A&cLBH<uvQ|<K6{l*uacc!mZ$e5~4Uf?i=q2U^aLG02ug~gk>
+zGHzc@8QWe!zo(_5*GibeJ|MlI)_C-n869R<u*-?5vQ`jTIy+|ro7pTxTtA4^)%OS6
+z&CSj8?EKs`sM-a&EIQw*rM|9iX}U8frLae-O)c!a^lhI((xB?N3Avhy@8MFJMv6ml
+z5$#-~l;X14n^t31Qn}Kq^!&OhI>P^wlahd;hfCsG$asr6$6Rdn&1oYGiqVgLsHjy@
+zJNC=n`LkC3hk@i5t(s;>^ddu{iCumx2V)`vk8%&(RpCBrqv~p^s<kC2Q-I*Hg=|+J
+zbIQ2?9<JBPPhKvqj+O2!#oZ?toPi%CLRz=*`e?!GRgYVY9%8{EJcs|nm$xizUrc>^
+zxWA>>!%mI1Ee$Vdn^;|~nEC;4tWMb6+KOG@-F0r1l+5ORxVC9L&wI4Z@g9+4$3frE
+z$EI<cSXt#Cmxrv6h(7%t+PjH#JuB84Mj~N?@k2Z7d&pRy%X3~{UOP-Qh@76DarTzy
+z=ik~q7#Tti{cOo)ocm=*d}n{*{Mvd$b*)R<|JcgcpyFzhFt)+zq3sC3`*4&fGhxR>
+zcurmKmc_rSQP^vUn|bWaTYc@7)vy!@&|H~-9?8)jtQ9m9$nPs#TNj8eH+e8sl$DK}
+z>EB)L^%rYpzf53yDx3RFEMTH+4|8a6R@1D8-F2Xx_wE#@Vc@?M6(h9J_wV0%8hu=}
+zkR-=4NF=g>s~9;b9hf>2c4dBvm@0E!yF03P|Jw?8e!8&Mz%jvkPN!#h-t`IJsk&_Z
+zLP}f~{8RM{zlG_SKk^f9769<4W8C_y=Ofu7^+)(oB7C$<`tvaZN}hA+)bjBapDDu`
+zaeZGtX=!P(7SiIaCjP8mHByvs<5gFk_T2E%&7B5}Z7Fd*m8DFvVcR-l{7zSwd7<df
+zm3}p|-VCtn+lop&9ZNMavGOdRxo{ibmawJ7KhhvxT``Va3>wM%8r>F!d9S)Y5lGwX
+z>s4;6E`#{y!1D7k7ePtC87`T5!9Qz*@J9VF3`UrMZ8gp@wcTy`6wIu~8o5E2CW^xD
+zRU69LXIus3I2Q-X)LhXWva-QDNgUL#Q)f|I??VQR+YHU9#8b|V-$z()FVJM=;B}|Y
+z%~Y9BU;({isa3!qahEZn;MtG=_P<(e{0=&rKC>9oj!69dGqKrl(OJv?{H<sE?pKCo
+z`Tk7G%3zl@`n&UuK|VL!?kKWpC3%$uy0ylr$`Z|Quau>j>Ku3JqVh5Lh0WU8Mn91j
+z_N|;0?PDNNFu}H#J`YaLgh_1{`t4&Fsb5Py6HkB#dYwr-jgfv@8bZ1e2z_rmxNe>F
+z=};A*6!7AUFR?-au7f+k&h+m73I%Ta;N|<v;wCRsZ2Y^*<shoJx;EX+2&fiAt&||(
+zvZbjXcwC;`v^7HIVShF%y9c5!MsM`HVe>?L`}RFL5ATelB<Lnz{5O-v|1;?7(7FT2
+zmc!4tWz!eu86^B{S>*M91`-+2o3lTXhrsbv6{mqfq6wDiIYgJ_Pmh}ZkkmY>g)K;%
+zO+VS^^@wCU#f7;(b9t#9(p8qY23j6%ixw~C!mF+YoR^^kRFa`+|L&I0HX)AZJLAvM
+z^i=+3OV==4uL15zBA3!X_Kq)zq7o|%tEmtE{UDc}`r$gHqoPjpaY>KRUN1;UY8cfE
+z>lLYG-ciL$O^2R#f+Ijzg@vpqB8b@E<Dc1f#(`@wbo8l=Vc&=CVUn}zt1MX6?+jy=
+z4dZKS(6-IryG=+e!EYLARduu)$Z^gS%9!B^R%G0E-*PJ3i{9Q0MsKB{CZ_ueU`pOC
+zEvTlWj>q37SHmv_OXHYCwSV&B9y|SdUy8P^jAVu|%Eh&QU9nF4FGo6PW}T)=b%}p`
+zeBAd-O?o(F*?B3Hf}?>~NdLbV7r*sT3qK(>e==GAgxa6l8tQ?|TQpul-1y9zJ251m
+zWx4AI)l0Obs`iU_PE$BnEBrr&&t@$_cv_I>B=xnm1|AEA8u=h1q6!BkD4Sk4@879=
+zEc$Njy7)Job3taYHGLb)uJe6r!)yX88aD+ZniPeH1Q*|S0zVw_1@UQi>EU1Foo!F{
+z<S6+iZ?&#eT2!UM;#-+ki<`yeE@fN1^8!&s(ydaIDU3tBgM$b`5OHa=%!d}JTyEGy
+z!1%FIwXvrnZ&imiS&e!5J4z$M*FMtzs~;Wx7+Sh29+OkknGQ+UL<Qy%-zhdWHt2kU
+zEGfxBPDeu?vz6o4#x)Ob2*uL^KkrpVv(F$)0)xN|B1)7QfY;b~1Lgnr$xO><<XLOY
+zy;M}9u4h+S6dBO6b9oM<UweZ?Lgu4L8Rup!!x~y+a^DNSIXj(;p<*}I)dlW(FS=>3
+zEU}C*NZ3Y?=`|-#C8q66wA5c8HTd}OEq;xU*Z^m_EqZzUqqP*19QNA(d_kqizBsYU
+z+)Pl7vYM~6d&W4ZVjY}JLkeg0{1H%B4S?Ft=piB<@&Z)Qq8rE*8ocC}DGZb`ZMYAi
+zMQm&Z(h~K=^@`p=dky<`OzprEJ*G$wABZMQc4XkWUBwY3V<q$ppQ>F6x%$?8*KlUr
+zAXaG}b8><JM_wnz#gV|}K83j?fA|{FW0H)<hs*xXTbKEmK&!OBYU>@AVZ2`;jaF4<
+zxc|uhGS)DLy!l7PE*Uu->y?YmBWX;9QB9q=_m*R;C8507P}XG0d>KMv>*#0{Lz8#L
+z407~<V+G2@cY?3Q1|@ytxKaghjkvhyZ!h+g-`-vw9qA@xG(0>!W?suIKO6;|ZNXbx
+zC7ho|uym@vv^fC3O_l#d0PA&W5G!JCW-;XMny+`5562-WwF5?3KYDZ!DR<dRQczHo
+z!?sePtgNiHTO-*p3=s=Z-X~H8s-UL+O;+ygo4~j2tQDXxAXXW^gx;Q>+OzG^#aSgn
+zgsK&?rOLD^mh$4)h2bnG;TF@V)Lo^R#ZN~HZlRN9zld$9IJ}S<2cL}kz>t@0{<DpZ
+zO@NO<TA64mJ3OlJ@`!&%5kO2FkTevRPj<!ZR903QlgG4}o2FcBju^wF4)F3JbvWyI
+zrHPP%vX82KE!%ld3{~&R1pjX!aRe^pT`UY{5-J}~XQ8$T-79C-vavP>2eu02xm7l$
+zXaiMnpE2EC?o+VsO;=<*045qVXvbmsdt3vfB`WfC48a3_i`0c0v(@Ewd=iDsKU5NF
+z!aB_BqYMlU-tIAz==l0Ja#%MV{*ClV*L%mUDkq24c2?ciBZxj26igPtiGE9f@!ft6
+z0*TeA1j~aPoO@C0>m~*UAjuCqKoK$oH8ltXuhYmd#^m&{gqXKxw$p$KPBvv@oCh(l
+z2vDA^PSqy?JP-)9-#i8T>0H!2P!1~eJ6c8^VVHmtzXH%ce{0tuz1<~)!)aUl+xgq1
+zms($Ir>5R{{zCc+K?QI!xtXN=byI(u-(AM?nv_$scCO_4?2O6(_r*mL@)`gDD8=aO
+z=~4GbmFgvxmU7U5o{l&>I~zkFEFwU}yZ`E2lp5R?({Ju>IJsK6@M7ZQLBtV+2?}5k
+zRDg;Q*{Mrx$kX%L5fjS&-7qyF>kb8sd^;9q;^b7Oo1hvw9*Hs8Rm}Xx+uOv=jThtb
+zyUyL%3m}l5zN~a77KB?LN&@dJ6LP?ytr&;Nr|`)WHx!B*WC@2_c><B=tIZ<}azOhh
+zfD{k!>UK^}HB-E<4KwvIT{(b4CQx&XIDv^4&%^F+PBiNDSq~Bx85I?~j!bQj5a6VZ
+zg(-KX-P&*(0hyR+to4Cjf-J*BPK#)9wLKOZ!)I%|WL(_bW#Pc$jb^v#NM#Q;j{nuX
+zJC*AF2(&L+O3&qDWmOudD*alhAs)%`$OkbT8X8hcp$I-s%O4unz%1aY|HsaZF;f@3
+zu3B{la2Zh`JK+n@%^?uPR_`n1Eye{Mg|cnk@(^5zumC3gRy*@gYFz-gJ*Fk%+-MOY
+z2=hsQ5R9A23%Gxg@((E`V9`{6x?P^mnMw|Kc8SEpx?Y@7Bt*F8KkeQ$KYNBtb?&?f
+zXq|B6feJjI=8}?sr!~QE@rxs&ySuv#MWp{+=3GSNR&xU8mS7S6kBw01iH7T7FYGom
+zpy)gv4ls`-LOA9Vyj_p49<qShk}|)N_{x<lz@`h-oJa#(8*mO_a<$%->qfVy3w!a*
+zaUZ`11IocI)Xv$NsXgd{6y?lR3DELRIrT=ITl6%hLiOr`a!Z*XPaegq`5vmMU_4o@
+zRTc?+mdJ(2SyKw6@|jCAEmLLD0op64K|7g<)z;<Od=E+|h!Wpm<_7-Tf4-rbZTb_Y
+zBnT7VG*tOMKHQ`D8z<cg1R|y6>4?nzTGB4rG_|#9?%F9L=En@=0Xp9(AI_8CzO@~E
+zu1S!J!{l2O0K(ikH8mp1;OpAv<cSSaTnP0qS9*oC;%dDrW+NA8V|)8zvBQ-bCIcx5
+zS3Wc0?3kAP`}qSC6O>p;Cl(yeE}x0Fkx2#sOn5}&)z#PcTDq2KQ28KSOVuP$Nl+^s
+zo#vc~$j|k-fZXSrxWC2}ySp#uHw_Caf91H{-Z=QKA@F8c#IqI%APm2LwVP=9G=y+B
+z_8r%0aT7wD$*3=sfUlCEzzC8;W?U8=PD1$s3~c`&M50i^%dm0!+<1kq`fbby29}z#
+Lwo<i%74&}qiD*RL
+
+literal 11076
+zcmXwfbySq!_qB?2cejE{OAOsGAT3CDcMmm$bc2L+iiE@f(hMQp-7&<_HFVdH&v(7=
+zA5W~i)^pc$?%I3bbM`%vs>(oY3<``_uU=ux%SnHIc^dzBp`pCo;c1@yuU_H3l9!gy
+z@Opii<=v9~4Rk#x=qX3Gq9TKqGz*W>7>_zyx>6UH{7z>=@RndZhC<rehxmh8S)N5z
+z)CYXzw+@(SaJ-;l>zPk-swl|mlH2%bf$!d3x2&!%g2i?Ou5;YFrmv^OR(23|0qw1`
+zP8B->V~bXe*V{!Vl_%DGnIiWpqU%x{ahXqBkIXayOHWBfV*dYr$BQ(qy3iVkAsXX(
+zEKauD`jqYBgsvDJ8adhq<I)$GN$-v4Yqv##N)G;bl;CM1eh>Hh0;ZarWh%@t>hv2!
+zprS1z_8Y&6saqu@6W=v!uaC;Y%|-@TnI9s6f+h4YznwEr(}N>apMJx&#x*h#P7R~-
+z<M;ZI7W;6SWw-V6y^nn*I-wKHuG59oIVTv>*1T|z;Z)Fih;j&Uxiehe4G^;)L?3H8
+zd2m}bI=zS@BxTjFx=(W3cD&x*h<7@>Npho55xz|xSPNUtNjujFJrld#T#kqq<3f#-
+zzkb&&;I^}vG_UTqvp}WzBoHOm)9l#2U6mu`)Fu)-k`3V4@XZtgEC`!)YmXTjyX~-5
+zc^g+ZVUjHR&i?hrBzc<)2%x8Uz$B?gAst+^&dm^NKi$kK=F1lHT*)M5GyHtFSDgFU
+zjX74?hM1&e5^LSLF>3={MaY9&mStNuQFeQe#rAHNW+4XPsl-AB9Pq^{GoMbCbG69%
+zaLrZcK5xDM<DEOglKY31TqwL}(_VKnLeBt~qd91j2t-G5%YbX>uB!jXbr%o$(<^4{
+z&wEIxkqV4v>5xwsULj<RTcLC_Mq-@CWpm}#R+^C7_X;WVR2hHmZ>Khlyi6|H%y7iE
+zQ&OiQu=&16A1(w;UN}`4H6V(5qEincu=B&g9WN~X-|V(kP2qhaj4aokgmBwf0z%WT
+zjZgs$@^R6KP^k#{4TOUau0&1*GNCE{5LuS7L<u<;6N({!&E5y?opq@Kp=#Ti^ZFl_
+zta@#xxEXFkX{UXojd%NHfSXAkdn8ew+mQCHt!>XS;Tl&sRnFO1g>H}I`1{%zlpe|X
+ziHJems;+s7#jpA<H*1}IQe<}Yvc&>c0}5oPiP226Y9b`RyU|NqB5-HzVyU<a4B~?m
+z#zMoab-U=Xga^mMf@==kmGmwj&iMk?8NgTRR>i}O2<Dn=QJ=}x4;7gphks8=DtF`G
+z0ZuwC<^woGDI88)z$H5ckMEj@(QTIrlHO83S6~4?8hw^!O^~M8-_h(3z509IdXp`Z
+zW+u|&-Und-Y*UGl&urp0!JlWmr@Kiblr>r)^2;OWqK}7P^y+<kpho&Nh*_?1YR^}Y
+zxB@ezi@hR&s_hK#^KB;rXj{&g^SWusrw@kZH*d_ophwwdq8-#9rRepuSx9<()BV74
+z)H!c*!x*2(@K4om_MP8i!sM(H*A~j`rK>GA&g?;pjFBpZi^*rm&*c*}U}IG3`xQn$
+zKbObm1CQg$5PEF>nAGerKzohz`meAR{cklR(}q-tNNbNd`|X_Zec)9Sp#r13(^_w?
+zKivGjqhYkh=y}&w=&@VA$P!O+VKVc)hXC<LQA(dowp`My`!fo&cArB7g@siXPY)u;
+zyYTVkFQ!9pQ}JTGo<qWDux0@SVEdkt0mpipHxlaoHZ2-Qzs9nH&8V$qy&h3o4OG0f
+zli#16eI*Dx@BH_#frMSZMZW3wMo~{`exig)Onhnqx#@mA7;_0Lf7a-}bH{!;Ex`C^
+zZzC6UzUPK1UM#Pa(clpB6*$=`5fbA*Iu1W50$Lw0on|jzVA{8fc&ZgPo(dh;w)zD#
+zNw>9>2Fla6MY&O~txKg=fe`dQJUtB=DvAoJka_pZMbb7I!zB?XJu1%I8}hMoUytye
+z3(K-MX;4AiZG=hhYcquKG7RrC0R?KzLit*wh({!<Q!vg^_a8!>zaI&4V&o=@Wek7b
+zxpr>-?D?wBWhy}&q9OpNgN9I2w@D<8LRWL3buGJQuRj^+f2e^YjdUWtTehsBSt8+%
+z+r&RrZLRXDtMGB0iKFG;+^yWGke&Jdc!OdGi{?<)uXopZyQlFV;eQ_onIB@{_bBxB
+zM9U}=7QsG_%<4Igmfoupwz-TB_`q$J-sg`7|AE++q<9&Boxbpz_|h;^!giSGrd(|U
+z^!-paT#mFPJ132k?lLMEmFo7VsF72#&UK~n+QIy<<6ZG>jt#82P8~?=K5bn%P>Rxc
+zzmrnw)jJGxZ?rOBH}sO!uTV3URK)NE0O^qyQL96v)svQxj>@t<mscEbW^aYnWeZ<<
+zhslh@bVQPbWbi0r#V;$gd6n*2^zu2gYS&ID>)Fn5d5ISDnDhq53xs(*)lOt)DC%b<
+z0~>e${bbQvxLXNKI_-@>vA(V}tns=2IVJ*B&pZla6=XM$M=tI`N3}UuR>eZMec!R!
+z_hHz2QKTI_zJ2hTkj8PhaQ#4-@C6o}XQj>4pR!&tW+QdVwY031^*ZmUD$bpC=^>)@
+zY1H&R|Iqf|qJ54afk=CGud4%{I<tBk+ZR8GL`UqHz9y>LG4fiOE%$aAhM>mATS@SI
+zZ`h3-n;^g5B_A0|+pilzbo0ESm!7iMe4)&26Jbx9LkGO@Y9eXOdq63z_n^TrC0Xxh
+zk*0ILBBm-u>&n4YtUl#u*aJ65<2#5!6AI>Vog%8fxLm>bzekUidH;t!wffb2zPP#~
+z8?e1?s^WsM?~?s2ixx|~F2~7;?v%r?H`s#nW{8cPtsM&ITWcaH8c9v_2lj4yB^X*E
+zLJ|$QlTU6Z6!y^1_yP8?974X@N;4MLr;%|I>!vaQnoy6&v{1z!wO@)`6kf3|c38X2
+zIV8J&K+scq9?E+F`hOPn<?E7#l9xs$gE*OFcQ3R@`ESO&1{S(6wxdfOTAoK9J+|q)
+zujhYH0@>?w0-lg<aPwpfT>d3*;A+?H-zsU3hwruqu@#u<HvXp{s%~vWcHDcLXu}wd
+z8%eLfrDU8W=><4)w_Q(W<Xt2Cd90=!)5m1|Eg85#@m;-v|KZrXG@NrD_%^pNJ?6h6
+zhs|y2G6YfzZ^Vn%mUZ!LsA+qSi4}7CqXcztV$-gUv!?JAYnvTyxguY>O-2rs;iyd;
+z)_eiW-fnPTyxn|rph51=$9xT53E2bki)cq1m?fGS+wTT=1Ucn+8HoTI`5|ByFSEfq
+za!<#3Hgr|PJ-BGjU4-yL?b}WfLGE!w1FfMyy;HNEJ*QF7$K@LZ$Xy#GM<GwLEu}=O
+zG34Z=18K+yZ{=~GLMWIrjy3EC_gLrK3}nZ3@}zQ|vKFMYRA_>|YBRD(%BYqk#MZe?
+z7^XrP7T)C7xY0vqsaURPNrjwm*{vA<UwEgqurqF<wMLb;nCnp71r5WLqBGZXSHok_
+zdBBi@ax={wu@0OBc%>~dG)IP}^6QgrD69)IS0i4pI)+k<5Xhi+J?{qkQ<xl2fd6G0
+z`JT#<WP4U!NWZl;?3-JgHVK_q`cOzav1(PhdN^i3ePCo&z_&X5W?j!1uD3>r8=_E?
+zvidR06(Qp>a|!rr(Pc&fFse5xTsWrj>5jXf)_F*@3fyaH4&%(uw3`I&QiPZ+G$6<4
+zx5on}nc}gd-H6Tc<3%>G+YKB54_Be}VEG72LN~?9=$1yuY{ZTp#dfUPokf(8Luc9u
+zY(#C~`;`PMm82qtC!m#`*5%)d$J1VJRj&T2#r-WPb+MeK-ITliypk^oME4-8s6Riz
+z-hQGebe8Am?&6X$XF3@+zh~gokO{dfg<Zg+1s7FnjL5E9E7MQ51EBN%mjx^gJ403h
+zy>SoYs1B6=IU0~5*i`GAcJG5PnJz<L+^&h((=@rD#c34lv&*H`j<Dv~+7c`sXL?zo
+zJ!6DucDy$B^I5i29fz++GwkH({OI>bLi@RP?@EWJTgyS;Zz=5O-+q=P8b#~sIiC6~
+z9R)o9^s`+|sQ%ODwcmFHJNBh)V1{M78o5udMgHbr`siDCUv$}gi9`vQtuz{Ic>OgK
+z)S?Q)a$}C-(rQ*w5t(EcdUmHg#|<!}6g3Q$)VtX#YER5cb%|^Bc+`WQu~;ox71Nsa
+z`c+GWBa-wHj(4BwnR2~{>phMZWrL5D0umV^>Fhn9I6<j=p9xa8IaV5D4P4fBJm#Ok
+zVHfRw@F37iDu~9_Fy)Cjs*jd`w(Wi<p#JE|cc~;Vn~h<b7j@sz6dv`H5(1L?<(%?o
+zKanP|*mB(s{@1f*OX;d^EMV5d>)ylbX%#yg++XLx|EMtGE(iVwY4`2ZvqxDCZaJ@5
+zN{2$G-w-M+yAy?b)yuklS73(?l#FVGRXO{W-ogi%TbL?Oll>M7x-N15oPOnzN;E_Y
+zUtt^-I(oO1rJ}UukN!<CAHiJ-Sl)nBl98=JUxBd9$Q-yuUZuMbg=En4Z-qo&^*Yqo
+zJ_oqBAqBJ@X?ol-7kS|5HfJK(?Eg{j2MPY}eVe%QqR7O?E+?YUK4z-js*P&qorRv&
+zre3Ci?OcadGv&Xn@xmRwrXZrq!-)8W72YM5bHS)%-gU1sRVtyojbfdfb+9SCv+8uJ
+zLh_WIZ~J7AFHD<qFxBBOfwpEt)H}t%{Wf5}KxLHrs+y&7X|-((hZ-Quqj;_HI}ZN$
+zwV~hiTQ^TPjn8zAoH1$6@O4zQusROEM<I{hi=?Ba=TpYa$F;6{>pfS!`Ue}mDB|+-
+zlT)FH!p}UNCmjc5R7w(i8aq!wn)pRH{*ZSEi^xv6g8Erd0WrJYsk^>eN8ylGTBGwv
+zu15rX<^I_?)&CgP<0N@(zKPU;?@&b58Do_W!ve7fX>J&Y#RfL<qRg-FqvX0wX1W=k
+zR|7e;#iwfT!|(0eqjC{8eMXN3nNnljdB1GQEzHvijZc;*1u5hBJs$-Lm>VE}+-zlY
+zd{4%styrq{`SWi0g?NmNW>bB?6lyc1H`G3RbSVilj`E0D$_u8i;EI-8b>uB>QK65Z
+zWFXCQ`g3MSd7*GFb`h9cn0Y>fNnm|qIoH^kkN;?6Q!*}k>60ar;&tIn$u_TNUoyhm
+zytMqJAv8`5Y#!5fLeq6tvS^-Alzqf@9y*uW>AyuHirN2xK5WQ;h#S7?#!hf#OS`;5
+z%j!D(3P6n@uj`jZLLn&BtIeF?VZtsa7aQ|F#yOVDz&Qs2Rvg9dXPjcolfz|O$YjXM
+zUHwRYDrd=U{_T6ym0Gv>F}Z9npPvCWwknfGC+4eG-EZ7?4TDKv?C6X5#kJG3;<axu
+zWXBIjjbLVTPn((*f{XVnt$ugX(mZDeXmdZ>Cx#93m6)Pw)(HnamY*E>mh)4orTR<E
+zLs7pDb)sRuj*WOJ1GsmFhJPoJ10~cHyV5%&(4l(?J<e09>0rt8ZY5Mv3D`3JnzN_8
+zi6z3(#T;$);<$zCwLu?v<q}7IT;zR`PEHChMnE&q|Mvni4p6@~xP>1;rG16k4jcxS
+z(nU{&&$_A3&Xv{p=MvPZQ{LzBMinF(fm!j4Cf7bvDQyLl8Zcu~XNaGHVA<|xdp1nT
+zMUyPW(S?7%no;aV9k2K0)B<yNp9ZX<fSEQSP4-AZz`sA<<;(XsYSMd(66n_8@BZ$T
+zzq>AqnR7ccYg|)Zv<HZ{OVBOCAas(^NJez(-L~3u&>icJ40hlTsDQuJ2F);Q@Jt-s
+z)zi(>%=G*0ksQ}GNi)<2$zzD@@@^6Ly}B+4$CFCCz~(`fN6Q+cpo^29?^mVDO5D}*
+zC;x`XFb`XBc!I#&E%lwy$tcV&jdTk9V9c&4l?ZuCZ|iR4&$s(`+PD)6>548~^xz*~
+zhl4K(%#)OB<KR7T8oBX~3n6^v9}I%1ir#1F8~3k#YsKC8noZBpEb0TLDALX8{D{><
+zF}k!&^9G36&~TM{*SZM?$%jjY?WhrsqmwYC{B6XW;Q6&Kk)CDPMPVZpQ!oP@)$~7J
+zdG}@U6^FQ*yECJ@Z48av=#2YNbkckc=LDgkG9F{S$2I#&6U(pTldg2z12mw*`V~sp
+z)$tECUf&cMozvX_KPH2pEc^1CVSf?|mlRdm47)D<**KboLmRumB%bY%x+Al~BF@eZ
+zKDO#_6L&_%1!q!INpkmjH6F?I^m7Z#I$d~C*9cirK^}27p1NY&zeSA;gd=-99${Tj
+zwVb+j-v8suaK*uTP7s2w*B+5k5qdR=Ytal9_=w10Yjm-mAzNd1txfb_%V#`nT0=g?
+z5sHeV0UA#KQVt!oWXpcrSv3e`@~two`TXk(BWqCusWX48>AT)hmJhT{wCqvcRO+WQ
+zYAv5N;NtpHc}0U4)}=jkopo@vHVw&?Q!k9(v7l)Jkd(5{I`Y<m<z#;hL*V}3VSbD#
+zQ;NwDd_oE`l8%#zZ`(y2+}9!7k(oHYLCsB!|JD(Sox{s8ct4)73SwYyMba~#$`kh|
+zxK|rH=c|1cpaMn(=hDlu+qJ}Q#i<tf1>GkIdENCVuA_V@|0xWGO&&`)lm(r}#miU+
+zSCU`~^5Mzkf<TsyCqc`#**I}e&G-fC9Q#!?IMIBgLz24R)qz~gc~sOfPzik%ejdSi
+zo=$Cot(jtzLXM`Pq5|jfI)tr26h!WCu?8<Ai736LAVw#nCh$Ln3K{M+aR9nBL7Sjl
+zT;c~Fztg~&tBsc_S78;h-@FkYXR9S~nwa4@ro+@*uJt|RgM9<TXpPV&A+eYO%-SSA
+z8NFX-x-}R^c_1NI4TBK^@6H!o%P8f$Bd;&2f&9ve`??dHsk!<zd?l~&EYc?=$x6*F
+z^A(faO(kK6Hb83oRl#F-=<#+yL%NpVjN=1BhVT5#Nolkqm(A}=#k#uw62Yv9gi)c3
+z7y{;K?NLVhtl)FX+K$ec;5hy~F0w63TNw+@G*!#O6cXntHC5qEXl55o1kV=1&KZF%
+zx~x77Q!<KzLh}lmisymxPtMCHdu#WrHBy;Z*n07w(@j%z0>b<@ccpYsvz*9bf5Mwi
+zk?TVYv?t8nJ-K7ZomY^~xW!>#J$LPdF$w0j)w`RiO7^OV@=3>v;)YVAk%^29+Bbw&
+zEsJw`dfILar`~ujJ{|R!lyPtC>i*GWR`~plXv1d!KPg4>6t}l_Lrk~*4}p92WCW$R
+zY>UZ|TJqZAv_>o62EGlfP|?**Cx0)^=|MEl#uwu&$1u-O_ZzoVdnw=qdi4*|7@3S;
+zOw+IpeU$xctkv7W1rNM-gzqzWg}CH$9`_+zKo{FH9GZ^DP0fm&JuHF@%Qk4WXz9jU
+zIn6#pxu1?u;Nb6i%CL%tW->a@*>}V;R?xvv-h`2ROL_tTnA|w07at>#{fdeiI0avd
+zj9R?8DkO*2q5K}we(Aarme^9{PjP;>`w1Vy;#8D`K8=cKS1zlv;B`wf>zYcYKmGY_
+zxIqjqEMj_?dKOq&X`h0Y_T}krT?BFsEOkV1!6}wF6}Ie3Fh3V?1iBBH_p0G7g5(&J
+z^76d+0DkFB%seW-KttP$c$11Q`e)^1pYY%KAZB^iU~8`HO?Rh!Xr|#%^!ALgP0&i#
+z6nS|w`;=N1JUEsNsnv|ck}A%IKPRk>a5gSq3G0eQh>(Dql!?I`wIK8xq;u0YHgj5o
+zWwr;m)bQpvZEt@ZMWWo8p^6l*^Wfab)v6o7&|fy+$001E>UjmaH`#;&i9s!Ka|<jF
+z7Xa?QQ^R5UIA`RV+49V{$?c&?mt;nPT)}XLQ%3;#q1zFvZ63m?%?o=D2igz(C7x+k
+z-h6(Pik~(((dcdsMX<&FTb{amY{|72$=b^uReYG%sUHj3Q1V^reBU+TuvAg6=#m{g
+z)!3Kp+cnb9z}gy7^*4;y8jWobCLuocYid8yi}l2lQf4mfQ`7*dx7r7?OeQuWq2olB
+zB)4(>YlUKG>YixqI2*q%m183Jy2xDNsW$%}-mA<7-1%i0g&>tqfIcCj>A0h$`238H
+zOc;m8j6XaxN>&ad(xp9g<VFi$pvji#V9os_eVj=cG?UQtTD+tQ`j3w9##x2Svmq04
+zQ%HSzI(6vdUmXCzJ-MTFioPsg3Q#L-YPfK17P7D)v3^;6BK?1k2zTzSDaah{R@13W
+zMe@#R@z*3MkA!!7)A4Kh5m@X%8j^!l_{AiedSZGb`I-;PiI9o9x);fKp=JFvy>2hv
+zvdfRa7=fJ+T9PKeiN#b3PJV*0FH>3WxF_UuMVCffjKg5pYh9o4LFr^imwKQ{UInV1
+zAT;8+)odH!D(3-Ci_I=moCy48{&G^4*Ouke==<IplS$^$s%USIeh&2&8>8m_ZFYUC
+zyZ)I=LL$^Kat&DphTyW`4fN4ZezfA0th~J=F!kynn;DSDIT5DcFN;xpH_xe5^y&!k
+zFg5cvkvl4v<yT%k%!>Q<oZ36g;i=L4=A+ua{Q9Z1E_+(XHgHtoLV4a^f3$aW>f&6x
+zTWsuBs|nDxPdUx;WfAhno57NMTzz4*G(JP#$l1S5v0Dj&%rn$6Y4w`li;C*Q<WS2@
+z-{UGx50<dou@xL)c@uS?MUb_`!GB^$Rol1!az(@pZb)N|hQ<qcb@;UTzTGONaT}P6
+z(^90kUF5XbJWzcn6eiv#bt_ovvzz?hu7t&epM_{_dpjKzl>b5^x9d++Fm>0kTDcmq
+z>wii0h)B8yg1w3d)j>(Xk{qUHf*@CG7O2^33N4aqrf4qc(cc#j?!l<#7q%Qa`1=<p
+z+$y#%KeI=7o=m%4w7JqzI^4D4*FguPX*RAP>j-C&@C^K&O&*)*Ex=r+?5Kz(p>1pF
+z<d%^+aiU0CL@@?!?w1dBY}V$SMG}j{Pop6jW>03u=<^S>L$`mJ@GCC;z5_W}$BYrp
+z=v+(x)|HX%yL{rmAlTfUT##W?y1o%xKfnwx3Bd3lSk_z55t3#8NsM0!W=!waXp*>I
+zG{3;*f10MrWs?xe!#ia7RtngiMrOH5M1*U1;wSzfI~?XASE1g3hAs3v0W<}S!2l6)
+z$VO;*5J`*X`BkZRCUEgMn~-$~{w=>U*N|bMWghrWn(Ml0hFrxM8Kx3p^FdZs1ArEs
+zNZA&X-vP6c#xe*!@qzSkf3N4Xj>z2kgh(eIesWyPxukxJ__+PD;R8^%6B7RCslS^R
+zED-uMtOkWLn35wc7MEAYAU2JMnR2Tfd-HjX1Fd_M(x_e{Itj&Ge3@9O`^9ay)qZ4^
+zgQb3CXEi9RPkIx~CT))e;_FLhp@=Y=U(oe#Qq20YsOdl159n4MBGvVx`SOFsM6}%_
+zyVfD>)2w8At?{H}?P!Xxe&K9Z$>0<PU_UO{8AM%5k16mvf1ih;#{C_MO%x(hQ#u+u
+z6a2;b1>JlxmUj6dv1L2m4~%CRpVVKlrzya#M$M{84ihn_K_^)rlwd7U4H8$OXk<xK
+zYtbh7FyHYmF;h5@9-?nqK1{*G0~(mjheV*y6h;h9^!!#Yc|k8e5$gOawd&S)PzkOe
+z^6|B3Dtbeg7C9cbrW+p9P}wYFl$M)hMp~A<OA6Wp)onp*GacZm{iHgb0k>$yLCPC7
+zliiRX9g&l_^z^AJeB!b`DB^?8*LesU>Zl&hBq(tDMQ0rm14QngfrSFrc7t3)yKxw9
+zV-b@h>1<<cJk*mj<J4^1Ur{MoHS>Dbx%6}kxTrzpr+jRJFSAGC?egG#X7~y`HI-UH
+zs&(5ZS?E#(IWR*sZfATzBK)J`M<v+lwFz0CYP$;x#)pckbzx)z1L5_~wm-984yX)O
+z+gvM>nKLPVq{Q1zP(<hLdweEXw9Sv?^$tA!7_l1JG=)1%Ev-R&`K(ZaAYFA&ihaAC
+zbM|7Nxt%0SAtD=t$=o(cH8Q-YdtMGW8Jyz>{_~U~o9*h?dhyHBYWt-#GD1^9bm^VV
+z>yw-;6sj%r&x6<h1gTt($IEgqkbAn|_ph4s9Fq~akQ#IE9it4n>#L)ccXU5ByME!!
+z^X+<+bBCd@V=-z2Q)Y^yO0Bmx-jScc)#H52UwOQnI6>#a?m>&P#WYiO?Mkh-ej`v*
+z<v3|eo#xgZ-TKHDATcq@h@ck08Xe({nvMn29=}FRWX65VN#kxWFdA)eyp{#uXReyR
+zhvu37{JHp_hA5{%!-v-yAU0JNu@>&YP_9hh&SvuP+3(1|hyf<9+RhvQNZHjCrR;Rp
+zK@OC_lemVb&{hYiSU89#{s0#W!Xd^YlEAd$o3XQ=>u046MV+j;r}-k5JGM^G`Sh>)
+zFmrQOIZ`+!kUxYvmi0Cvs#?mFGl59?$9XtYftQ7K5T?cC_r>(_5<(X?&eMoJd)<Pc
+zxKTh?59=*Ev4*oK`~-g2UfM=nav1PokDYnkJDH<=$8Ln1&h!18i;A5m-jq@H!Lg~E
+z7aG;yW19M<)g%2|*nrs<PLV_btmP&oEzGyG>aS`Jl_cx(3n^yQsNBjax`Qx@(Jsa*
+zmx+fz7!K26)ld=Er@P>pSvCsP^dbVD{e|4y5zhu=BJBbFDG)E&uQi`&ZTD2En>N&c
+z=<mx)oDMpVwp{KE!}^+-bB*ty+8>j(nyDkyML~xBpFLDU5Aj@VLi0Pc=#@_sX(Lpm
+zS~lzGZ>v$Fi(cx(--NhC^uU%heR!aL(}|zZk+IQTA0Y_c;D{NpN<5Z~S7M2$&#O@p
+z2K6!F`4ftuvGW8_&pq6b=(V^vSp%2MH)0RZIC3pEaOZ{2(#SRw$LvQ_2@D7|@od9-
+z-CxSWsHP?zI^)sQarj9ZoA1lmban4i?QSh3^Q?|Um%*}Ylh$Qi)MHEQX@GB`@ltGS
+zG0$uw(SjsEN`HSE?t(EZsZ;PE%j!X%O%Y?g@JcDuWd`)CYjJ>CvG#yNWR*eho5rhG
+z80-J_1u&`b_do5!mX<UN_!@3#(EtGk50#Pdf{S+iHh=D^+;*m?<~7|0asivz`jZiW
+z0;oi7jIG6ZGaq}p34=q<KdKc{VYulA3CZjMIgFT%$L0ELc6fAc8P%(+WC_1`N+*dd
+zm0L}3SgyIP@4+#MnkOYqDVT>A2Uf<oAeGkhjU{wL>)Jh{7J4zTyFrNCz~Uvl{NO~o
+z<e+7gc$h)X*0N0iHLz18^SF#T!Cs%Ue6CwnbTJu0^#8X@`#oo-+!XSL1hm({(jO%k
+zD)b9H9wL*NvF;;_mqV8VTs#k-T$y38tUM@c1|GLr#WB(}`hSLCJ&HjLvey+d_u(J!
+zXw%ya6~nR*5YqmPve>r7P}@%`AHWp{>fq6qP>;KIeXNbToVysW%W*%puwZ=rsWKI_
+z&He<WW*Q4(qDt209*pVd%JV+~&BpWBNXeBWyIx$CN_!>0?wWC{y)KgsuT=y$j1+Sz
+zzQr!}(1c4Y3y^Q)!2iaGi1;D3paZmi9^jR#PrilY%^u|gX&MG{1(s-THp~(q8z_nc
+zW-h}k5{~=IL<SxMyr$#syUB~d>g`(aUKSwbzWL2tVHHhYuLkXD>sm;+h>IsDHpTX~
+zd7~ZQlxJVK%5#?AadYaG5mwS&l&s(q%a@8oK5eskoNpG*iDhlighK9%R)>+r+kGOR
+z5eY(8J<A>aFV0!oa#urD$G!?egon{UUaw&{x#f&lT4jtUGyA-5=rCeKr8*PwVBz|p
+zk_|eAL6ojd8og3mbUYtAah`W~4$q%`{_qL(7E>WeLnI^`5qe*&vgJU>K|DwJk5<$*
+zVDPTgengX-Od4300G73Iwk)}E1EYO1&lSCwTmpBVUU85bnRq^&<=nKx(H_Uh_s*b3
+zV_|UfeO|*{=Qghi3%>2D_<80r{xScT+;kg379<`{b`XL`>AM-h+qkoGvJhJY2tZ&P
+zM!NP**YR=ZP}!!!ofpdjC%)bO9nou?hcsUGT~(`()rsI_TMETz8`JWeN5wv!@KBEU
+zT!a^EmVEA7I7FqXhrKk7eCBnrExaUJGH8k3%X%@9aB`^TxDM){sSwFU&soPO@xHSj
+zNi-~tLxF@xtza5U+JAt@O^*33t>^J=Hf^H#cK=*w&PL{}_YZV9vLmRmWY;nN>3}1v
+zSg;k0v!=b$$pR@Jyswfmf{_tN#ZCYEIxS{l8AcTgwZw$vh8_@hz%7P0)TiJUEN|Mq
+z_T}sIH~QnVO%-lN_3G0eLRdN*v_bn}?7ot$wdBDC#5rOcUmTYcA;l{`LnB9=ZAqz`
+ztCytu^>7<K=#|WiuWW(IWwu2_bKssF0X9WAVohx#W|yXF&T!isx0n!60BQ!(+~vh(
+zeY3@0o{9Z)8jA)h{^ye^`Rz62pC1kBDO{vaQJn%FSEx-F90XHT2nRWegipn1D9pdH
+zl1?`}ejIDOjXr`8Ju{XGc1hgF)Fbu9#TjRz6!qyfXmDgp_`h?I!Wa0Ws14Wxc=c2l
+z866;$3?D{(e0<tqb4yl`;g0Qv%!zE?Ui%camNb_LB$5c(<$pu$!YtMedw?3+Drj}T
+z6p<XwbTX|a6|a%?W+%^!B)UqDUIb@4HXJy$DE)<aJXD9vVm1AVlUO!M6Drv?PUg_l
+z{E?CdMfFtqpyT9J>FqSu&{OdG`spIv^YVhn@)A!qoCwXFvIGo&X#^p%%U9Ipw4v9v
+zN;>}DD*D~+1|Qm<QgAm|p?An>qwysoI50$o{w7%+@CJ)0-(hi%y<IQ|TTUnrU|;io
+zEC|L31kuH4`oB{vGq%=7Qw!ze&rqJ9T1$bB`QC^*-3r+Beleb%vd@`XU3ID*g6EmR
+zA;`-k+RaTm|HW&Qht8luH=ab&b~M}dJdx$tR`yD_Oz#wZ<Q8L6vY~q*@UOGmwRl8N
+zJ_xVo)>peRjcL;YIPY=5rqqO(=AuUKSsMAzZ_N4u&4fl<gv^HVdDj&0WWh@*oR1y2
+zkN?VU{1Sbnb!h_EPL)Cu@u`VTDWc>VSHd>?C|EOYF`@0R_X~Fb*DJIixe~OhHc?%9
+zU)H3o?xML(Fsi|T64RzK7qnExA#-k%=vqJ{(DJ&sT>dsNU9Rgr-3~dLydCnC?xN}G
+zq}kO>-x(sc-S#`l_3GV5{Pp$q2%-?((NUH;ePkoLu&|48Ei})Bugol#^axgS+~7@}
+zL6_SW8~=dE4eIZ+6AS^V=gbBs^nJnuNm!Fh2OAF87_S8NbQ~o4ilu?TuGmRNk_d>p
+znPj~1wMTMI@dPL0pf&z!j@qGpz{c+TIb?atjPU;cPRpmuO>5?PTIrIQ8A<clWBV-`
+zo5LdZV8ab%*@m(p%-`9}-`TP#J7B-bD3*#TWb^M(j{wp?-MR_cil8$Ksc!M?IrB|H
+z`Z%%)4{4#)v9rD`uM7jRn#&^L_^=oOd)>lN&g6<jjj&$Ok5y~|J1|asaen6NQq82F
+zF+=vRD2;(d3c5MJhGj3Of(hXlg-SqbeWz<%ly1dPuH&VHnsFXFT`q|az~MP3Wvf<i
+zzu>(eg5jc19kgW_(_lzjhN4@@+H($SrSGAIMi6V7jCx)Z5t{aXnRCOSTr+^un16=(
+z4uz9qRis1BEHjp0nk$%zjx9xEX$}q!Xm^kHgf0?{mbt)Hj&exvZXS<nEU(gz<^ZPM
+zgE_J(<DiT`72}o@%BF#6As{oMwZc-Kv{_J+=7IPCicUAtJ1wa40iV<ua!<MZq&OOq
+zP0fflCqtsze#*yR-?A_n$|>bzekan(&rM8OYtstl#<m>O26!K^9yo78g?P^Hp_U_5
+zT)(X5@EK*7m*!Tj_FI}<IDd`?m!Ifhq$Ahgj;G<|m!HHq==$o;jr5ynOUev)D*@k1
+z>!uLXqsR49hcyK!;>h0qwLrd&Yyvx9ha|q3Bw3Yo)J(1GS1!jCt+57Bm~SD-;d@Yx
+zQ;xuWppezka#wKyKF@1&zz%h&xX}05$aoR7i8eXWv{|wxnU2ATx0QIE;<B((rY!v#
+zhJWG-b5#<z)(VClzmVlEe;~*ESUX!QgHG)7$v#O=caa|8Xx9dw_V?%(fu~pJtk$%i
+zFNX9y{eO22DJwX<q!Rn1f}YpgwEiCF=)V52x&ZU%SVmwBCuk0Tpcb8=xg;G7B@g%g
+z{^Gg2cnw=(Act$9sRW+9ODJRnmrK^d5jnn+!<?Qf@|v6+c56AN2%1lxc-)!@M~=(g
+z^*Td9TSI$5(dG5=*>2_WL*rhb1K$JJA$MNR-C8!_@i1Q~;I1QQCCA|Y&WD4tX(HmM
+z-{a%#)RftZwR2N-{$%&42@CQZgaDVvgH)!6MT&)n;-%n80A`C9jn5`fp?tMvCdi89
+z(pLKD%KJ{KMEHS!A4;RbW;B@61nps_qyck?Nl{LSoh`Jj^ftI4UVg%Hwc$x%mCu=n
+z5093>|A*{JOxn%30pNL|zwHS(?(pcoQ!a;`(t+nJAr`P=y(Rk)*Oc394L}24T&CYd
+z_;c#5cedd__FmJFpdCwbtn?w3sS4`_g!;{f*BkBpa&$6ozqHJ)suZi}0fX-uX6KeN
+ze+Zuak)>^k7uMl86|^<5f18U1jH9YfyzU9VpWkDYz3}&!c6t_lA-+T9{Z!>~#>IR9
+z3}4KU%ylZv<-zEs1@`&b&cv|v<pt%xWEbhx%qP})M$B>O%g8Hv8D(jRq;b&y0p&Jv
+A2mk;8
+
+diff --git a/scripts/package-licenses.mjs b/scripts/package-licenses.mjs
+index d377aa1..79b01b3 100644
+--- a/scripts/package-licenses.mjs
++++ b/scripts/package-licenses.mjs
+@@ -66,7 +66,7 @@ export function writeWebLicenseNotices(repositoryRoot, outputFile, packages = WE
+   }
+   mkdirSync(dirname(outputFile), { recursive: true });
+   writeFileSync(outputFile, "Third-party software notices\n" +
+-    "Piik's MIT license does not replace the following component licenses.\n" +
++    "Upstream project license\n" + readFileSync(join(repositoryRoot, "LICENSE"), "utf8") + "\nComponent licenses\n" +
+     [...entries].sort(([a], [b]) => a.localeCompare(b)).map(([, body]) => body).join(""));
+ }
+ 
+diff --git a/src/client/components/living/BrandMark.tsx b/src/client/components/living/BrandMark.tsx
+index 4b34a05..fb626f4 100644
+--- a/src/client/components/living/BrandMark.tsx
++++ b/src/client/components/living/BrandMark.tsx
+@@ -1,100 +1,10 @@
+-import { useEffect, useRef, useState, type AnimationEvent } from "react";
+-import { bindSvgReplayOnPointerEnter } from "../../ui/animation";
+-
+ export type BrandMotion = "static" | "once" | "loop";
+ 
+-export function BrandMark({
+-  size = 32,
+-  motion = "static",
+-}: {
+-  size?: number;
+-  motion?: BrandMotion;
+-}) {
+-  const animated = motion !== "static";
+-  const [phase, setPhase] = useState<"drawing" | "intro" | "active">("drawing");
+-  const motionClass =
+-    motion === "loop"
+-      ? ` is-animated is-loop-${phase === "active" ? "active" : "intro"}`
+-      : motion === "once"
+-        ? " is-once"
+-        : "";
+-  const markRef = useRef<SVGSVGElement>(null);
+-
+-  useEffect(() => {
+-    setPhase("drawing");
+-  }, [motion]);
+-
+-  useEffect(() => {
+-    if (motion !== "once" || !markRef.current) return;
+-    return bindSvgReplayOnPointerEnter(markRef.current, () => setPhase("drawing"));
+-  }, [motion]);
+-
+-  const finishLoopIntro = (event: AnimationEvent<SVGPathElement>): void => {
+-    if (motion === "loop" && event.animationName === "lr-brand-sparkle-alt") {
+-      setPhase("active");
+-    }
+-  };
+-
+-  return (
+-    <svg
+-      ref={markRef}
+-      className={`lr-brand-mark${motionClass}${animated && phase === "drawing" ? " is-drawing" : ""}`}
+-      width={size}
+-      height={size}
+-      viewBox="0 0 32 32"
+-      fill="none"
+-      stroke="currentColor"
+-      strokeWidth={animated ? 2 : 2.4}
+-      strokeLinecap="round"
+-      strokeLinejoin="round"
+-      aria-hidden="true"
+-      focusable="false"
+-    >
+-      <g className="lr-brand-shell">
+-        <rect className="lr-brand-frame" pathLength={1} x="4" y="8" width="24" height="18" rx="4" />
+-        <g className="lr-brand-antenna-motion"><path className="lr-brand-antenna" pathLength={1} d="m11 4 5 4 5-4" /></g>
+-        <path className="lr-brand-feet" pathLength={1} d="M10 29l2-3m10 3-2-3"
+-          onAnimationEnd={event => { if (event.animationName === "lr-brand-draw") setPhase("intro"); }} />
+-      </g>
+-      <g className="lr-brand-face">
+-        <circle
+-          className="lr-brand-eye-left"
+-          cx="11.5"
+-          cy="16.5"
+-          r="1.25"
+-          fill="currentColor"
+-          stroke="none"
+-        />
+-        <circle
+-          className="lr-brand-eye-open"
+-          cx="21.35"
+-          cy="16.5"
+-          r="1.25"
+-          fill="currentColor"
+-          stroke="none"
+-        />
+-        <path
+-          className="lr-brand-eye-wink"
+-          pathLength={1}
+-          d="M19 17c1.5-1.8 3.2-1.8 4.7 0"
+-        />
+-      </g>
+-      <g className="lr-brand-sparkles">
+-        <path pathLength={1} d="m25 11.5 .8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8.8-1.9Z" />
+-        <path
+-          pathLength={1}
+-          d="m25 17.2 .45 1.1 1.1.45-1.1.45-.45 1.1-.45-1.1-1.1-.45 1.1-.45.45-1.1Z"
+-          onAnimationEnd={finishLoopIntro}
+-        />
+-      </g>
+-    </svg>
+-  );
++export function BrandMark({ size = 32 }: { size?: number; motion?: BrandMotion }) {
++  return <img className="lr-brand-mark" src="/brand-logo.png" width={size} height={size}
++    alt="守密人" style={{ objectFit: "contain", borderRadius: 8 }} />;
+ }
+ 
+ export function BrandLoader({ still = false }: { still?: boolean }) {
+-  return (
+-    <span className="lr-brand-loader" aria-hidden="true">
+-      <BrandMark size={64} motion={still ? "static" : "loop"} />
+-    </span>
+-  );
++  return <span className="lr-brand-loader" aria-hidden="true"><BrandMark size={64} motion={still ? "static" : "loop"} /></span>;
+ }
+diff --git a/src/client/components/living/FloatingPanel.tsx b/src/client/components/living/FloatingPanel.tsx
+index c751e7c..125c2a4 100644
+--- a/src/client/components/living/FloatingPanel.tsx
++++ b/src/client/components/living/FloatingPanel.tsx
+@@ -57,7 +57,7 @@ export function FloatingPanel({ id, trigger, title, icon, compact = false, ancho
+ 
+   useLayoutEffect(() => {
+     if (!surfaceDocument) return;
+-    if (surfaceDocument !== document) surfaceDocument.title = `${title} · Piik`;
++    if (surfaceDocument !== document) surfaceDocument.title = `${title} · 守密人`;
+   }, [surfaceDocument, title]);
+ 
+   useLayoutEffect(() => {
+diff --git a/src/client/components/living/Header.tsx b/src/client/components/living/Header.tsx
+index a48f441..7f45292 100644
+--- a/src/client/components/living/Header.tsx
++++ b/src/client/components/living/Header.tsx
+@@ -9,7 +9,6 @@ import { useCopy } from "../../ui/copy";
+ import { LanguageControl } from "./LanguageControl";
+ import { applyTheme, currentTheme, subscribeTheme } from "../../ui/theme";
+ import { Glyph } from "../../ui/icons";
+-import { AppConnectionButton } from "./AppConnectionButton";
+ import { useAnchoredPopover } from "./use-anchored-popover";
+ import { useGuideLink } from "../../lib/use-project-link";
+ import { Btn } from "./primitives";
+@@ -81,18 +80,12 @@ export function BrowserDiagnosticsButton({ quiet, size }: Pick<ComponentProps<ty
+     text={vis ? undefined : debugTitle} place="below" align="end">{debugButton}</Tooltip>;
+ }
+ 
+-const webVersion = import.meta.env.VITE_PIIK_VERSION ?? "development";
+-const webRelease = /^v\d+\.\d+\.\d+$/.test(webVersion)
+-  ? `https://github.com/TNTcraftHIM/Piik/releases/tag/${webVersion}` : null;
+ 
+ function BrowserHelpContent({ active, diagnosticControl }: { active: boolean; diagnosticControl?: React.ReactNode }) {
+   const { lang, vis, t } = useCopy();
+   const guide = useGuideLink(lang, "troubleshooting", active);
+   return <div className={`lr-help-content${vis ? " is-visual" : ""}`}>
+-    <header><strong>Piik Web</strong>
+-      {webRelease ? <a href={webRelease} target="_blank" rel="noopener noreferrer"
+-        aria-label={`Piik Web ${webVersion}`}>{webVersion}</a> : <span>{webVersion}</span>}
+-    </header>
++    <header><strong>守密人 · 在线课堂</strong><a href="/third-party-licenses.txt" target="_blank" rel="noopener noreferrer">开源许可</a></header>
+     <nav aria-label={t("help.title")}>
+       {active && <>
+         <Tooltip kind="hint-help" text={vis ? undefined : t("shareHelp.guide")} place="below" align="end">
+@@ -207,7 +200,6 @@ export function AppHeader({
+   led,
+   homeHref = "/",
+   diagnosticControl,
+-  onAppConnected,
+   atHome = false,
+ }: {
+   led?: React.ReactNode;
+@@ -226,12 +218,12 @@ export function AppHeader({
+         aria-current={atHome ? "page" : undefined}
+       >
+         {!atHome && <Glyph name="chevron" size={14} className="lr-home-arrow" />}
+-        <BrandMark size={34} motion="once" />
++        <BrandMark size={34} motion="once" /><span className="classroom-brand-name">守密人<small>在线课堂</small></span>
+       </a>}
+       <div className="lr-top-right">
+         {led}
+         <HeaderControls diagnosticControl={diagnosticControl}
+-          appControl={homeHref !== "/client" ? <AppConnectionButton onConnected={onAppConnected} /> : undefined} />
++           />
+       </div>
+     </header>
+   );
+diff --git a/src/client/components/living/LauncherForm.tsx b/src/client/components/living/LauncherForm.tsx
+index 908b25c..b8ea10d 100644
+--- a/src/client/components/living/LauncherForm.tsx
++++ b/src/client/components/living/LauncherForm.tsx
+@@ -125,7 +125,7 @@ export function LauncherForm({
+       <header className="lr-client-launch-heading">
+         <div className="lr-client-launch-brand">
+           <BrandMark size={52} motion="once" />
+-          <h1 className="lr-client-launch-title">Piik<span className="lr-client-brand-dot">.</span> <small>App</small></h1>
++          <h1 className="lr-client-launch-title">守密人<span className="lr-client-brand-dot">.</span> <small>App</small></h1>
+         </div>
+         <WelcomeLine />
+       </header>
+diff --git a/src/client/components/living/RemoteKeyboard.tsx b/src/client/components/living/RemoteKeyboard.tsx
+index 559172a..541a9f4 100644
+--- a/src/client/components/living/RemoteKeyboard.tsx
++++ b/src/client/components/living/RemoteKeyboard.tsx
+@@ -85,7 +85,7 @@ export function RemoteKeyboard({ input, close, mouseControl, touch, platform, on
+     };
+   }, [presses, owner]);
+   useEffect(() => {
+-    if (owner !== document) owner.title = `${t("remote.keyboard")} · Piik`;
++    if (owner !== document) owner.title = `${t("remote.keyboard")} · 守密人`;
+   }, [owner, t]);
+   const rows = page === "text" ? [] : mac && page === "functions"
+     ? ROWS.functions.slice(0, 2)
+diff --git a/src/client/components/living/ShareFailureHelp.tsx b/src/client/components/living/ShareFailureHelp.tsx
+index cd2b22b..c3ff4b5 100644
+--- a/src/client/components/living/ShareFailureHelp.tsx
++++ b/src/client/components/living/ShareFailureHelp.tsx
+@@ -87,7 +87,7 @@ export function ShareFailureHelp({ status, label, code, checks }: {
+             const version = import.meta.env.VITE_PIIK_VERSION ?? "development";
+             const request = copyRequest.current = {};
+             try {
+-              await navigator.clipboard.writeText(`Piik Web ${version}\n${label}\n${code}`);
++              await navigator.clipboard.writeText(`守密人 Web ${version}\n${label}\n${code}`);
+               if (copyRequest.current === request) setCopied("done");
+             } catch {
+               if (copyRequest.current === request) setCopied("failed");
+diff --git a/src/client/lib/room-chat-export.ts b/src/client/lib/room-chat-export.ts
+index b13bbfa..77fcfc5 100644
+--- a/src/client/lib/room-chat-export.ts
++++ b/src/client/lib/room-chat-export.ts
+@@ -6,5 +6,5 @@ export function formatChatTranscript(messages: readonly RoomInteraction[]): stri
+     ? [`[${new Date(message.occurredAt).toISOString()}] ${message.sender.displayName}`, message.payload.text, ""]
+     : []);
+   // Explicit UTF-8 signature and CRLF also work in older Windows text viewers.
+-  return "\uFEFFPiik chat\r\n\r\n" + lines.join("\r\n");
++  return "\uFEFF守密人 chat\r\n\r\n" + lines.join("\r\n");
+ }
+diff --git a/src/client/lib/use-project-link.ts b/src/client/lib/use-project-link.ts
+index 09a2219..655401d 100644
+--- a/src/client/lib/use-project-link.ts
++++ b/src/client/lib/use-project-link.ts
+@@ -46,7 +46,6 @@ export function guidePaths(lang: Lang, article: string, anchors?: GuideAnchors)
+   };
+ }
+ 
+-export function useGuideLink(lang: Lang, article: string, enabled = true, anchors?: GuideAnchors): string {
+-  const { path, fallback } = guidePaths(lang, article, anchors);
+-  return useProjectLink(path, fallback, enabled);
++export function useGuideLink(_lang: Lang, _article: string, _enabled = true, _anchors?: GuideAnchors): string {
++  return "/classroom-help.html";
+ }
+diff --git a/src/client/locales/en.ts b/src/client/locales/en.ts
+index ec15cc8..a3f3407 100644
+--- a/src/client/locales/en.ts
++++ b/src/client/locales/en.ts
+@@ -136,7 +136,7 @@ export const en: Record<CopyKey, string> = {
+   "remote.ended": "Remote control ended",
+   "remote.inputFailed": "The last input could not be applied. Try again.",
+   "remote.decisionFailed": "Couldn't apply this choice. Try again.",
+-  "remote.macPermission": "Couldn't enable control. Allow Piik in System Settings → Privacy & Security → Accessibility, then try again.",
++  "remote.macPermission": "Couldn't enable control. Allow 守密人 in System Settings → Privacy & Security → Accessibility, then try again.",
+   "remote.linuxStop": "End control here, or stop sharing from the system indicator.",
+   "remote.linuxEnable": "Choose the screen to control in the system dialog when enabling.",
+   "remote.consent": "Allowing control gives this Viewer access to this computer's mouse and keyboard.",
+@@ -218,7 +218,7 @@ export const en: Record<CopyKey, string> = {
+   "debug.export": "Web report",
+   "debug.exportHint": "Download browser diagnostics; may include network addresses and device details",
+   "debug.exportFailed": "Could not download diagnostics; try again",
+-  "brand.home": "Piik home",
++  "brand.home": "守密人 home",
+   "help.title": "Help",
+   "help.hint": "Help, diagnostics and version information",
+   "help.troubleshooting": "Troubleshooting",
+@@ -245,7 +245,7 @@ export const en: Record<CopyKey, string> = {
+   "host.join.hide": "Hide room entry",
+   "host.advanced.hide": "Hide sharing settings",
+   "host.password.settingsHide": "Hide password settings",
+-  "host.sourcePicker.audioUnavailable": "Source sound is currently unavailable for this source type. You can still share the picture. If you just connected or restored an audio device, try restarting Piik App.",
++  "host.sourcePicker.audioUnavailable": "Source sound is currently unavailable for this source type. You can still share the picture. If you just connected or restored an audio device, try restarting 守密人 App.",
+   "host.sourcePicker.audioOn": "Share sound",
+   "host.sourcePicker.audioOff": "Stop sharing sound",
+   "host.sourcePicker.audioLocked": "Sound sharing stays unchanged when switching sources",
+@@ -255,39 +255,39 @@ export const en: Record<CopyKey, string> = {
+   "common.name.viewerDefault": "Viewer",
+   "common.name.hostDefault": "Host",
+ 
+-  "client.launch.title": "Open Piik",
++  "client.launch.title": "Open 守密人",
+   "client.launch.version": "Installed version {version}",
+   "client.launch.local": "Local room",
+   "client.launch.localHint": "Use on the same local network",
+   "client.launch.link": "Public invite",
+   "client.launch.linkHint": "Create one temporary public invitation link",
+   "client.launch.room": "Create a room on this device",
+-  "client.connect.action": "Connect Piik App",
+-  "client.connect.hint": "Connect App for the full Piik experience.",
+-  "client.connect.discovering": "Looking for Piik App…",
+-  "client.connect.wakeApp": "Open Piik App",
+-  "client.connect.returnToBrowser": "Return here after opening Piik App to continue connecting.",
++  "client.connect.action": "Connect 守密人 App",
++  "client.connect.hint": "Connect App for the full 守密人 experience.",
++  "client.connect.discovering": "Looking for 守密人 App…",
++  "client.connect.wakeApp": "Open 守密人 App",
++  "client.connect.returnToBrowser": "Return here after opening 守密人 App to continue connecting.",
+   "native.confirmInApp": "Confirm in App",
+   "host.sourcePicker.tab.picker": "System chooser",
+   "client.connect.permissionHint": "If your browser asks, allow access to this device or local network to find App.",
+-  "client.connect.found": "Piik App found. Open its page to continue.",
++  "client.connect.found": "守密人 App found. Open its page to continue.",
+   "client.connect.open": "Open App page",
+   "client.connect.approving": "Waiting for App approval…",
+   "client.connect.standby": "App is ready",
+   "client.connect.guide": "Connect a site",
+   "client.connect.addSite": "Open a site",
+-  "client.connect.addSiteHint": "Enter a Piik site address, then confirm its App access.",
++  "client.connect.addSiteHint": "Enter a 守密人 site address, then confirm its App access.",
+   "client.connect.siteAddress": "Site address",
+   "client.connect.continue": "Continue",
+   "client.connect.openSite": "Open site",
+   "client.connect.approveAndOpen": "Allow and open",
+-  "client.connect.standbyHint": "Click App at the top right of a Piik site, choose Open App page, then confirm Allow access.",
++  "client.connect.standbyHint": "Click App at the top right of a 守密人 site, choose Open App page, then confirm Allow access.",
+   "client.connect.remove": "Revoke this Site's App access",
+   "client.connect.openOnStart": "Open this site when App starts",
+   "client.connect.openOwnedOnStart": "Open my site when App starts ({mode})",
+   "client.connect.manage": "App is ready. Manage App.",
+   "client.connect.update": "App {current}. Update to {version}.",
+-  "client.connect.approveTitle": "Allow this Site to use Piik App?",
++  "client.connect.approveTitle": "Allow this Site to use 守密人 App?",
+   "client.connect.approveHint": "This Site will be able to use this device's screens, windows and microphone. Check that you trust this address.",
+   "client.connect.approve": "Allow access",
+   "client.connect.approved": "This Site can now use App",
+@@ -296,7 +296,7 @@ export const en: Record<CopyKey, string> = {
+   "client.connect.changed": "This Site is no longer approved. Allow access before choosing it for startup.",
+   "client.connect.saveFailed": "Could not save settings. Please try again.",
+   "client.connect.invalid": "Invalid Site address",
+-  "client.connect.unavailable": "Could not connect to App. Keep Piik App running and allow popups and local-network access in your browser.",
++  "client.connect.unavailable": "Could not connect to App. Keep 守密人 App running and allow popups and local-network access in your browser.",
+   "client.connect.download": "Download App",
+   "client.connect.browserHint": "You can still watch and use sharing sources supported by your browser.",
+   "client.launch.lanAddress": "Local invitation address",
+@@ -308,17 +308,17 @@ export const en: Record<CopyKey, string> = {
+   "client.launch.accessSettings": "Site passphrase",
+   "client.launch.accessSet": "Set",
+   "client.launch.localAccessHint": "If set, the passphrase is required to create a room or join by room code.",
+-  "client.launch.go": "Open Piik",
+-  "client.launch.starting": "Preparing Piik",
++  "client.launch.go": "Open 守密人",
++  "client.launch.starting": "Preparing 守密人",
+   "client.launch.error": "Room unavailable",
+   "client.launch.retryHint": "Try again or adjust the settings below.",
+   "client.launch.errorDetails": "Technical details",
+-  "client.launch.failure.tunnel-exited": "The public invitation service could not connect. Check your network or use App with an existing Piik Site.",
+-  "client.launch.failure.tunnel-timeout": "The public invitation connection timed out. Check your network or use App with an existing Piik Site.",
+-  "client.launch.failure.tunnel-unavailable": "The public invitation component is unavailable. Check that the complete Piik App is installed.",
++  "client.launch.failure.tunnel-exited": "The public invitation service could not connect. Check your network or use App with an existing 守密人 Site.",
++  "client.launch.failure.tunnel-timeout": "The public invitation connection timed out. Check your network or use App with an existing 守密人 Site.",
++  "client.launch.failure.tunnel-unavailable": "The public invitation component is unavailable. Check that the complete 守密人 App is installed.",
+   "client.launch.failure.tunnel-start": "The public invitation component could not start. Check the technical details.",
+   "client.launch.failure.tunnel-stopped": "The public invitation disconnected. Create a new invitation and send the new link.",
+-  "client.launch.failure.local-port": "The local service port is unavailable. Check whether Piik is already running.",
++  "client.launch.failure.local-port": "The local service port is unavailable. Check whether 守密人 is already running.",
+   "client.launch.failure.local-network": "The local network address is unavailable. Check your network and select the invitation address again.",
+   "client.launch.failure.configuration": "App settings could not be applied. Check the technical details.",
+   "client.launch.failure.native-control": "The App connection service is unavailable. Check the technical details.",
+@@ -329,13 +329,13 @@ export const en: Record<CopyKey, string> = {
+   "client.launch.debugHint": "Record App diagnostics and logs in pages opened from here. Press D in the terminal to export App logs.",
+   "client.launch.debugFailed": "Could not start diagnostics. Please try again.",
+   "client.launch.loadFailed": "Could not read launcher settings; reload to retry",
+-  "client.update.available": "A newer Piik release is available",
+-  "client.update.major": "New major Piik release",
++  "client.update.available": "A newer 守密人 release is available",
++  "client.update.major": "New major 守密人 release",
+   "client.update.majorHint": "This update includes breaking changes. Read the release notes before upgrading.",
+   "client.update.downloads": "AtomGit mirror",
+   "client.update.download": "Download {version}",
+   "client.update.differentBuild": "This build differs from the official release",
+-  "client.update.official": "An official Piik release is available",
++  "client.update.official": "An official 守密人 release is available",
+ 
+   "gate.title": "Site access",
+   "gate.hint": "Enter the site passphrase",
+@@ -546,15 +546,15 @@ export const en: Record<CopyKey, string> = {
+   "host.sourcePicker.unsupported": "App capture is unavailable; check the App diagnostics.",
+   "host.sourcePicker.failed": "Could not load sources; refresh to retry.",
+   "native.incompatible": "App and page versions are incompatible; update the App and reload.",
+-  "native.fail.edge": "Piik App media connection failed",
++  "native.fail.edge": "守密人 App media connection failed",
+   "native.fail.browserMedia": "The browser could not create a media connection; reload to retry.",
+-  "native.fail.signaling": "Piik App signaling failed",
+-  "native.fail.receiver": "Piik App media receive failed",
+-  "native.fail.controlDisconnected": "Piik App disconnected. Reconnect using the App button.",
+-  "native.fail.requestTimeout": "Piik App timed out; try again in a moment.",
+-  "native.fail.invalidResponse": "The page could not read Piik App's response. Update the App and refresh the page.",
++  "native.fail.signaling": "守密人 App signaling failed",
++  "native.fail.receiver": "守密人 App media receive failed",
++  "native.fail.controlDisconnected": "守密人 App disconnected. Reconnect using the App button.",
++  "native.fail.requestTimeout": "守密人 App timed out; try again in a moment.",
++  "native.fail.invalidResponse": "The page could not read 守密人 App's response. Update the App and refresh the page.",
+   "native.fail.captureStart": "App capture failed; try another source.",
+-  "native.fail.edgePrepare": "Piik App could not prepare the media connection. Enable diagnostics and try again.",
++  "native.fail.edgePrepare": "守密人 App could not prepare the media connection. Enable diagnostics and try again.",
+   "shareHelp.title": "Sharing troubleshooting",
+   "shareHelp.open": "Select the status light for troubleshooting",
+   "shareHelp.source": "Try another ordinary window or screen. Keep the source open and allow screen recording when your system asks.",
+@@ -874,7 +874,7 @@ export const en: Record<CopyKey, string> = {
+   "host.err.forbidden": "Action unavailable",
+   "host.err.serverError": "Service temporarily unavailable; try again later",
+   "host.err.createRoomStatus": "Cannot create a room right now ({status})",
+-  "host.err.roomCapacity": "All room codes are in use. Try again later or use another Piik site.",
++  "host.err.roomCapacity": "All room codes are in use. Try again later or use another 守密人 site.",
+   "host.err.replaceRoomStatus": "Cannot change rooms right now ({status})",
+   "host.err.updateRoomStatus": "Cannot update room settings right now ({status})",
+   "host.capture.cancelled": "Screen selection cancelled or not permitted",
+diff --git a/src/client/locales/ja.ts b/src/client/locales/ja.ts
+index a3a0889..91cbbe9 100644
+--- a/src/client/locales/ja.ts
++++ b/src/client/locales/ja.ts
+@@ -116,7 +116,7 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "remote.failed": "リモート操作を利用できません。もう一度リクエストしてください。",
+   "remote.inputFailed": "直前の入力を反映できませんでした。再試行してください。",
+   "remote.decisionFailed": "選択を反映できませんでした。再試行してください。",
+-  "remote.macPermission": "操作を有効にできませんでした。「システム設定」→「プライバシーとセキュリティ」→「アクセシビリティ」で Piik を許可し、再試行してください。",
++  "remote.macPermission": "操作を有効にできませんでした。「システム設定」→「プライバシーとセキュリティ」→「アクセシビリティ」で 守密人 を許可し、再試行してください。",
+   "remote.linuxStop": "ここで操作を終了するか、システムのインジケーターから共有を停止してください。",
+   "remote.linuxEnable": "有効にする際、システムのダイアログで操作する画面を選択してください。",
+   "remote.consent": "操作を許可すると、この視聴者がこのパソコンのマウスとキーボードを使用できます。",
+@@ -184,7 +184,7 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "debug.export": "Web レポート",
+   "debug.exportHint": "ブラウザーの診断をダウンロードします。ネットワークアドレスやデバイス情報が含まれる場合があります",
+   "debug.exportFailed": "診断をダウンロードできませんでした。再試行してください",
+-  "brand.home": "Piik ホーム",
++  "brand.home": "守密人 ホーム",
+   "help.title": "ヘルプ",
+   "help.hint": "ヘルプ、診断、バージョン情報",
+   "help.troubleshooting": "トラブルシューティング",
+@@ -210,7 +210,7 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "host.join.hide": "ルームへの入り口を非表示",
+   "host.advanced.hide": "共有設定を非表示",
+   "host.password.settingsHide": "パスワード設定を非表示",
+-  "host.sourcePicker.audioUnavailable": "この種類のソースでは現在ソース音声を利用できません。映像は引き続き共有できます。音声デバイスを接続または復旧した直後の場合は、Piik App の再起動をお試しください。",
++  "host.sourcePicker.audioUnavailable": "この種類のソースでは現在ソース音声を利用できません。映像は引き続き共有できます。音声デバイスを接続または復旧した直後の場合は、守密人 App の再起動をお試しください。",
+   "host.sourcePicker.audioOn": "音声を共有",
+   "host.sourcePicker.audioOff": "音声の共有を停止",
+   "host.sourcePicker.audioLocked": "ソースの切り替え時に音声共有は変わりません",
+@@ -219,36 +219,36 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "common.host": "ホスト",
+   "common.name.viewerDefault": "視聴者",
+   "common.name.hostDefault": "ホスト",
+-  "client.launch.title": "Piik を開く",
++  "client.launch.title": "守密人 を開く",
+   "client.launch.version": "インストール済み：{version}",
+   "client.launch.localHint": "同じローカルネットワークで使用",
+   "client.launch.link": "公開招待",
+-  "client.connect.action": "Piik App に接続",
+-  "client.connect.hint": "App に接続して Piik の全機能を利用しましょう。",
+-  "client.connect.discovering": "Piik App を探しています…",
+-  "client.connect.wakeApp": "Piik App を開く",
+-  "client.connect.returnToBrowser": "Piik App を開いた後、ここに戻ると接続を続けられます。",
++  "client.connect.action": "守密人 App に接続",
++  "client.connect.hint": "App に接続して 守密人 の全機能を利用しましょう。",
++  "client.connect.discovering": "守密人 App を探しています…",
++  "client.connect.wakeApp": "守密人 App を開く",
++  "client.connect.returnToBrowser": "守密人 App を開いた後、ここに戻ると接続を続けられます。",
+   "native.confirmInApp": "App で確認",
+   "host.sourcePicker.tab.picker": "システムの選択画面",
+   "client.connect.permissionHint": "ブラウザーに確認された場合は、このデバイスまたはローカルネットワークへのアクセスを許可して App を探してください。",
+-  "client.connect.found": "Piik App が見つかりました。App のページを開いて続けてください。",
++  "client.connect.found": "守密人 App が見つかりました。App のページを開いて続けてください。",
+   "client.connect.open": "App のページを開く",
+   "client.connect.approving": "App の承認を待っています…",
+   "client.connect.standby": "App の準備完了",
+   "client.connect.guide": "サイトに接続",
+   "client.connect.addSite": "サイトを開く",
+-  "client.connect.addSiteHint": "Piik のサイトアドレスを入力し、App へのアクセスを承認してください。",
++  "client.connect.addSiteHint": "守密人 のサイトアドレスを入力し、App へのアクセスを承認してください。",
+   "client.connect.siteAddress": "サイトのアドレス",
+   "client.connect.continue": "続ける",
+   "client.connect.openSite": "サイトを開く",
+   "client.connect.approveAndOpen": "許可して開く",
+-  "client.connect.standbyHint": "Piik サイトの右上で「App」→「App のページを開く」を選び、「アクセスを許可」で承認してください。",
++  "client.connect.standbyHint": "守密人 サイトの右上で「App」→「App のページを開く」を選び、「アクセスを許可」で承認してください。",
+   "client.connect.remove": "このサイトの App へのアクセスを取り消す",
+   "client.connect.openOnStart": "App 起動時にこのサイトを開く",
+   "client.connect.openOwnedOnStart": "App 起動時に自分のサイトを開く（{mode}）",
+   "client.connect.manage": "App の準備ができました。App を管理します。",
+   "client.connect.update": "App {current}。{version}に更新します。",
+-  "client.connect.approveTitle": "このサイトに Piik App の使用を許可しますか？",
++  "client.connect.approveTitle": "このサイトに 守密人 App の使用を許可しますか？",
+   "client.connect.approve": "アクセスを許可",
+   "client.connect.approved": "このサイトで App を使用できるようになりました",
+   "client.connect.return": "このページを閉じて、サイトに戻れます。",
+@@ -256,7 +256,7 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "client.connect.changed": "このサイトの許可は取り消されています。起動時に開くには、アクセスを許可してください。",
+   "client.connect.saveFailed": "設定を保存できませんでした。再試行してください。",
+   "client.connect.invalid": "サイトのアドレスが無効です",
+-  "client.connect.unavailable": "App に接続できませんでした。Piik App を起動したままにし、ブラウザーでポップアップとローカルネットワークへのアクセスを許可してください。",
++  "client.connect.unavailable": "App に接続できませんでした。守密人 App を起動したままにし、ブラウザーでポップアップとローカルネットワークへのアクセスを許可してください。",
+   "client.connect.download": "App をダウンロード",
+   "client.connect.browserHint": "ブラウザーでも視聴や、ブラウザーが対応するソースの共有を利用できます。",
+   "client.launch.lanAddress": "ローカル招待のアドレス",
+@@ -264,13 +264,13 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "client.launch.lanHint": "友だちと同じネットワークのアドレスを選択してください。",
+   "client.launch.localHTTPS": "ローカル招待は HTTPS を使用します。初回アクセス時にローカル証明書を確認してください。",
+   "client.launch.lanUnavailable": "ローカルネットワークのアドレスがありません。ネットワークに接続し、ページを再読み込みしてください。",
+-  "client.launch.go": "Piik を開く",
+-  "client.launch.starting": "Piik を準備中",
++  "client.launch.go": "守密人 を開く",
++  "client.launch.starting": "守密人 を準備中",
+   "client.launch.retryHint": "再試行するか、下の設定を調整してください。",
+   "client.launch.errorDetails": "技術的な詳細",
+-  "client.launch.failure.tunnel-exited": "公開招待サービスに接続できませんでした。ネットワークを確認するか、既存の Piik サイトで App を使用してください。",
+-  "client.launch.failure.tunnel-timeout": "公開招待の接続がタイムアウトしました。ネットワークを確認するか、既存の Piik サイトで App を使用してください。",
+-  "client.launch.failure.tunnel-unavailable": "公開招待の構成要素を利用できません。Piik App が完全にインストールされているか確認してください。",
++  "client.launch.failure.tunnel-exited": "公開招待サービスに接続できませんでした。ネットワークを確認するか、既存の 守密人 サイトで App を使用してください。",
++  "client.launch.failure.tunnel-timeout": "公開招待の接続がタイムアウトしました。ネットワークを確認するか、既存の 守密人 サイトで App を使用してください。",
++  "client.launch.failure.tunnel-unavailable": "公開招待の構成要素を利用できません。守密人 App が完全にインストールされているか確認してください。",
+   "client.launch.failure.tunnel-start": "公開招待の構成要素を起動できませんでした。技術的な詳細を確認してください。",
+   "client.launch.failure.tunnel-stopped": "公開招待の接続が切れました。招待を作り直して新しいリンクを送ってください。",
+   "client.launch.failure.local-network": "ローカルネットワークのアドレスを利用できません。ネットワークを確認し、招待アドレスを選び直してください。",
+@@ -281,13 +281,13 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "client.launch.failure.local-server": "ローカルのルームサービスを利用できません。技術的な詳細を確認してください。",
+   "client.launch.debugFailed": "診断を開始できませんでした。再試行してください。",
+   "client.launch.loadFailed": "ランチャーの設定を読み込めませんでした。再読み込みしてください",
+-  "client.update.available": "新しい Piik のリリースがあります",
+-  "client.update.major": "Piik の新しいメジャーリリース",
++  "client.update.available": "新しい 守密人 のリリースがあります",
++  "client.update.major": "守密人 の新しいメジャーリリース",
+   "client.update.majorHint": "この更新には互換性のない変更が含まれます。更新前にリリースノートを確認してください。",
+   "client.update.downloads": "AtomGit ミラー",
+   "client.update.download": "{version}をダウンロード",
+   "client.update.differentBuild": "このビルドは公式リリースと異なります",
+-  "client.update.official": "Piik の公式リリースがあります",
++  "client.update.official": "守密人 の公式リリースがあります",
+   "gate.title": "サイトへのアクセス",
+   "gate.hint": "サイトの合言葉を入力してください",
+   "gate.password": "サイトの合言葉",
+@@ -490,20 +490,20 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "host.sourcePicker.empty": "利用可能なソースがありません。一覧を更新してください",
+   "host.sourcePicker.failed": "ソースを読み込めませんでした。一覧を更新して再試行してください。",
+   "native.incompatible": "App とページのバージョンに互換性がありません。App を更新し、ページを再読み込みしてください。",
+-  "native.fail.edge": "Piik App のメディア接続に失敗しました",
++  "native.fail.edge": "守密人 App のメディア接続に失敗しました",
+   "native.fail.browserMedia": "ブラウザーがメディア接続を作成できませんでした。再読み込みしてください。",
+-  "native.fail.signaling": "Piik App のシグナリングに失敗しました",
+-  "native.fail.receiver": "Piik App のメディア受信に失敗しました",
+-  "native.fail.controlDisconnected": "Piik App との接続が切れました。「App」ボタンから再接続してください。",
+-  "native.fail.requestTimeout": "Piik App がタイムアウトしました。少し待ってから再試行してください。",
+-  "native.fail.invalidResponse": "ページが Piik App の応答を読み取れませんでした。App を更新し、ページを再読み込みしてください。",
++  "native.fail.signaling": "守密人 App のシグナリングに失敗しました",
++  "native.fail.receiver": "守密人 App のメディア受信に失敗しました",
++  "native.fail.controlDisconnected": "守密人 App との接続が切れました。「App」ボタンから再接続してください。",
++  "native.fail.requestTimeout": "守密人 App がタイムアウトしました。少し待ってから再試行してください。",
++  "native.fail.invalidResponse": "ページが 守密人 App の応答を読み取れませんでした。App を更新し、ページを再読み込みしてください。",
+   "native.fail.captureStart": "App のキャプチャに失敗しました。別のソースをお試しください。",
+-  "native.fail.edgePrepare": "Piik App がメディア接続を準備できませんでした。診断を有効にして再試行してください。",
++  "native.fail.edgePrepare": "守密人 App がメディア接続を準備できませんでした。診断を有効にして再試行してください。",
+   "shareHelp.title": "共有のトラブルシューティング",
+   "shareHelp.open": "状態ランプを選ぶと解決方法を表示します",
+   "shareHelp.source": "別の通常のウィンドウや画面をお試しください。ソースを開いたままにし、システムに求められたら画面収録を許可してください。",
+   "shareHelp.compare": "ブラウザーのソース選択でも比較してください。Windows では同じソースで「自動」または VP8 もお試しください。",
+-  "shareHelp.report": "解決しない場合は診断を有効にして再試行し、その際のレポートを保存してください。エラーメッセージ、Piik のバージョン、実行していた操作を添えてください。",
++  "shareHelp.report": "解決しない場合は診断を有効にして再試行し、その際のレポートを保存してください。エラーメッセージ、守密人 のバージョン、実行していた操作を添えてください。",
+   "shareHelp.appDebug": "下のボタンではブラウザーの診断を記録します。App のログについてはトラブルシューティングガイドをご覧ください。",
+   "shareHelp.site": "正しいサイトを開いているか、ルームを作成できるか確認してください。続行できない場合はサイトの運営者にお問い合わせください。",
+   "shareHelp.appConnection": "App を起動したまま、このページ上部の「App」から接続してください。ブラウザーに求められたらローカルネットワークへのアクセスを許可してください。",
+@@ -798,7 +798,7 @@ export const ja: Partial<Record<CopyKey, string>> = {
+   "host.err.forbidden": "操作を利用できません",
+   "host.err.serverError": "サービスを一時的に利用できません。後でもう一度お試しください",
+   "host.err.createRoomStatus": "現在ルームを作成できません（{status}）",
+-  "host.err.roomCapacity": "すべてのルームコードが使用中です。後で再試行するか、別の Piik サイトを使用してください。",
++  "host.err.roomCapacity": "すべてのルームコードが使用中です。後で再試行するか、別の 守密人 サイトを使用してください。",
+   "host.err.replaceRoomStatus": "現在ルームを変更できません（{status}）",
+   "host.err.updateRoomStatus": "現在ルーム設定を更新できません（{status}）",
+   "host.capture.cancelled": "画面の選択がキャンセルされたか、許可されませんでした",
+diff --git a/src/client/locales/ko.ts b/src/client/locales/ko.ts
+index 41b829d..e1201f8 100644
+--- a/src/client/locales/ko.ts
++++ b/src/client/locales/ko.ts
+@@ -116,7 +116,7 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "remote.failed": "원격 제어를 사용할 수 없어요. 다시 요청하세요.",
+   "remote.inputFailed": "마지막 입력을 적용하지 못했어요. 다시 시도하세요.",
+   "remote.decisionFailed": "선택을 적용하지 못했어요. 다시 시도하세요.",
+-  "remote.macPermission": "제어를 켜지 못했어요. 시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 Piik을 허용한 뒤 다시 시도하세요.",
++  "remote.macPermission": "제어를 켜지 못했어요. 시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 守密人을 허용한 뒤 다시 시도하세요.",
+   "remote.linuxStop": "여기서 제어를 끝내거나 시스템 표시에서 공유를 중지하세요.",
+   "remote.linuxEnable": "제어를 켤 때 시스템 대화상자에서 제어할 화면을 선택하세요.",
+   "remote.consent": "제어를 허용하면 이 시청자가 이 컴퓨터의 마우스와 키보드를 사용할 수 있어요.",
+@@ -184,7 +184,7 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "debug.export": "웹 보고서",
+   "debug.exportHint": "브라우저 진단 다운로드. 네트워크 주소와 기기 정보가 포함될 수 있어요",
+   "debug.exportFailed": "진단을 다운로드하지 못했어요. 다시 시도하세요",
+-  "brand.home": "Piik 홈",
++  "brand.home": "守密人 홈",
+   "help.title": "도움말",
+   "help.hint": "도움말, 진단 및 버전 정보",
+   "help.troubleshooting": "문제 해결",
+@@ -210,7 +210,7 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "host.join.hide": "방 입장 영역 숨기기",
+   "host.advanced.hide": "공유 설정 숨기기",
+   "host.password.settingsHide": "비밀번호 설정 숨기기",
+-  "host.sourcePicker.audioUnavailable": "현재 이 종류의 소스에서는 소스 소리를 사용할 수 없어요. 화면은 계속 공유할 수 있어요. 오디오 장치를 방금 연결하거나 복구했다면 Piik App을 다시 시작해 보세요.",
++  "host.sourcePicker.audioUnavailable": "현재 이 종류의 소스에서는 소스 소리를 사용할 수 없어요. 화면은 계속 공유할 수 있어요. 오디오 장치를 방금 연결하거나 복구했다면 守密人 App을 다시 시작해 보세요.",
+   "host.sourcePicker.audioOn": "소리 공유",
+   "host.sourcePicker.audioOff": "소리 공유 중지",
+   "host.sourcePicker.audioLocked": "소스를 바꿔도 소리 공유 설정은 유지돼요",
+@@ -219,36 +219,36 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "common.host": "호스트",
+   "common.name.viewerDefault": "시청자",
+   "common.name.hostDefault": "호스트",
+-  "client.launch.title": "Piik 열기",
++  "client.launch.title": "守密人 열기",
+   "client.launch.version": "설치된 버전 {version}",
+   "client.launch.localHint": "같은 로컬 네트워크에서 사용",
+   "client.launch.link": "공개 초대",
+-  "client.connect.action": "Piik App 연결",
+-  "client.connect.hint": "App을 연결하면 Piik의 모든 기능을 사용할 수 있어요.",
+-  "client.connect.discovering": "Piik App 찾는 중…",
+-  "client.connect.wakeApp": "Piik App 열기",
+-  "client.connect.returnToBrowser": "Piik App을 연 뒤 여기로 돌아와 연결을 계속하세요.",
++  "client.connect.action": "守密人 App 연결",
++  "client.connect.hint": "App을 연결하면 守密人의 모든 기능을 사용할 수 있어요.",
++  "client.connect.discovering": "守密人 App 찾는 중…",
++  "client.connect.wakeApp": "守密人 App 열기",
++  "client.connect.returnToBrowser": "守密人 App을 연 뒤 여기로 돌아와 연결을 계속하세요.",
+   "native.confirmInApp": "App에서 확인",
+   "host.sourcePicker.tab.picker": "시스템 선택기",
+   "client.connect.permissionHint": "브라우저에서 물으면 App을 찾을 수 있도록 이 기기나 로컬 네트워크 접근을 허용하세요.",
+-  "client.connect.found": "Piik App을 찾았어요. App 페이지를 열어 계속하세요.",
++  "client.connect.found": "守密人 App을 찾았어요. App 페이지를 열어 계속하세요.",
+   "client.connect.open": "App 페이지 열기",
+   "client.connect.approving": "App 승인 기다리는 중…",
+   "client.connect.standby": "App 준비 완료",
+   "client.connect.guide": "사이트 연결",
+   "client.connect.addSite": "사이트 열기",
+-  "client.connect.addSiteHint": "Piik 사이트 주소를 입력한 뒤 App 접근을 허용하세요.",
++  "client.connect.addSiteHint": "守密人 사이트 주소를 입력한 뒤 App 접근을 허용하세요.",
+   "client.connect.siteAddress": "사이트 주소",
+   "client.connect.continue": "계속",
+   "client.connect.openSite": "사이트 열기",
+   "client.connect.approveAndOpen": "허용하고 열기",
+-  "client.connect.standbyHint": "Piik 사이트 오른쪽 위의 App을 누르고 App 페이지 열기를 선택한 뒤 접근 허용을 확인하세요.",
++  "client.connect.standbyHint": "守密人 사이트 오른쪽 위의 App을 누르고 App 페이지 열기를 선택한 뒤 접근 허용을 확인하세요.",
+   "client.connect.remove": "이 사이트의 App 접근 취소",
+   "client.connect.openOnStart": "App 시작 시 이 사이트 열기",
+   "client.connect.openOwnedOnStart": "App 시작 시 내 사이트 열기 ({mode})",
+   "client.connect.manage": "App이 준비됐어요. App 관리.",
+   "client.connect.update": "App {current}. {version}(으)로 업데이트하세요.",
+-  "client.connect.approveTitle": "이 사이트가 Piik App을 사용하도록 허용할까요?",
++  "client.connect.approveTitle": "이 사이트가 守密人 App을 사용하도록 허용할까요?",
+   "client.connect.approve": "접근 허용",
+   "client.connect.approved": "이제 이 사이트에서 App을 사용할 수 있어요",
+   "client.connect.return": "이 페이지를 닫고 사이트로 돌아가도 돼요.",
+@@ -256,7 +256,7 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "client.connect.changed": "이 사이트는 더 이상 승인된 상태가 아니에요. 시작 사이트로 선택하려면 먼저 접근을 허용하세요.",
+   "client.connect.saveFailed": "설정을 저장하지 못했어요. 다시 시도해 주세요.",
+   "client.connect.invalid": "유효하지 않은 사이트 주소",
+-  "client.connect.unavailable": "App에 연결하지 못했어요. Piik App을 실행한 상태로 유지하고 브라우저에서 팝업과 로컬 네트워크 접근을 허용하세요.",
++  "client.connect.unavailable": "App에 연결하지 못했어요. 守密人 App을 실행한 상태로 유지하고 브라우저에서 팝업과 로컬 네트워크 접근을 허용하세요.",
+   "client.connect.download": "App 다운로드",
+   "client.connect.browserHint": "브라우저가 지원하는 소스로 공유하거나 시청할 수 있어요.",
+   "client.launch.lanAddress": "로컬 초대 주소",
+@@ -264,13 +264,13 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "client.launch.lanHint": "친구와 같은 네트워크의 주소를 선택하세요.",
+   "client.launch.localHTTPS": "로컬 초대는 HTTPS를 사용해요. 처음 방문할 때 로컬 인증서를 확인하세요.",
+   "client.launch.lanUnavailable": "로컬 네트워크 주소가 없어요. 네트워크에 연결하고 이 페이지를 새로고침하세요.",
+-  "client.launch.go": "Piik 열기",
+-  "client.launch.starting": "Piik 준비 중",
++  "client.launch.go": "守密人 열기",
++  "client.launch.starting": "守密人 준비 중",
+   "client.launch.retryHint": "다시 시도하거나 아래 설정을 조정하세요.",
+   "client.launch.errorDetails": "기술 정보",
+-  "client.launch.failure.tunnel-exited": "공개 초대 서비스에 연결하지 못했어요. 네트워크를 확인하거나 기존 Piik 사이트와 함께 App을 사용하세요.",
+-  "client.launch.failure.tunnel-timeout": "공개 초대 연결 시간이 초과됐어요. 네트워크를 확인하거나 기존 Piik 사이트와 함께 App을 사용하세요.",
+-  "client.launch.failure.tunnel-unavailable": "공개 초대 구성 요소를 사용할 수 없어요. Piik App이 완전히 설치됐는지 확인하세요.",
++  "client.launch.failure.tunnel-exited": "공개 초대 서비스에 연결하지 못했어요. 네트워크를 확인하거나 기존 守密人 사이트와 함께 App을 사용하세요.",
++  "client.launch.failure.tunnel-timeout": "공개 초대 연결 시간이 초과됐어요. 네트워크를 확인하거나 기존 守密人 사이트와 함께 App을 사용하세요.",
++  "client.launch.failure.tunnel-unavailable": "공개 초대 구성 요소를 사용할 수 없어요. 守密人 App이 완전히 설치됐는지 확인하세요.",
+   "client.launch.failure.tunnel-start": "공개 초대 구성 요소를 시작하지 못했어요. 기술 정보를 확인하세요.",
+   "client.launch.failure.tunnel-stopped": "공개 초대 연결이 끊겼어요. 새 초대 링크를 만들어 보내세요.",
+   "client.launch.failure.local-network": "로컬 네트워크 주소를 사용할 수 없어요. 네트워크를 확인하고 초대 주소를 다시 선택하세요.",
+@@ -281,13 +281,13 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "client.launch.failure.local-server": "로컬 방 서비스를 사용할 수 없어요. 기술 정보를 확인하세요.",
+   "client.launch.debugFailed": "진단을 시작하지 못했어요. 다시 시도해 주세요.",
+   "client.launch.loadFailed": "시작 설정을 읽지 못했어요. 새로고침하여 다시 시도하세요",
+-  "client.update.available": "새 Piik 버전이 있어요",
+-  "client.update.major": "Piik 새 주요 버전",
++  "client.update.available": "새 守密人 버전이 있어요",
++  "client.update.major": "守密人 새 주요 버전",
+   "client.update.majorHint": "이 업데이트에는 호환되지 않는 변경 사항이 있어요. 업그레이드 전에 릴리스 노트를 읽어 보세요.",
+   "client.update.downloads": "AtomGit 미러",
+   "client.update.download": "{version} 다운로드",
+   "client.update.differentBuild": "공식 릴리스와 다른 빌드예요",
+-  "client.update.official": "Piik 공식 릴리스가 있어요",
++  "client.update.official": "守密人 공식 릴리스가 있어요",
+   "gate.title": "사이트 접근",
+   "gate.hint": "사이트 암호를 입력하세요",
+   "gate.password": "사이트 암호",
+@@ -490,20 +490,20 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "host.sourcePicker.empty": "사용 가능한 소스가 없어요. 목록을 새로고침하세요",
+   "host.sourcePicker.failed": "소스를 불러오지 못했어요. 새로고침하여 다시 시도하세요.",
+   "native.incompatible": "App과 페이지 버전이 호환되지 않아요. App을 업데이트하고 새로고침하세요.",
+-  "native.fail.edge": "Piik App 미디어 연결 실패",
++  "native.fail.edge": "守密人 App 미디어 연결 실패",
+   "native.fail.browserMedia": "브라우저가 미디어 연결을 만들지 못했어요. 새로고침하여 다시 시도하세요.",
+-  "native.fail.signaling": "Piik App 시그널링 실패",
+-  "native.fail.receiver": "Piik App 미디어 수신 실패",
+-  "native.fail.controlDisconnected": "Piik App 연결이 끊겼어요. App 버튼으로 재연결하세요.",
+-  "native.fail.requestTimeout": "Piik App 연결 시간이 초과됐어요. 잠시 후 다시 시도하세요.",
+-  "native.fail.invalidResponse": "페이지에서 Piik App의 응답을 읽지 못했어요. App을 업데이트하고 페이지를 새로고침하세요.",
++  "native.fail.signaling": "守密人 App 시그널링 실패",
++  "native.fail.receiver": "守密人 App 미디어 수신 실패",
++  "native.fail.controlDisconnected": "守密人 App 연결이 끊겼어요. App 버튼으로 재연결하세요.",
++  "native.fail.requestTimeout": "守密人 App 연결 시간이 초과됐어요. 잠시 후 다시 시도하세요.",
++  "native.fail.invalidResponse": "페이지에서 守密人 App의 응답을 읽지 못했어요. App을 업데이트하고 페이지를 새로고침하세요.",
+   "native.fail.captureStart": "App 캡처에 실패했어요. 다른 소스를 선택하세요.",
+-  "native.fail.edgePrepare": "Piik App이 미디어 연결을 준비하지 못했어요. 진단을 켜고 다시 시도하세요.",
++  "native.fail.edgePrepare": "守密人 App이 미디어 연결을 준비하지 못했어요. 진단을 켜고 다시 시도하세요.",
+   "shareHelp.title": "공유 문제 해결",
+   "shareHelp.open": "문제 해결 도움말을 보려면 상태 표시등을 선택하세요",
+   "shareHelp.source": "다른 일반 창이나 화면을 선택해 보세요. 소스를 열어 둔 채 시스템이 요청하면 화면 기록을 허용하세요.",
+   "shareHelp.compare": "브라우저 소스 선택기와 비교해 보세요. Windows에서는 같은 소스로 자동 또는 VP8도 사용해 보세요.",
+-  "shareHelp.report": "계속 실패하면 진단을 켜고 다시 시도한 뒤 해당 시도의 보고서를 저장하세요. 오류 메시지, Piik 버전, 당시 수행한 작업을 함께 알려 주세요.",
++  "shareHelp.report": "계속 실패하면 진단을 켜고 다시 시도한 뒤 해당 시도의 보고서를 저장하세요. 오류 메시지, 守密人 버전, 당시 수행한 작업을 함께 알려 주세요.",
+   "shareHelp.appDebug": "아래 버튼은 브라우저 진단을 기록해요. App 로그는 문제 해결 가이드를 참고하세요.",
+   "shareHelp.site": "올바른 사이트를 열었는지, 방을 만들 권한이 있는지 확인하세요. 그래도 진행할 수 없다면 사이트 운영자에게 문의하세요.",
+   "shareHelp.appConnection": "App을 실행한 상태에서 이 페이지 상단의 App을 눌러 연결하세요. 브라우저에서 요청하면 로컬 네트워크 접근을 허용하세요.",
+@@ -798,7 +798,7 @@ export const ko: Partial<Record<CopyKey, string>> = {
+   "host.err.forbidden": "사용할 수 없는 작업",
+   "host.err.serverError": "일시적으로 서비스를 사용할 수 없어요. 나중에 다시 시도하세요",
+   "host.err.createRoomStatus": "지금은 방을 만들 수 없어요 ({status})",
+-  "host.err.roomCapacity": "모든 방 코드를 사용 중이에요. 나중에 다시 시도하거나 다른 Piik 사이트를 사용하세요.",
++  "host.err.roomCapacity": "모든 방 코드를 사용 중이에요. 나중에 다시 시도하거나 다른 守密人 사이트를 사용하세요.",
+   "host.err.replaceRoomStatus": "지금은 방을 바꿀 수 없어요 ({status})",
+   "host.err.updateRoomStatus": "지금은 방 설정을 바꿀 수 없어요 ({status})",
+   "host.capture.cancelled": "화면 선택이 취소되었거나 허용되지 않았어요",
+diff --git a/src/client/locales/zh-Hant.ts b/src/client/locales/zh-Hant.ts
+index fbf0b6e..8fc20f1 100644
+--- a/src/client/locales/zh-Hant.ts
++++ b/src/client/locales/zh-Hant.ts
+@@ -116,7 +116,7 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "remote.failed": "遠端控制不可用，請重新請求",
+   "remote.inputFailed": "剛才的操作未執行，請重試。",
+   "remote.decisionFailed": "操作未完成，請重試",
+-  "remote.macPermission": "無法開啟控制。請到「系統設定 → 隱私權與安全性 → 輔助使用」允許 Piik，再試一次。",
++  "remote.macPermission": "無法開啟控制。請到「系統設定 → 隱私權與安全性 → 輔助使用」允許 守密人，再試一次。",
+   "remote.linuxStop": "可在本面板結束控制，也可透過系統指示圖示停止共享。",
+   "remote.linuxEnable": "開啟時，需在系統視窗中選擇要控制的螢幕。",
+   "remote.consent": "允許後，對方可以操作這台電腦的滑鼠和鍵盤。",
+@@ -184,7 +184,7 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "debug.export": "網頁報告",
+   "debug.exportHint": "下載網頁診斷，可能包含網路地址和裝置資訊",
+   "debug.exportFailed": "診斷下載失敗，請重試",
+-  "brand.home": "Piik 首頁",
++  "brand.home": "守密人 首頁",
+   "help.title": "說明",
+   "help.hint": "說明、診斷與版本資訊",
+   "help.troubleshooting": "疑難排解",
+@@ -219,36 +219,36 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "common.host": "房主",
+   "common.name.viewerDefault": "觀眾",
+   "common.name.hostDefault": "房主",
+-  "client.launch.title": "開啟 Piik",
++  "client.launch.title": "開啟 守密人",
+   "client.launch.version": "目前版本 {version}",
+   "client.launch.localHint": "同一區域網路內使用",
+   "client.launch.link": "網際網路邀請",
+-  "client.connect.action": "連線 Piik App",
++  "client.connect.action": "連線 守密人 App",
+   "client.connect.hint": "連線 App，獲得更完整的體驗。",
+-  "client.connect.discovering": "正在尋找 Piik App…",
+-  "client.connect.wakeApp": "開啟 Piik App",
+-  "client.connect.returnToBrowser": "開啟 Piik App 後返回此頁，繼續連線。",
++  "client.connect.discovering": "正在尋找 守密人 App…",
++  "client.connect.wakeApp": "開啟 守密人 App",
++  "client.connect.returnToBrowser": "開啟 守密人 App 後返回此頁，繼續連線。",
+   "native.confirmInApp": "前往 App 確認",
+   "host.sourcePicker.tab.picker": "系統選擇器",
+   "client.connect.permissionHint": "如果瀏覽器詢問，請允許存取此裝置或區域網路，以尋找 App。",
+-  "client.connect.found": "已找到 Piik App，請開啟 App 頁面繼續。",
++  "client.connect.found": "已找到 守密人 App，請開啟 App 頁面繼續。",
+   "client.connect.open": "開啟 App 頁面",
+   "client.connect.approving": "正在等待 App 授權…",
+   "client.connect.standby": "App 已就緒",
+   "client.connect.guide": "如何連線站點",
+   "client.connect.addSite": "開啟站點",
+-  "client.connect.addSiteHint": "輸入 Piik 站點網址，再確認它使用 App 的權限。",
++  "client.connect.addSiteHint": "輸入 守密人 站點網址，再確認它使用 App 的權限。",
+   "client.connect.siteAddress": "站點網址",
+   "client.connect.continue": "繼續",
+   "client.connect.openSite": "開啟站點",
+   "client.connect.approveAndOpen": "允許並開啟",
+-  "client.connect.standbyHint": "在 Piik 站點右上角點選 App，選擇「開啟 App 頁面」，再確認「允許使用」。",
++  "client.connect.standbyHint": "在 守密人 站點右上角點選 App，選擇「開啟 App 頁面」，再確認「允許使用」。",
+   "client.connect.remove": "取消此站點的 App 授權",
+   "client.connect.openOnStart": "啟動 App 時開啟此站點",
+   "client.connect.openOwnedOnStart": "啟動 App 時開啟我的站點（{mode}）",
+   "client.connect.manage": "App 已就緒，點選管理。",
+   "client.connect.update": "App {current}，可更新至 {version}。",
+-  "client.connect.approveTitle": "允許使用 Piik App？",
++  "client.connect.approveTitle": "允許使用 守密人 App？",
+   "client.connect.approve": "允許使用",
+   "client.connect.approved": "已允許此站點使用 App",
+   "client.connect.return": "可以關閉此頁面，返回原站點繼續。",
+@@ -256,7 +256,7 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "client.connect.changed": "此站點已取消授權，請重新允許使用後再設為啟動站點。",
+   "client.connect.saveFailed": "未能儲存設定，請重試。",
+   "client.connect.invalid": "站點網址無效",
+-  "client.connect.unavailable": "未能連線 App。請保持 Piik App 執行，並允許瀏覽器開啟新視窗和存取區域網路。",
++  "client.connect.unavailable": "未能連線 App。請保持 守密人 App 執行，並允許瀏覽器開啟新視窗和存取區域網路。",
+   "client.connect.download": "下載 App",
+   "client.connect.browserHint": "仍可觀看，並使用瀏覽器支援的分享方式。",
+   "client.launch.lanAddress": "區域網路邀請網址",
+@@ -264,13 +264,13 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "client.launch.lanHint": "選擇與朋友處於同一網路的地址。",
+   "client.launch.localHTTPS": "區域網路邀請使用本機 HTTPS；首次開啟時需要確認本機憑證。",
+   "client.launch.lanUnavailable": "沒有可用的區域網路地址，請連線網路後重新整理頁面",
+-  "client.launch.go": "進入 Piik",
+-  "client.launch.starting": "正在準備 Piik",
++  "client.launch.go": "進入 守密人",
++  "client.launch.starting": "正在準備 守密人",
+   "client.launch.retryHint": "可直接重試，也可調整下方設定。",
+   "client.launch.errorDetails": "技術詳細資訊",
+-  "client.launch.failure.tunnel-exited": "網際網路邀請服務未能建立連線。可檢查網路，或透過已有 Piik 站點使用 App。",
+-  "client.launch.failure.tunnel-timeout": "連線網際網路邀請服務逾時。可檢查網路，或透過已有 Piik 站點使用 App。",
+-  "client.launch.failure.tunnel-unavailable": "網際網路邀請元件不可用，請檢查 Piik App 是否完整安裝。",
++  "client.launch.failure.tunnel-exited": "網際網路邀請服務未能建立連線。可檢查網路，或透過已有 守密人 站點使用 App。",
++  "client.launch.failure.tunnel-timeout": "連線網際網路邀請服務逾時。可檢查網路，或透過已有 守密人 站點使用 App。",
++  "client.launch.failure.tunnel-unavailable": "網際網路邀請元件不可用，請檢查 守密人 App 是否完整安裝。",
+   "client.launch.failure.tunnel-start": "無法啟動網際網路邀請元件，請查看技術詳細資訊。",
+   "client.launch.failure.tunnel-stopped": "網際網路邀請已中斷。重新建立後，請傳送新的邀請連結。",
+   "client.launch.failure.local-network": "區域網路地址不可用，請檢查網路並重新選擇邀請地址。",
+@@ -281,13 +281,13 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "client.launch.failure.local-server": "本機房間服務不可用，請查看技術詳細資訊。",
+   "client.launch.debugFailed": "未能開啟診斷，請重試。",
+   "client.launch.loadFailed": "無法讀取啟動設定，請重新整理頁面重試",
+-  "client.update.available": "發現新的 Piik 版本",
+-  "client.update.major": "發現新的 Piik 大版本",
++  "client.update.available": "發現新的 守密人 版本",
++  "client.update.major": "發現新的 守密人 大版本",
+   "client.update.majorHint": "此更新含不相容改動。升級前請查看版本說明。",
+   "client.update.downloads": "AtomGit 備用下載",
+   "client.update.download": "下載 {version}",
+   "client.update.differentBuild": "目前構建與官方發行版不同",
+-  "client.update.official": "可取得 Piik 正式發行版",
++  "client.update.official": "可取得 守密人 正式發行版",
+   "gate.title": "站點存取",
+   "gate.hint": "請輸入站點口令",
+   "gate.password": "站點口令",
+@@ -490,20 +490,20 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "host.sourcePicker.empty": "暫無可用來源，請重新整理清單",
+   "host.sourcePicker.failed": "無法讀取來源清單，請重新整理重試。",
+   "native.incompatible": "App 與頁面不相容，請更新 App 並重新整理頁面。",
+-  "native.fail.edge": "Piik App 媒體連線失敗",
++  "native.fail.edge": "守密人 App 媒體連線失敗",
+   "native.fail.browserMedia": "瀏覽器無法建立媒體連線，請重新整理頁面重試。",
+-  "native.fail.signaling": "Piik App 信令失敗",
+-  "native.fail.receiver": "Piik App 媒體接收失敗",
+-  "native.fail.controlDisconnected": "與 Piik App 的連線已中斷，請透過 App 按鈕重新連線。",
+-  "native.fail.requestTimeout": "Piik App 回應逾時，請稍後重試。",
+-  "native.fail.invalidResponse": "無法辨識 Piik App 回傳的資料。請更新 App 並重新整理頁面。",
++  "native.fail.signaling": "守密人 App 信令失敗",
++  "native.fail.receiver": "守密人 App 媒體接收失敗",
++  "native.fail.controlDisconnected": "與 守密人 App 的連線已中斷，請透過 App 按鈕重新連線。",
++  "native.fail.requestTimeout": "守密人 App 回應逾時，請稍後重試。",
++  "native.fail.invalidResponse": "無法辨識 守密人 App 回傳的資料。請更新 App 並重新整理頁面。",
+   "native.fail.captureStart": "App 未能擷取所選來源，請換一個來源重試。",
+-  "native.fail.edgePrepare": "Piik App 未能準備媒體連線。請開啟診斷後重試。",
++  "native.fail.edgePrepare": "守密人 App 未能準備媒體連線。請開啟診斷後重試。",
+   "shareHelp.title": "分享疑難排解",
+   "shareHelp.open": "點選狀態燈查看排解方法",
+   "shareHelp.source": "先換一個普通視窗或螢幕重試，確認來源仍然開啟，並允許系統請求的螢幕錄製權限。",
+   "shareHelp.compare": "試著使用「瀏覽器」選擇來源進行對照。Windows 也可將編碼器改為「自動」或 VP8，再試同一個來源。",
+-  "shareHelp.report": "仍然失敗時，開啟診斷後再試一次，並儲存同一次嘗試的報告。請附上失敗提示、Piik 版本和當時的操作。",
++  "shareHelp.report": "仍然失敗時，開啟診斷後再試一次，並儲存同一次嘗試的報告。請附上失敗提示、守密人 版本和當時的操作。",
+   "shareHelp.appDebug": "下方按鈕記錄網頁診斷，App 記錄檔的取得方法見問題排查文件。",
+   "shareHelp.site": "確認開啟的是正確的站點，而且你有權建立房間。若仍無法繼續，請聯絡站點營運者。",
+   "shareHelp.appConnection": "確認 App 仍在執行，點選頁面頂部的 App 完成連線；瀏覽器詢問區域網路權限時，請允許存取。",
+@@ -798,7 +798,7 @@ export const zhHant: Partial<Record<CopyKey, string>> = {
+   "host.err.forbidden": "目前操作不可用",
+   "host.err.serverError": "服務暫時不可用，請稍後重試",
+   "host.err.createRoomStatus": "目前無法建立房間 ({status})",
+-  "host.err.roomCapacity": "站點房間代碼已用滿，請稍後重試或使用其他 Piik 站點。",
++  "host.err.roomCapacity": "站點房間代碼已用滿，請稍後重試或使用其他 守密人 站點。",
+   "host.err.replaceRoomStatus": "目前無法更換房間 ({status})",
+   "host.err.updateRoomStatus": "目前無法更新房間設定 ({status})",
+   "host.capture.cancelled": "螢幕選擇已取消或沒有共享權限",
+diff --git a/src/client/locales/zh.ts b/src/client/locales/zh.ts
+index 0b0f7e8..d83123e 100644
+--- a/src/client/locales/zh.ts
++++ b/src/client/locales/zh.ts
+@@ -136,7 +136,7 @@ export const zh = {
+   "remote.ended": "远程控制已结束",
+   "remote.inputFailed": "刚才的操作未执行，请重试。",
+   "remote.decisionFailed": "操作未完成，请重试",
+-  "remote.macPermission": "未能开启控制。请在系统设置 → 隐私与安全性 → 辅助功能中允许 Piik，然后重试。",
++  "remote.macPermission": "未能开启控制。请在系统设置 → 隐私与安全性 → 辅助功能中允许 守密人，然后重试。",
+   "remote.linuxStop": "可在本面板结束控制，也可通过系统指示器停止共享。",
+   "remote.linuxEnable": "开启时，需在系统窗口中选择要控制的屏幕。",
+   "remote.consent": "允许后，对方可以操作这台电脑的鼠标和键盘。",
+@@ -201,7 +201,7 @@ export const zh = {
+   "voice.quality.clear": "清晰",
+   "host.shareVolume.mute": "关闭所有观众的分享声音",
+   "host.shareVolume.unmute": "恢复所有观众的分享声音",
+-  "host.shareVolume.unavailable": "更新 Piik App 后可调节分享音量",
++  "host.shareVolume.unavailable": "更新 守密人 App 后可调节分享音量",
+   "playback.volumeBasic": "调节音量，支持 0%–100%",
+   "playback.fullscreen": "全屏观看",
+   "playback.fullscreenWaiting": "画面准备好后可全屏",
+@@ -218,7 +218,7 @@ export const zh = {
+   "debug.export": "网页报告",
+   "debug.exportHint": "下载网页诊断，可能包含网络地址和设备信息",
+   "debug.exportFailed": "诊断下载失败，请重试",
+-  "brand.home": "Piik 首页",
++  "brand.home": "守密人 首页",
+   "help.title": "帮助",
+   "help.hint": "帮助、诊断与版本信息",
+   "help.troubleshooting": "疑难解答",
+@@ -255,39 +255,39 @@ export const zh = {
+   "common.name.viewerDefault": "观众",
+   "common.name.hostDefault": "房主",
+ 
+-  "client.launch.title": "打开 Piik",
++  "client.launch.title": "打开 守密人",
+   "client.launch.version": "当前版本 {version}",
+   "client.launch.local": "本地房间",
+   "client.launch.localHint": "同一局域网内使用",
+   "client.launch.link": "公网邀请",
+   "client.launch.linkHint": "生成一个临时公网邀请链接",
+   "client.launch.room": "在这台设备上创建房间",
+-  "client.connect.action": "连接 Piik App",
++  "client.connect.action": "连接 守密人 App",
+   "client.connect.hint": "连接 App，获得更完整的体验。",
+-  "client.connect.discovering": "正在查找 Piik App…",
+-  "client.connect.wakeApp": "打开 Piik App",
+-  "client.connect.returnToBrowser": "打开 Piik App 后返回此页，继续连接。",
++  "client.connect.discovering": "正在查找 守密人 App…",
++  "client.connect.wakeApp": "打开 守密人 App",
++  "client.connect.returnToBrowser": "打开 守密人 App 后返回此页，继续连接。",
+   "native.confirmInApp": "前往 App 确认",
+   "host.sourcePicker.tab.picker": "系统选择器",
+   "client.connect.permissionHint": "如果浏览器询问，请允许访问此设备或本地网络，以查找 App。",
+-  "client.connect.found": "已找到 Piik App，请打开 App 页面继续。",
++  "client.connect.found": "已找到 守密人 App，请打开 App 页面继续。",
+   "client.connect.open": "打开 App 页面",
+   "client.connect.approving": "正在等待 App 授权…",
+   "client.connect.standby": "App 已就绪",
+   "client.connect.guide": "如何连接站点",
+   "client.connect.addSite": "打开站点",
+-  "client.connect.addSiteHint": "输入 Piik 站点地址，再确认其 App 使用权限。",
++  "client.connect.addSiteHint": "输入 守密人 站点地址，再确认其 App 使用权限。",
+   "client.connect.siteAddress": "站点地址",
+   "client.connect.continue": "继续",
+   "client.connect.openSite": "打开站点",
+   "client.connect.approveAndOpen": "允许并打开",
+-  "client.connect.standbyHint": "在 Piik 站点右上角点击 App，选择「打开 App 页面」，再确认「允许使用」。",
++  "client.connect.standbyHint": "在 守密人 站点右上角点击 App，选择「打开 App 页面」，再确认「允许使用」。",
+   "client.connect.remove": "取消此站点的 App 授权",
+   "client.connect.openOnStart": "启动 App 时打开此站点",
+   "client.connect.openOwnedOnStart": "启动 App 时打开我的站点（{mode}）",
+   "client.connect.manage": "App 已就绪，点击管理。",
+   "client.connect.update": "App {current}，可更新至 {version}。",
+-  "client.connect.approveTitle": "允许使用 Piik App？",
++  "client.connect.approveTitle": "允许使用 守密人 App？",
+   "client.connect.approveHint": "此站点将可以使用本机的屏幕、窗口和麦克风。请确认你信任这个网址。",
+   "client.connect.approve": "允许使用",
+   "client.connect.approved": "已允许此站点使用 App",
+@@ -296,7 +296,7 @@ export const zh = {
+   "client.connect.changed": "此站点已取消授权，请重新允许使用后再设为启动站点。",
+   "client.connect.saveFailed": "未能保存设置，请重试。",
+   "client.connect.invalid": "站点网址无效",
+-  "client.connect.unavailable": "未能连接 App。请保持 Piik App 运行，并允许浏览器打开新窗口和访问本地网络。",
++  "client.connect.unavailable": "未能连接 App。请保持 守密人 App 运行，并允许浏览器打开新窗口和访问本地网络。",
+   "client.connect.download": "下载 App",
+   "client.connect.browserHint": "仍可观看，并使用浏览器支持的分享方式。",
+   "client.launch.lanAddress": "局域网邀请地址",
+@@ -308,17 +308,17 @@ export const zh = {
+   "client.launch.accessSettings": "站点口令",
+   "client.launch.accessSet": "已设置",
+   "client.launch.localAccessHint": "设置后，创建房间或凭房间号加入需要输入口令。",
+-  "client.launch.go": "进入 Piik",
+-  "client.launch.starting": "正在准备 Piik",
++  "client.launch.go": "进入 守密人",
++  "client.launch.starting": "正在准备 守密人",
+   "client.launch.error": "房间暂不可用",
+   "client.launch.retryHint": "可直接重试，也可调整下方设置。",
+   "client.launch.errorDetails": "技术详情",
+-  "client.launch.failure.tunnel-exited": "公网邀请服务未能建立连接。可检查网络，或通过已有 Piik 站点使用 App。",
+-  "client.launch.failure.tunnel-timeout": "连接公网邀请服务超时。可检查网络，或通过已有 Piik 站点使用 App。",
+-  "client.launch.failure.tunnel-unavailable": "公网邀请组件不可用，请检查 Piik App 是否完整安装。",
++  "client.launch.failure.tunnel-exited": "公网邀请服务未能建立连接。可检查网络，或通过已有 守密人 站点使用 App。",
++  "client.launch.failure.tunnel-timeout": "连接公网邀请服务超时。可检查网络，或通过已有 守密人 站点使用 App。",
++  "client.launch.failure.tunnel-unavailable": "公网邀请组件不可用，请检查 守密人 App 是否完整安装。",
+   "client.launch.failure.tunnel-start": "无法启动公网邀请组件，请查看技术详情。",
+   "client.launch.failure.tunnel-stopped": "公网邀请已断开。重新创建后，请发送新的邀请链接。",
+-  "client.launch.failure.local-port": "本地服务端口不可用，请检查是否已有 Piik 在运行。",
++  "client.launch.failure.local-port": "本地服务端口不可用，请检查是否已有 守密人 在运行。",
+   "client.launch.failure.local-network": "局域网地址不可用，请检查网络并重新选择邀请地址。",
+   "client.launch.failure.configuration": "无法应用 App 设置，请查看技术详情。",
+   "client.launch.failure.native-control": "App 联动服务不可用，请查看技术详情。",
+@@ -329,13 +329,13 @@ export const zh = {
+   "client.launch.debugHint": "开启 App 诊断，从此页进入的网页也会记录日志。App 日志可在终端按 D 导出。",
+   "client.launch.debugFailed": "未能开启诊断，请重试。",
+   "client.launch.loadFailed": "无法读取启动设置，请刷新页面重试",
+-  "client.update.available": "发现新的 Piik 版本",
+-  "client.update.major": "发现新的 Piik 大版本",
++  "client.update.available": "发现新的 守密人 版本",
++  "client.update.major": "发现新的 守密人 大版本",
+   "client.update.majorHint": "此更新含不兼容改动。升级前请查看版本说明。",
+   "client.update.downloads": "AtomGit 备用下载",
+   "client.update.download": "下载 {version}",
+   "client.update.differentBuild": "当前构建与官方发行版不同",
+-  "client.update.official": "可获取 Piik 正式发行版",
++  "client.update.official": "可获取 守密人 正式发行版",
+ 
+   "gate.title": "站点访问",
+   "gate.hint": "请输入站点口令",
+@@ -350,8 +350,8 @@ export const zh = {
+   "startup.failed": "页面未能加载",
+   "startup.retry": "请刷新页面后重试。",
+ 
+-  "join.title": "加入房间",
+-  "join.hint": "输入 {site} 的房间号",
++  "join.title": "加入课堂",
++  "join.hint": "输入 {site} 的课堂号",
+   "join.field": "房间号",
+   "join.submit": "加入",
+   "join.invalid": "请输入 1000 至 9999 的四位房间号",
+@@ -361,8 +361,8 @@ export const zh = {
+   "join.passwordAction": "输入房间密码",
+   "join.full": "房间已满",
+ 
+-  "host.title": "{name} 的屏幕",
+-  "host.start": "开始分享",
++  "host.title": "{name} 的课堂",
++  "host.start": "开始授课",
+   "host.sourcePicker.title": "选择分享来源",
+   "host.sourcePicker.browser": "选择画面",
+   "host.sourcePicker.browserHint": "在浏览器中选择来源。如果有分享音频选项，可开启它。",
+@@ -546,15 +546,15 @@ export const zh = {
+   "host.sourcePicker.unsupported": "App 采集暂不可用，请查看 App 诊断信息。",
+   "host.sourcePicker.failed": "无法读取来源列表，请刷新重试。",
+   "native.incompatible": "App 与页面不兼容，请更新 App 并刷新页面。",
+-  "native.fail.edge": "Piik App 媒体连接失败",
++  "native.fail.edge": "守密人 App 媒体连接失败",
+   "native.fail.browserMedia": "浏览器无法建立媒体连接，请刷新页面重试。",
+-  "native.fail.signaling": "Piik App 信令失败",
+-  "native.fail.receiver": "Piik App 媒体接收失败",
+-  "native.fail.controlDisconnected": "与 Piik App 的连接已断开，请通过 App 按钮重新连接。",
+-  "native.fail.requestTimeout": "Piik App 响应超时，请稍后重试。",
+-  "native.fail.invalidResponse": "Piik App 返回的数据无法识别。请更新 App 并刷新页面。",
++  "native.fail.signaling": "守密人 App 信令失败",
++  "native.fail.receiver": "守密人 App 媒体接收失败",
++  "native.fail.controlDisconnected": "与 守密人 App 的连接已断开，请通过 App 按钮重新连接。",
++  "native.fail.requestTimeout": "守密人 App 响应超时，请稍后重试。",
++  "native.fail.invalidResponse": "守密人 App 返回的数据无法识别。请更新 App 并刷新页面。",
+   "native.fail.captureStart": "App 未能采集所选来源，请换一个来源重试。",
+-  "native.fail.edgePrepare": "Piik App 未能准备媒体连接。请开启诊断后重试。",
++  "native.fail.edgePrepare": "守密人 App 未能准备媒体连接。请开启诊断后重试。",
+   "shareHelp.title": "分享排查",
+   "shareHelp.open": "点击状态灯查看排查方法",
+   "shareHelp.source": "先换一个普通窗口或屏幕重试，确认来源仍然打开，并允许系统请求的录屏权限。",
+@@ -575,7 +575,7 @@ export const zh = {
+   "host.sourcePicker.audioHint": "窗口分享所选应用的声音。整屏的系统声音可能带上房间语音。",
+   "host.sourcePicker.refresh": "刷新分享来源",
+   "host.sourcePicker.loading": "正在查找分享来源",
+-  "host.join": "加入房间",
++  "host.join": "加入课堂",
+   "host.starting": "正在连接",
+   "host.cancelStart": "取消",
+   "host.live": "分享中",
+@@ -874,7 +874,7 @@ export const zh = {
+   "host.err.forbidden": "当前操作不可用",
+   "host.err.serverError": "服务暂时不可用，请稍后重试",
+   "host.err.createRoomStatus": "当前无法创建房间 ({status})",
+-  "host.err.roomCapacity": "站点房间号已用满，请稍后重试或使用其他 Piik 站点。",
++  "host.err.roomCapacity": "站点房间号已用满，请稍后重试或使用其他 守密人 站点。",
+   "host.err.replaceRoomStatus": "当前无法更换房间 ({status})",
+   "host.err.updateRoomStatus": "当前无法更新房间设置 ({status})",
+   "host.capture.cancelled": "屏幕选择已取消或没有共享权限",
+@@ -1079,26 +1079,10 @@ export interface PlayfulCatalog {
+ // Local cultural references are independent entries, not translation keys.
+ export const zhPlayful: PlayfulCatalog = {
+   welcome: [
+-    { text: "沙发给你留着呢。", symbols: ["couch", "heart"] },
+-    { text: "单人剧情，也能组队围观。", symbols: ["gamepad", "users"] },
+-    { text: "三、二、一……好戏开场。", symbols: ["clock", "clapperboard"] },
+-    { text: "支线任务：分享一点快乐。", symbols: ["branch", "heart"] },
+-    { text: "零食就位，随时开场。", symbols: ["popcorn", "play"] },
+-    { text: "下一幕，轮到你了。", symbols: ["clapperboard", "arrowRight"] },
+-    { text: "存个档，歇一会儿。", symbols: ["save", "moon"] },
+-    { text: "隐藏成就：有人懂你的快乐。", symbols: ["trophy", "heart"] },
+-    { text: "前方高能，请自备瓜子。", symbols: ["zap", "popcorn"] },
+-    { text: "别急着走，片尾还有彩蛋。", symbols: ["clapperboard", "gift"] },
+-    { text: "这段精彩，值得喊个人来看。", symbols: ["refresh", "users"] },
+-    { text: "大佬带路，我搬小板凳。", symbols: ["arrowRight", "couch"] },
+-    { text: "今天不赶主线，随便逛逛。", symbols: ["mountain", "branch"] },
+-    { text: "有些名场面，得有人见证。", symbols: ["tv", "eye"] },
+-    { text: "刚研究出个好东西，快来看看。", symbols: ["bulb", "eye"] },
+-    { text: "一个敢分享，一群敢围观。", symbols: ["cast", "users"] },
+-    { text: "导演，今天拍点什么？", symbols: ["clapperboard", "play"] },
+-    { text: "下一关，也叫上朋友吧。", symbols: ["flag", "users"] },
+-    { text: "分享一下，快乐就多一份。", symbols: ["cast", "heart"] },
+-    { text: "二十个座位，凑一场热闹。", symbols: ["couch", "users"] },
++    { text: "每一次分享，都是一堂好课。", symbols: ["bulb", "users"] },
++    { text: "课件就绪，现在开始。", symbols: ["tv", "play"] },
++    { text: "把屏幕打开，让知识相遇。", symbols: ["cast", "heart"] },
++    { text: "老师开讲，同学就位。", symbols: ["users", "bulb"] },
+   ],
+   waiting: [
+     "先搬个小板凳。",
+diff --git a/src/client/pages/AppLauncherPage.tsx b/src/client/pages/AppLauncherPage.tsx
+index 84f9575..20a3cee 100644
+--- a/src/client/pages/AppLauncherPage.tsx
++++ b/src/client/pages/AppLauncherPage.tsx
+@@ -389,7 +389,7 @@ export function AppLauncherPage() {
+         )}
+       </main>
+       <footer className="lr-client-footer">
+-        <a className="lr-btn is-dense is-quiet" href="https://github.com/TNTcraftHIM/Piik" target="_blank" rel="noopener noreferrer">GitHub<span aria-hidden="true"> ↗</span></a>
++        <a className="lr-btn is-dense is-quiet" href="https://shoumiren.online" target="_blank" rel="noopener noreferrer">守密人主页<span aria-hidden="true"> ↗</span></a>
+         {version && <p className="lr-client-version">
+           <span className={vis ? "visually-hidden" : undefined}>{t("client.launch.version", { version })}</span>
+           {vis && <span aria-hidden="true">{version}</span>}
+diff --git a/src/client/styles.css b/src/client/styles.css
+index ef92d7d..bba165f 100644
+--- a/src/client/styles.css
++++ b/src/client/styles.css
+@@ -2212,3 +2212,7 @@ svg[data-comic-motion="still"] .lr-person-eyes > ellipse {
+ }
+ 
+ /* append-sink: workflow agents append new rules ABOVE this line. */
++
++/* Shoumiren classroom identity; uses the existing light/dark theme. */
++.classroom-brand-name{display:flex;flex-direction:column;gap:3px;font-size:17px;font-weight:700;white-space:nowrap;line-height:1.2}
++.classroom-brand-name small{font-size:11px;font-weight:400;letter-spacing:.16em;opacity:.6}
+diff --git a/src/client/ui/document-title.ts b/src/client/ui/document-title.ts
+index d36449c..8f89ca1 100644
+--- a/src/client/ui/document-title.ts
++++ b/src/client/ui/document-title.ts
+@@ -1,7 +1,7 @@
+ import { useEffect } from "react";
+ import { useRotatingText } from "./use-text-rotation";
+ 
+-const BRAND_TITLE = "Piik";
++const BRAND_TITLE = "守密人 · 在线课堂";
+ 
+ export function composeDocumentTitle(
+   ...parts: Array<string | null | undefined>
+diff --git a/tests/copy.test.ts b/tests/copy.test.ts
+index 9da42bc..fcd042e 100644
+--- a/tests/copy.test.ts
++++ b/tests/copy.test.ts
+@@ -108,7 +108,7 @@ describe("copy catalog", () => {
+ 
+   it("renders zh and en for every key", () => {
+     const zh = t("zh", "join.title");
+-    expect(zh).toBe("加入房间");
++    expect(zh).toBe("加入课堂");
+     expect(t("en", "join.title")).toBe("Join a room");
+     expect(t("zh", "host.advanced.route.peerOnly")).toBe("隐私模式");
+     expect(t("en", "host.advanced.route.peerOnly")).toBe("Privacy mode");
+@@ -117,7 +117,7 @@ describe("copy catalog", () => {
+   });
+ 
+   it("interpolates variables", () => {
+-    expect(t("zh", "host.title", { name: "阿舟" })).toBe("阿舟 的屏幕");
++    expect(t("zh", "host.title", { name: "阿舟" })).toBe("阿舟 的课堂");
+     expect(t("zh", "viewer.title", { name: "$&" })).toBe("$& 的屏幕");
+   });
+ 
+diff --git a/tests/document-title.test.ts b/tests/document-title.test.ts
+index 82fbc76..bd58374 100644
+--- a/tests/document-title.test.ts
++++ b/tests/document-title.test.ts
+@@ -30,5 +30,5 @@ it("keeps the primary visual state separate from its decoration", () => {
+   vi.spyOn(Math, "random").mockReturnValue(0);
+   const frames = getTitleFrames("en", true, "viewerWaiting");
+   const title = renderToStaticMarkup(createElement(Title, { parts: ["9527", frames.label], variations: frames.variations }));
+-  expect(title).toBe("Piik | 9527 · ⏳ · 👀");
++  expect(title).toBe("守密人 · 在线课堂 | 9527 · ⏳ · 👀");
+ });

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 7770,
+    "url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/36ca0229a898d6a25965f5f0b94c109c674833df/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 1505,
+    "url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/36ca0229a898d6a25965f5f0b94c109c674833df/LICENSE"
+  },
+  {
+    "path": "pyproject.toml",
+    "status": 200,
+    "bytes": 5661,
+    "url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/36ca0229a898d6a25965f5f0b94c109c674833df/pyproject.toml"
+  },
+  {
+    "path": "scenedetect/__init__.py",
+    "status": 200,
+    "bytes": 10409,
+    "url": "https://raw.githubusercontent.com/Breakthrough/PySceneDetect/36ca0229a898d6a25965f5f0b94c109c674833df/scenedetect/__init__.py"
+  }
+]

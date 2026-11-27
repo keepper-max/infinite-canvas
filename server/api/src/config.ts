@@ -12,6 +12,7 @@ export type ApiConfig = {
   runningHubGlobal: RunningHubConfig;
   volcengineArk: ProviderConfig;
   wangsu?: ProviderConfig;
+  tiangang?: ProviderConfig & { chatBaseUrl?: string };
   pinhaozhan?: ProviderConfig;
   operations: OperationsConfig;
   payments: PaymentConfig;
@@ -263,6 +264,12 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
     wangsu: {
       baseUrl: (env.WANGSU_API_BASE_URL?.trim() || "https://api.edgecloudapp.com/v2/llm/doubao").replace(/\/+$/, ""),
       apiKey: env.AIGATEWAY_TOKEN?.trim() || "",
+      catalogUrl: "",
+    },
+    tiangang: {
+      chatBaseUrl: (env.TIANGANG_CHAT_API_BASE_URL?.trim() || "https://api.tiangangaitp.com").replace(/\/+$/, ""),
+      baseUrl: (env.TIANGANG_API_BASE_URL?.trim() || "https://api-ml.tiangangaitp.com/api/v3").replace(/\/+$/, ""),
+      apiKey: env.TIANGANG_API_KEY?.trim() || "",
       catalogUrl: "",
     },
     pinhaozhan: {

@@ -1,0 +1,24 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 4468,
+    "url": "https://raw.githubusercontent.com/WyattBlue/auto-editor/deb8737a9a8486111811abcdafe2a69904efc7f8/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 1210,
+    "url": "https://raw.githubusercontent.com/WyattBlue/auto-editor/deb8737a9a8486111811abcdafe2a69904efc7f8/LICENSE"
+  },
+  {
+    "path": "pyproject.toml",
+    "status": 404
+  },
+  {
+    "path": "src/license.nim",
+    "status": 200,
+    "bytes": 4593,
+    "url": "https://raw.githubusercontent.com/WyattBlue/auto-editor/deb8737a9a8486111811abcdafe2a69904efc7f8/src/license.nim"
+  }
+]

@@ -13,7 +13,9 @@ const errors=[];page.on('pageerror',e=>errors.push(e.message));
 try {
   await page.goto('https://shoumiren.online/ziwei/');
   await page.waitForFunction(()=>!document.querySelector('#birth-fields').disabled);
-  await page.locator('#birth-date').fill('1990-06-15');
+  await page.locator('#birth-year').fill('1990');
+  await page.locator('#birth-month').selectOption('06');
+  await page.locator('#birth-day').selectOption('15');
   await page.locator('#birth-time').fill('12:30');
   await page.locator('#birthplace').fill('浏览器测试地点');
   await page.locator('#generate').click();

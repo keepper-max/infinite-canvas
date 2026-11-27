@@ -79,6 +79,7 @@ rollback_images() {
 
 docker build --target api -t "$new_api" .
 docker build --target web -t "$new_web" .
+sh ops/check-website-ziwei-route.sh --image "$new_web"
 
 API_IMAGE="$new_api" compose run --rm --no-deps api node dist/db/migrate-cli.js
 switch_started=true

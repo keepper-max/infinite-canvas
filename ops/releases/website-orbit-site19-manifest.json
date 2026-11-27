@@ -1,0 +1,17 @@
+{
+  "release": "/var/www/shoumiren-site/releases/20261113-site19-orbit",
+  "previous": "/var/www/shoumiren-site/releases/20261113-site18-orbit",
+  "previousSnippetSha256": "96aafd6b85b76fd86d39a4bd2d573405ca9c0272e808c1c08f3fed08176bd4bb",
+  "snippetSha256": "defb325eaf60625fd9f35fd189b93e17a2dc143a4280a20835073e57b9555fda",
+  "mainSha256": "109b39f25e53d4eebec367ff847fc155b1984c9daf5fde7b3028dca2f739bd12",
+  "files": {
+    "index.html": "55900de568ad61a9d0466743002543e4bc9dc8237ac2d91780050c2a7e96063e",
+    "orbit-section.css": "55b877e794778acb8629e29b16cd1d14c5a2e7222f9a3a70a12e29d91008b9d1",
+    "orbit/index.html": "0701174e09e410ea53b8e8f8200027300bceb1e7d8a68d35c799d295cd289095",
+    "orbit/LICENSE": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "orbit/NOTICE": "07c9cbf0064e81dec266072dbcda13bbc5a46421b62a818358cff067c1ce38d2",
+    "orbit/CREDITS.md": "cb4c945dd2cf30a2583f475dfb19279c5a3dee668ba994c4457e7ff10ade46c9",
+    "orbit/THREE-LICENSE.txt": "5d5dad8147523d59bc15cca838ae0bdaae7075230ec49132c551a1d18e7b3412",
+    "orbit/cover.jpg": "f852e88ea3f612af6c92844ee275c578b09fda3c98340e2b5b4de16d4a4b9af1"
+  }
+}

@@ -1,6 +1,7 @@
-import { BookImage, BookOpen, Box, Clapperboard, Coins, FileText, Gauge, ImagePlus, Images, Maximize2, MessageSquareText, Settings2, Scissors, Video } from "lucide-react";
+import { BookImage, BookOpen, Box, Clapperboard, Coins, FileText, Gauge, ImagePlus, Images, Maximize2, MessageSquareText, Settings2, Scissors, Sparkles, Video } from "lucide-react";
 
 export const navigationTools = [
+    { slug: "recommend", icon: Sparkles },
     { slug: "knowledge", icon: BookOpen },
     {
         slug: "canvas",

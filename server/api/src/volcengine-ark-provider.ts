@@ -42,7 +42,7 @@ export class VolcengineArkProvider implements GenerationProvider {
     );
   }
 
-  async get(providerJobId: string, signal?: AbortSignal) {
+  async get(providerJobId: string, signal?: AbortSignal): Promise<ProviderResult> {
     const payload = await this.json(
       `/contents/generations/tasks/${encodeURIComponent(providerJobId)}`,
       { method: "GET", signal },
@@ -182,11 +182,7 @@ export class VolcengineArkProvider implements GenerationProvider {
     };
   }
 
-  private async createVideo(
-    request: CompiledGenerationRequest,
-    correlationId?: string,
-    signal?: AbortSignal,
-  ) {
+  async videoRequestBody(request: CompiledGenerationRequest) {
     const content: Array<Record<string, unknown>> = [
       { type: "text", text: request.prompt },
     ];
@@ -216,17 +212,22 @@ export class VolcengineArkProvider implements GenerationProvider {
     delete parameters.references;
     if (references.some((item) => /first_frame|last_frame/.test(item.role)))
       parameters.ratio = "adaptive";
+    return { model: request.upstreamModel, content, ...parameters };
+  }
+
+  private async createVideo(
+    request: CompiledGenerationRequest,
+    correlationId?: string,
+    signal?: AbortSignal,
+  ) {
+    const body = await this.videoRequestBody(request);
     const payload = await this.json(
       "/contents/generations/tasks",
       {
         method: "POST",
         signal,
         headers: this.jsonHeaders(correlationId),
-        body: JSON.stringify({
-          model: request.upstreamModel,
-          content,
-          ...parameters,
-        }),
+        body: JSON.stringify(body),
       },
     );
     const id = stringValue(asRecord(payload).id);
@@ -280,7 +281,7 @@ export class VolcengineArkProvider implements GenerationProvider {
     };
   }
 
-  private async json(path: string, init: RequestInit) {
+  protected async json(path: string, init: RequestInit) {
     const response = await this.raw(path, init);
     if (!response.ok) await this.throwResponse(response);
     return (await response.json()) as unknown;
@@ -429,6 +430,7 @@ function readError(value: unknown) {
 
 function sanitize(value: string) {
   return value
+    .replace(/data:image\/[a-z0-9.+-]+;base64,[a-z0-9+/=]+/gi, "[IMAGE DATA]")
     .replace(/bearer\s+[a-z0-9._-]+/gi, "Bearer [REDACTED]")
     .replace(/https?:\/\/\S+/gi, "[URL]")
     .slice(0, 1_000);

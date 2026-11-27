@@ -2,49 +2,49 @@
 const websiteContent = {
   news: [
   {
-    "date": "2026-11-07",
-    "category": "开发工具",
-    "title": "Qwen Code 0.26.9 完善 Skill 安装与恢复，支持批量启停",
-    "summary": "Qwen Code发布0.26.9稳定版，增加Skill ZIP上传、守护进程接口及TypeScript SDK接入，支持批量启用或停用用户Skill，并可通过安装回执核对失败或状态不明的操作。版本还修复会话分页遗漏与草稿保留问题。",
-    "observation": "团队分发技能包时，除了安装成功，也需要明确启用范围与失败恢复。可先在隔离环境验证归档来源、安装回执和权限边界；这些工具支持不代表技能内容已经过安全审查。",
-    "source": "Qwen Code 官方发布记录",
-    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.26.9"
+    "date": "2026-11-19",
+    "category": "模型发布",
+    "title": "Google 发布 Gemini 4 Neon，面向复杂编程与知识工作",
+    "summary": "Google发布Gemini 4 Neon，支持百万token上下文，面向复杂软件工程、多模态资料分析与科研工作流。模型开始进入付费Gemini API、企业服务及符合条件的Pro、Ultra订阅体验，并提供不同推理等级。",
+    "observation": "企业可结合真实长文档、代码库与交付任务评估质量和成本。公告中的速度及基准收益不等同于自身任务表现；本次未调用模型，也不把逐步推出视为所有账号已可用。",
+    "source": "Google 官方模型公告",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
   },
   {
-    "date": "2026-11-06",
-    "category": "智能体工具",
-    "title": "OpenHands 1.37 用流程图解释自动化，优化会话恢复",
-    "summary": "OpenHands发布1.37.0，为自动化任务增加Mermaid流程图说明，并修复会话恢复时的历史排序、启动过程标题丢失和过早显示空白聊天建议等问题。实时更新也减少了重复扫描会话历史。",
-    "observation": "自动化流程可视化有助于团队检查任务结构，但流程图不能代替实际权限与执行结果验证。已有部署可重点回归会话恢复和长历史交互；本次未对新版性能收益作独立测量。",
-    "source": "OpenHands 官方发布记录",
-    "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.37.0"
+    "date": "2026-11-19",
+    "category": "创作工具",
+    "title": "Project Genie 接入 Genie 4，支持实时改写互动世界与原生音频",
+    "summary": "Google向符合条件的AI Ultra订阅者推出Genie 4，探索途中可用文字改变环境，并生成随场景变化的原生音频。Project Genie同步增加创作智能体与社区展示，AI Pro用户可加入候补名单。",
+    "observation": "创作者可关注可探索场景与交互原型，但世界模型仍有延迟、物理交互及长期场景一致性限制。不能直接将生成世界视为可交付的游戏资产或确定性仿真。",
+    "source": "Google 官方产品公告",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/"
   },
   {
-    "date": "2026-11-06",
-    "category": "智能体工具",
-    "title": "OpenHands 1.36 完善自动化配置，支持服务账号运行",
-    "summary": "OpenHands发布1.36.0，统一自动化任务的创建、查看和编辑流程，并支持在Agent Canvas中以服务账号运行自动化。模板设置可列出Bitbucket Data Center和Azure DevOps仓库，也完善了自托管GitHub的连接引导。",
-    "observation": "将自动化交给团队长期运行时，需要明确执行身份、仓库访问和凭据归属。已有部署可先核对扩展版本、权限与模板草稿恢复，再启用服务账号；新增入口不代表所有集成都已自动配置。",
-    "source": "OpenHands 官方发布记录",
-    "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.36.0"
-  },
-  {
-    "date": "2026-11-06",
-    "category": "开发工具",
-    "title": "Qwen Code 0.26.8 增加订阅接入，改进 GitHub 事件协作",
-    "summary": "Qwen Code发布0.26.8稳定版，在CLI、VS Code和Desktop中增加Qwen订阅支持；GitHub事件可关联PR、Issue和会话，并按角色调整绑定会话的动作模板。版本还修复临时线程错误或次级限流下的通知、回复保留问题。",
-    "observation": "多入口开发助手需要同时管理账号资格、事件状态与自动回复边界。团队可检查自己的订阅权限、模板和失败恢复行为，避免把工具支持误当作所有模型或额度都已包含。",
-    "source": "Qwen Code 官方发布记录",
-    "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.26.8"
-  },
-  {
-    "date": "2026-11-05",
+    "date": "2026-11-19",
     "category": "智能体工程",
-    "title": "LangGraph 1.2.20 为人工中断分配独立标识，增加严格恢复模式",
-    "summary": "LangGraph发布1.2.20，同一任务中的每次interrupt调用获得独立标识，并新增严格恢复模式，用于拒绝已经过期的中断答复。版本也更新了多次中断错误提示所指向的文档。",
-    "observation": "长流程中的审批可能晚于任务状态变化。集成方应核对恢复参数与中断标识，让旧页面或重复提交的答复不能误作用于新步骤；需要验证自己的并发、持久化和人工接管流程。",
-    "source": "LangGraph 官方发布记录",
-    "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.20"
+    "title": "Stitch Loop 开放候补登记，将代码与产品指标连接成持续改进流程",
+    "summary": "Google Labs公布Stitch Loop实验，连接代码库与产品数据，围绕安全、延迟和无障碍等目标提出建议，在隔离环境实现改动并创建GitHub PR。候补登记面向全球开放，符合条件的AI Ultra用户优先。",
+    "observation": "小团队可探索上线后的持续维护，但当前是实验及候补阶段。每项合并仍需人员审查，不能理解为已自动接管生产；接入日志、指标和代码前应核对数据与操作权限。",
+    "source": "Google Labs 官方公告",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/"
+  },
+  {
+    "date": "2026-11-19",
+    "category": "开源工具",
+    "title": "OpenHands 1.42 完善代码托管选择与自动化Webhook校验",
+    "summary": "OpenHands发布1.42.0，云端仓库选择可明确指定已连接的代码托管提供方；修复原生自动化Webhook来源校验，并为Clipboard API不可用时增加复制回退处理。",
+    "observation": "连接多个代码托管账号或使用Webhook自动化的团队可优先回归来源匹配与触发链路。发布记录不代表本平台受到同类问题影响，本次未安装或进行安全与可靠性测试。",
+    "source": "OpenHands 官方发布记录",
+    "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.42.0"
+  },
+  {
+    "date": "2026-11-18",
+    "category": "模型发布",
+    "title": "OpenAI 发布 GPT-6.2 Astra 与 Sol，面向专业工作与日常任务",
+    "summary": "OpenAI发布GPT-6.2 Astra与Sol，分别面向复杂专业任务和日常工作，强调文档、表格、编程及计算机操作能力。两款模型进入ChatGPT Work、Codex和API，企业与教育工作区需管理员启用；Astra标准API输入和输出单价较前代降低20%。",
+    "observation": "企业可用现有任务样本比较交付质量、调用成本与工具兼容性。厂商评测与单价变化不代表每项实际任务同幅降本，本次未调用模型或进行性能测试。",
+    "source": "OpenAI 官方模型公告",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
   }
 ],
   projects: [

@@ -1,0 +1,26 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 18299,
+    "url": "https://raw.githubusercontent.com/modelscope/FunClip/36acf72e2add3c4af33fd35d373574a5dee96482/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 1064,
+    "url": "https://raw.githubusercontent.com/modelscope/FunClip/36acf72e2add3c4af33fd35d373574a5dee96482/LICENSE"
+  },
+  {
+    "path": "requirements.txt",
+    "status": 200,
+    "bytes": 260,
+    "url": "https://raw.githubusercontent.com/modelscope/FunClip/36acf72e2add3c4af33fd35d373574a5dee96482/requirements.txt"
+  },
+  {
+    "path": "funclip/videoclipper.py",
+    "status": 200,
+    "bytes": 24893,
+    "url": "https://raw.githubusercontent.com/modelscope/FunClip/36acf72e2add3c4af33fd35d373574a5dee96482/funclip/videoclipper.py"
+  }
+]

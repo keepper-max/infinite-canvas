@@ -21,6 +21,10 @@ curl --fail --silent --show-error "${public_url%/}/healthz" >/dev/null
 curl --fail --silent --show-error "${public_url%/}/3d-director/" | grep -Fq '<div id="root"></div>'
 curl --fail --silent --show-error "${public_url%/}/api/health/live" >/dev/null
 curl --fail --silent --show-error "${public_url%/}/api/health/ready" >/dev/null
+
+if docker inspect shoumiren-website-ziwei --format '{{.Id}}' >/dev/null 2>&1; then
+  sh ops/check-website-ziwei-route.sh --live
+fi
 df -P .
 
 printf 'health checks passed: %s\n' "$public_url"

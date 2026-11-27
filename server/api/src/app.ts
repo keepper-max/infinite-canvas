@@ -2642,6 +2642,7 @@ const managedProviderId = z.enum([
   "runninghub_global",
   "volcengine_ark",
   "wangsu",
+  "tiangang",
 ]);
 const managedProviderInput = z
   .object({ providerId: managedProviderId })

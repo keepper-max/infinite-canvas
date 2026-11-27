@@ -28,6 +28,7 @@ export const routeModules = {
     notFound: cached(() => import("@/pages/not-found")),
     operations: cached(() => import("@/pages/operations")),
     prompts: cached(() => import("@/pages/prompts")),
+    recommend: cached(() => import("@/pages/recommend")),
     text: cached(() => import("@/pages/text")),
     video: cached(() => import("@/pages/video")),
     workspaceEntry: cached(() => import("@/pages/workspace-entry")),

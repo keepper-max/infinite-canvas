@@ -1,0 +1,10 @@
+{
+  "release": "/var/www/shoumiren-site/releases/20261107-site16-ziwei",
+  "previous": "/var/www/shoumiren-site/releases/20261107-site15-ziwei",
+  "previousSnippetSha256": "37d257481ca95d1e48d814549d6d1aa66eef1ad3fa39b6d6b0895737db66f5ce",
+  "snippetSha256": "6fd145412152c703e76701126b1ccdc6fb70160fbd694c13f3db1daa67a23a0f",
+  "mainSha256": "109b39f25e53d4eebec367ff847fc155b1984c9daf5fde7b3028dca2f739bd12",
+  "files": {
+    "index.html": "3ec619505b0b1bcc7de55698194d1da0512fae9ca0917d491da245338768afc6"
+  }
+}

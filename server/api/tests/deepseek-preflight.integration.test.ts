@@ -345,6 +345,12 @@ test(
           assert.ok(elapsedMs > 5000, "exceeds former combined timer");
           assert.ok(state.input.transport.pricing_completed);
           assert.ok(state.input.transport.ledger_completed);
+          for (const endpoint of ["pricing", "ledger"]) {
+            const transport = state.input.transport;
+            assert.ok(transport[endpoint + "_headers_received"]);
+            assert.ok(new Date(transport[endpoint + "_headers_received"]).getTime() <=
+              new Date(transport[endpoint + "_completed"]).getTime());
+          }
           assert.ok(state.input.transport.submission_started);
           assert.equal(job.billing_status, "settled");
           assert.equal(

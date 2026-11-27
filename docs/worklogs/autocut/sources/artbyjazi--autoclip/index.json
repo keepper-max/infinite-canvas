@@ -1,0 +1,24 @@
+[
+  {
+    "path": "README.md",
+    "status": 200,
+    "bytes": 10385,
+    "url": "https://raw.githubusercontent.com/artbyjazi/autoclip/5d0eac36fa615b79dd2104083bf273a96f8d68bb/README.md"
+  },
+  {
+    "path": "LICENSE",
+    "status": 200,
+    "bytes": 1066,
+    "url": "https://raw.githubusercontent.com/artbyjazi/autoclip/5d0eac36fa615b79dd2104083bf273a96f8d68bb/LICENSE"
+  },
+  {
+    "path": "pyproject.toml",
+    "status": 200,
+    "bytes": 4287,
+    "url": "https://raw.githubusercontent.com/artbyjazi/autoclip/5d0eac36fa615b79dd2104083bf273a96f8d68bb/pyproject.toml"
+  },
+  {
+    "path": "backend/autoclip/pyproject.toml",
+    "status": 404
+  }
+]

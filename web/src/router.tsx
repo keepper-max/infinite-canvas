@@ -21,6 +21,7 @@ const HomePage = lazy(routeModules.home);
 const ImagePage = lazy(routeModules.image);
 const NotFound = lazy(routeModules.notFound);
 const PromptsPage = lazy(routeModules.prompts);
+const RecommendPage = lazy(routeModules.recommend);
 const VideoPage = lazy(routeModules.video);
 const TextWorkbenchPage = lazy(routeModules.text);
 const WorkspaceEntryPage = lazy(routeModules.workspaceEntry);
@@ -64,6 +65,7 @@ export const router = createBrowserRouter([
             { path: "/knowledge", element: deferred(<KnowledgePage />) },
             { path: "/assets", element: deferred(<AssetsPage />) },
             { path: "/prompts", element: deferred(<PromptsPage />) },
+            { path: "/recommend", element: deferred(<RecommendPage />) },
             { path: "/canvas", element: deferred(<CanvasPage />) },
             { path: "/pose-costume", element: deferred(<PoseCostumeEntryPage />) },
             { path: "/canvas/:id", element: deferred(<CanvasProjectPage />) },
