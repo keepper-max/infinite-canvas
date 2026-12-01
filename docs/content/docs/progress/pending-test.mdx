@@ -5,6 +5,8 @@ description: Implemented changes that still need manual verification
 
 # Pending Test
 
+- 官网首页已在 `<head>` 添加百度站点验证标签；待部署后，在百度站长平台完成 `https://www.shoumiren.online` 的验证。
+
 - 历史长河已接入官网太空漫游之后的独立板块及页脚：https://river-of-history.shoumiren.online/ 。桌面/390宽布局、朝代切换、741年深链接和公网HTTPS检查通过；全部 221 幅源快照改用未过滤的固定提交重建，CHGIS 郡州府边界已随图发布（741 年 114 个州府图形）；主页板块与地图页脚都已去掉相关说明，页脚只保留“返回守密人官网”入口和“历史疆域为示意，非权威测绘。”。郡州府图层受 CHGIS 条款约束，非商用、不得再分发，界面去掉署名后许可风险更高，需确认是否保留。全量人物、诗词与各朝代内容仍待人工体验；详见 `ops/releases/website-history.md`。
 
 - 守密人在线课堂已上线：https://classroom.shoumiren.online/ ，主页项目实践板块中，与紫微并排的同款在线课堂卡片进入。Logo、标题、加载及中英文品牌已替换；构建、类型检查、99项相关回归、课堂创建与学生WebSocket连接、桌面/390宽页面和旧站入口回归通过。真实屏幕/麦克风采集及跨网络音视频待人工验收；采用P2P和公共STUN，未启用服务端SFU。详见 `ops/releases/website-classroom.md`。
