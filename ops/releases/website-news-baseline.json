@@ -1,7 +1,7 @@
 {
   "release": "v0.16.67",
   "directory": "/var/www/shoumiren-site/releases/20261113-site21-orbit-textures",
-  "indexSha256": "8e70f8e95df1accdca596ce6d09ff48624ee04c59fa6e77b640e5624933a6a1b",
-  "snippetSha256": "f097a39bbe4b42fd77536e7f6aecbfc789b3a3749675a4fe1412918dedc2c444",
-  "homepageDirectory": "/var/www/shoumiren-site/releases/20261127-history-chgis/home"
+  "indexSha256": "84566cb81bc2f3ceb35b26ff4db099761bc62152ff9d68ee89f84d7cd999d55c",
+  "snippetSha256": "d4f7a080c7c6378ea2c98cf425a2a7601e9c95ea21a3f7748919fc44d146c173",
+  "homepageDirectory": "/var/www/shoumiren-site/releases/20261201-cut-entry"
 }
