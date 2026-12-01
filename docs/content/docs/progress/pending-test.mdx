@@ -5,7 +5,7 @@ description: Implemented changes that still need manual verification
 
 # Pending Test
 
-- 官网首页百度站点验证标签已部署，根域名及 www 入口源码检查通过；待在百度站长平台点击验证。备份与回滚见 `ops/releases/website-baidu-verification.md`。
+- 官网首页已部署根域名对应的新百度验证码；禁用跳转后，普通及 Baiduspider 请求 `https://shoumiren.online/` 均直接返回 200 且标签正确。待在百度站长平台选择 HTML 标签验证并点击验证；勿用 www 域名。备份与回滚见 `ops/releases/website-baidu-verification.md`。
 
 - 历史长河已接入官网太空漫游之后的独立板块及页脚：https://river-of-history.shoumiren.online/ 。桌面/390宽布局、朝代切换、741年深链接和公网HTTPS检查通过；全部 221 幅源快照改用未过滤的固定提交重建，CHGIS 郡州府边界已随图发布（741 年 114 个州府图形）；主页板块与地图页脚都已去掉相关说明，页脚只保留“返回守密人官网”入口和“历史疆域为示意，非权威测绘。”。郡州府图层受 CHGIS 条款约束，非商用、不得再分发，界面去掉署名后许可风险更高，需确认是否保留。全量人物、诗词与各朝代内容仍待人工体验；详见 `ops/releases/website-history.md`。
 
